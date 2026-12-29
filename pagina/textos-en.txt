@@ -8,6 +8,10 @@ Buscar|Search
 Idioma|Language
 Ajustes|Settings
 Pack de iconos|Icon pack
+Adorno|Ornament
+Estrella|Star
+Espada|Sword
+Cristales|Crystals
 Hypixel oficial|Hypixel official
 Minecraft sin pack|Minecraft, no pack
 Perfiles de SkyBlock|SkyBlock profiles
@@ -40,6 +44,7 @@ Encantamientos|Enchantments
 Equipamiento|Equipment
 Herramientas|Tools
 Mascotas|Pets
+Mascota|Pet
 Materiales y otros|Materials and other
 Piedras de reforge|Reforge stones
 Los más recomendados|Most recommended
@@ -315,7 +320,7 @@ Mostrar más ({0} restantes)|Show more ({0} left)
 Ningún producto del Bazaar coincide.|No Bazaar product matches.
  Prueba mostrando también los de poco movimiento.| Try showing low-volume products too.
 Precios del Bazaar de las {0}|Bazaar prices from {0}
-No se pudo actualizar. Se muestran los precios anteriores.|Could not refresh. Showing the previous prices.
+No se pudo actualizar. Se muestran los precios guardados: {0}|Could not refresh. Showing saved prices: {0}
 Monedas|Coins
 Ver un ejemplo|See an example
 Conecta tu API key de Hypixel|Connect your Hypixel API key
@@ -402,3 +407,9 @@ Esta copia no tiene configurado de dónde actualizarse.|This copy has no update 
 Todavía no hay versiones publicadas.|No versions have been published yet.
 No se pudo consultar. Revisa tu internet y vuelve a intentar.|Could not check. Check your internet and try again.
 No se pudo instalar la actualización. Tu versión actual sigue funcionando.|The update could not be installed. Your current version still works.
+Personaje de {0}. Arrastra para girarlo.|{0}'s character. Drag to rotate.
+Arrastra para girarlo|Drag to rotate
+Precios del Bazaar del {0}|Bazaar prices from {0}
+Cargando|Loading
+Buscando datos nuevos. Se muestran los guardados: {0}|Checking for newer data. Showing saved data: {0}
+No se pudo actualizar. Se muestran los datos guardados: {0}|Could not refresh. Showing saved data: {0}

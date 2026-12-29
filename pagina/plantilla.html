@@ -1,58 +1,67 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Zen's Guía HSkyblock</title>
-<meta name="claude:search" content="Buscador de ítems de Hypixel SkyBlock en español. Se busca por nombre o ID, se filtra por rareza y categoría, y cada ítem muestra su descripción, cómo se consigue, en qué se usa y su precio del Bazaar. Incluye loadouts de farming, minería, pesca, foraging, Dungeons, Slayers, Kuudra y Diana. Paneles de degradado azul a morado con marcos dorados pixelados, sobre un cielo celeste. También: wiki, item finder, recetas.">
+<meta name="claude:search" content="Buscador de ítems de Hypixel SkyBlock en español. Se busca por nombre o ID, se filtra por rareza y categoría, y cada ítem muestra su descripción, cómo se consigue, en qué se usa y su precio del Bazaar. Incluye loadouts de farming, minería, pesca, foraging, Dungeons, Slayers, Kuudra y Diana. Pixel art oscuro con marcos de cromo iridiscente y títulos en letra gótica. También: wiki, item finder, recetas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=VT323&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/monocraft@6.0.0/latin-400.css">
 <style>
+@font-face{font-family:"Monocraft";src:url(fuentes/monocraft.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Jacquard 24";src:url(fuentes/jacquard-24.woff2) format("woff2");font-display:block}
+@font-face{font-family:"VT323";src:url(fuentes/vt323.woff2) format("woff2");font-display:block}
 :root{color-scheme:light dark;--sky:light-dark(#8cc7ee,#14284a);--ink:light-dark(#10233a,#e9f1fb);--inv:linear-gradient(#0a171d,#111329 38%,#2b0f45);--slot:#1a1838;--hi:#4b3d8c;--lo:#06060f;--pink:#dfe5f5;--dim:#b4bbd8;--oro:#f2c14b;--tit:#f2c14b;--tip:#1a0b24;--edge:#5a2ba8;--btn:#2f6b2a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Monocraft,"Nunito Sans",sans-serif;font-weight:600;line-height:1.1;margin:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Monocraft,sans-serif;font-weight:600;line-height:1.1;margin:0}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid #ffcf33;outline-offset:2px}
 .wrap{max-width:1240px;margin:auto;padding:0 16px}
 /* Paneles con el degradado de la ficha del ítem y marco dorado. El azul queda para el equipamiento */
 .inv{color-scheme:dark;position:relative;background:var(--inv);color:var(--pink);padding:18px;margin:3px;border:4px solid;border-color:#f0c258 #b07e2c #8a5e1f #d9a441;outline:2px solid #2b1608;box-shadow:inset 0 0 0 2px #39276b}.inv h2{color:var(--tit)}
 .azul{--slot:#4d8097;--hi:#4d8097;--lo:#33475a;--pink:#fff;--dim:#dcedf6;--tit:#ffe47a;position:relative;background:#3d7294;color:#fff;border:4px solid;border-color:#f0c258 #b07e2c #8a5e1f #d9a441;outline:2px solid #46260f;box-shadow:inset 0 0 0 2px #2c566f}
-.azul::before{content:"";position:absolute;left:-16px;top:-17px;width:40px;height:56px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAcCAYAAABh2p9gAAABkElEQVR4Xs2UIU8DURCEXwk/oAKPaQjqgqjgBxBc/wBBoRBogiZg0CgEqoqgioIQBLqCnCKkhgR5ov/gyFwzL3PLvrvjMEzy0vbSfDe7b3YH4Y/a3xqWRDx9LAdrfXkA4Ty+HIeTw1HErPcBEvQ5fwuXp/fhdV70wawEWPl1Vs7Ox+XFwahyqbRflazOIDhD3xTolmzfapXnRcjfl26ZP4CEodkQ+gRtjnfi7yzbCNfThQus2bUlwQkEAMVnEKC25AhUmJaUbQ9dJwRCCq1dCsqb3i2qN6PhOPiu/VK3mj+q6iHdMVO2jBBCCbgHsIoOH26f3RhoSbwIdZkEpm6NclynY9P2Z80l4sMoeVlsnGUvk4BpdKySQIVFR3kR+wd3nUePwrRYR8xoasO4y8GGHIIjnMnRXoR5ve+0bQDixCBeN1e71fGWSLKHWiqnBloF3I8M1OhQA4zyWKI+ty4bY6PxaNuRVCeH6Bf3Iz9TE1Tbhyo40mVgd2Iqh0kgt5DdMBw3L9RQI5BQ707b5v//6hso5hhwK7wJiAAAAABJRU5ErkJggg==) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none}
+.azul::before{content:"";position:absolute;left:-16px;top:-17px;width:40px;height:56px;background:0 0/100% 100%;image-rendering:pixelated;pointer-events:none}
 .b{min-height:42px;padding:7px 14px;background:#221c4a;color:#e6e9f8;border:3px solid;border-color:#5a4a9e #2a2158 #2a2158 #5a4a9e;outline:2px solid #07060f;margin:2px;font-weight:700}
 .b:hover{background:#30286a;border-color:#d9a441 #8a5e1f #8a5e1f #d9a441}.b:active{background:#171235}.b:focus-visible{outline:3px solid #f0c258}.b:disabled{opacity:.6}
 .b[aria-pressed=true]{background:#3d7294;color:#fff;border-color:#f0c258 #b07e2c #8a5e1f #d9a441;outline-color:#46260f}
-@media(min-width:1240px){.orn{padding-left:56px}.orn::after{content:"";position:absolute;left:-36px;top:20px;width:88px;height:184px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAABcCAYAAAAVplfAAAAFOElEQVR4Xu2bPWtUURCGV/EHpLC3EbESixRWFkEUhDTB0soipLCyCIL/IIWVRbCw2srCRhAUUbCyEJFUKim0D+I/iLx3nXV27nyevXcDkgdCvjZ7n52dM+fMOTeTySnjcmbcp4+5eWntWD7qzfffpte5+CmHRQq+frfTXeDnpy+Tg4OjyZPpoXvBlUWYRKUgOPj6e/Lh09Fc1Ivw6MJZUU+SM6owl6W3XEY0K0qMJhzJVkWJs8MOqRljyYJRhAEGF9KAoIHVGtnRIizLFkrVkIwSYRndIRlFeJ4GLLq8zi7D0lVCm1ppciBePnvbfclnsdZcbhaWE0KFWxv73cNbpMvCniivChm2dz+WxUvCmmxVUlKVTgtDluemFJXl68qV893P8DkDxDMpkhLmsguTQbHGRvIZ6VBYk62KWmgvIJJ2haUsF8VUa4pcXstkQQelDkGlz0oPU9hbwHDkhHB9fZazGWkeYR4MSDcJ0xRLT0ZR9boDPpHcv3sxFWkSz0irPR1dtGXRvRCZ6WHXYEbilTFhriV4CeM9V6b0EHgsPvAWR82lBC9Sm/ZNYYouX8dWZDn0d1VpjZ4wf1VDLbqBJh3V5ZQweLp3rZRXWeQ7RDOhJa6lhZoSF9avDhpdmR5IDUhq1SFCFab166rg8hGqMCKAWts6yDLQKo3IlraeMEmOKas9d3YAqhEeU3ZZRm1Cl0VbYJ2oMKpRlRMRlt1LhRMRzmCtt1cuzKf+lnYrbJGGRksHEtfW3bJirTTCnizI1OKVH8oQ1jaB1tVwViac3SpAL0jS2gS20pTIIE+UJEsLI3JaK2PhbW3xUmYtD0op4YlVTzSBtkKLVokpYS7j7a8BPt3e2tifH8vKPWOJtzHDCeuw3FBpgb8IWXMJXh2sdABuhGlk4yJ8j8LDq6VW/mZlXWEuK2cgCd+W4nmZmQiqqCkhZaNSA7Cnpu2nbd670f3eWjdUoqtGmG9TTZ/Pejvg5RX+Bo/DhyU+FL0I4+LYl8jKSugFY09h6OiChYmDUgF5SPXQi6wHyXKy+8sevZkOexLe/qyHd2iTbeMjesKtG3YVWT5JVE9Iw4kjwhMFMrKabCXtmoStqdorX508OxfJVB+NsrDVNWD6tWqtJluJKictHL31VjUYUhakhCNZqwLIFVi0dMwQCkvZ6MiWGCJfNVLrYX5z3FxIHNta69nWwWVROgmtyA4tSpgRzuzQaFGVEwE9T2tVkLgpIdsaay3waO/O/Hkf9S4xg9qlZcXVrlmLbkZWQgMUn+nFVzpsjXABr+UtpQKPLOG18UR0i4FHqkpwLFmruQTy7hSst7d3Px63pIcpXN0K1fo+apkW0ulvOewOzKeHZWn16DbaQ9BSAVDvR+2SbEKHWBOrEc7kIQePp3X0w28/ul/tvv882d7Z6r62bj9oiXK4t+ZFhfYrCC4Lfu2/WHhhlRNPi1DYgr8LGPVSloB01MVUSl1ZGAPJShmkQQae29HdKpJQOLt7k5FtOZeT9AYdaiNqJGpllq6u7mxNvtx+0PuTq68eu1G0VnmD5rCsq/Q95Dj8+6qYRXqm4zfEaTdmUC4+mf6Tpp95stU2XxVuSQuCDyIuyicbOStWpuhw0Hl12BuQmmx2j9nDTAmKclR2ZHpYUe31guL/j7Kkc1gONBldfI+ytSmurC2iMqdFFqmuWYtytj4DbfHf2vKHwgBTp5Uabh4bnfUyDWpKmKTxOcppjSH3KNLCXDpzLKDt+oBKCdMoCRO0uqKbmz28e41baBKW4hHLRvWUU/4n/gCC8ofLFaoftQAAAABJRU5ErkJggg==) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none}}
+@media(min-width:1240px){.orn{padding-left:56px}.orn::after{content:"";position:absolute;left:-36px;top:20px;width:88px;height:184px;background:0 0/100% 100%;image-rendering:pixelated;pointer-events:none}}
 /* Barra de desplazamiento: riel oscuro y agarre dorado pixelado, en la página, la lista y los selectores */
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:#0c0b1c;border:1px solid #39276b}
 ::-webkit-scrollbar-thumb{min-height:40px;background:#d9a441;border:2px solid;border-color:#ffe08a #a8701f #7a4c12 #f0c258}
 ::-webkit-scrollbar-thumb:hover{background-color:#f0c258}::-webkit-scrollbar-thumb:active{background-color:#b07e2c}
 ::-webkit-scrollbar-corner{background:#0c0b1c}
-@supports not selector(::-webkit-scrollbar){*{scrollbar-color:#d9a441 #0c0b1c}}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-color:#b9a3ff #08080c}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+/* Pantalla de carga: solo transform y opacity, para que siga moviéndose mientras la página se arma */
+:root:has(#carga:not(.fin)){overflow:hidden}#carga{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;background:#050507;transition:opacity .3s}#carga.fin{opacity:0;pointer-events:none}
+#carga img{width:144px;height:144px;image-rendering:pixelated;animation:flota .8s steps(6) infinite alternate}@keyframes flota{from{transform:translateY(9px)}to{transform:translateY(-9px)}}
+#carga b{font:400 48px/1.1 "Jacquard 24",serif;color:#eef0f5;text-align:center;padding:0 16px}
+#carga div{display:flex;gap:4px}#carga i{width:14px;height:14px;background:var(--c);animation:bloque 1.2s steps(5) calc(var(--n)*.1s) infinite backwards}@keyframes bloque{0%,60%,100%{opacity:.15}25%{opacity:1}}
+</style></head><body><div id="carga" role="status" aria-label="Cargando"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAD90lEQVR4AeyYPUxTURTHjyQ6SAwOnRhkIDEQEwZIxERIQFYT0ciCm4OxS42RGCYGJmNKTFjqYKIsDjLYwVUcwMQuDDrAIAMOxMTG2EEdHPT9Lj319Ple+/robRxK+L/zcc899/zv12vbIx7/bl969xt4HEK8EaDwwutxAei+SHgj4KvgcF4vBJjxn1NLIjcm3Xg+V8ELAVd1hx5dAuGJrm2fUIOvbdRdgdBEd9zsroCd8vD+L28t22YvLzWvKzCZn64j4MPwSmBz4Y2PmutypibAdlHYjM92fzhTpTNiHtofGRPS1J2KAANyryuwwcjHIWHfa/FRW4g+xAJ0BXbTaiMCUhEgT9+pAYSDFpHd75N1GXUkCluvXFvUQ+Oj2lr1pSbAQJYENoAEM1/M/MJMhJ29RGGRQakIPN64cGz+/AuXEBKFgYrT9ZELLp9PixnZmVNPY7l6qyTkbBwV3ZqKgKa6en9IQHbislgS2YwIJKQDf4kJcMgs2Mf5J4uiB3ZOth2JQvmw6qn6RTl0xjzJZXOjx4T+444lQBILBrEgU2Z/WgrBYeXmwXYYq8jwutNaetjc6HZs9LhkdQQIVJDEQiQ6RTa4eTi03D4aceZBWa5tq5VO2rHRtS6kzegI4AQEKmxQEr1obp3Z8nGBRJJ+SWO0LiS1Avr2oPD9lQYcScE2UeQWKkLRti827dbXLp1aAbW7FXj5cFe4DlvBwc0BUSx+HZEo0O5IFMf+1o5eRf/SijSDrcnGasIe7l/udDBwelwaQTu1IisfgiK350WqRWvffnxV4/ujVYlDNcQJjbnydkKyMyX37nArAAlw8ew9UbgeoUeYXKg50mRQGmzB2AejzxGJcOLchDDBCmoFdHYEUABOhRJRSftRUSOxflIkQBQJigVaLPJ6b87NttZm66gjYBs0WKUSUWljW9GVxM7yppTv5OX92qj03s3VZphigY6rMm6MWALhDppIJUTCMVE2xVk/W6p/cNa5eBEC9rTmVekCEjwSE4jKxeegKH8zHyRm1laahSVqT0WA+5d3hx2BA25tq7PXgfVBgmsRn97p6K0iFQEG4d0B0Dl0yFgSwYF1h3av6Pa7xmaeltz7BzstUhOwA3LoOBP730rW7XRm3h3Y4CcWPvQdBCS4WYh3AcFDVyJQW/5PRYCDRhEKbIAdV8GXjWkB2c/52pUICfroIY7r28ifigAJKViBnQbaH5mmP31SE6Dz/4AuAbsKbAX2tPVZ/Shf3m0eq3dsBYYH7bDt070TqH322Wtf0TaTdwJ2MB962wm4c1D90csW7GP/k7/tBEjaSXQJRM12eBv52j6M7X0F+NjMQL7gjYCuAi82dF8E/gAAAP//Kw05/AAAAAZJREFUAwCQqSthkU5AggAAAABJRU5ErkJggg==" alt=""><b>Zen's HSkyblock Guide</b><div aria-hidden="true"><i style="--c:#8fe3ff;--n:0"></i><i style="--c:#97c7ff;--n:1"></i><i style="--c:#9eabff;--n:2"></i><i style="--c:#a68fff;--n:3"></i><i style="--c:#ba8df6;--n:4"></i><i style="--c:#d08fec;--n:5"></i><i style="--c:#e792e1;--n:6"></i><i style="--c:#fd94d7;--n:7"></i><i style="--c:#ffa2c4;--n:8"></i><i style="--c:#ffb1b1;--n:9"></i><i style="--c:#ffc09d;--n:10"></i><i style="--c:#ffcf8a;--n:11"></i></div></div>
+<script>{const c=document.getElementById('carga'),t=performance.now();let ya=0,q=matchMedia('(prefers-reduced-motion:reduce)').matches;try{if(localStorage.sbani==='0')q=true}catch{}if(q)document.documentElement.classList.add('quieto');
+// Se va cuando la página está lista. Si algo falla, se va igual a los 8 segundos
+window.quitaCarga=()=>{if(ya)return;ya=1;setTimeout(()=>{c.classList.add('fin');setTimeout(()=>c.remove(),350)},q?0:Math.max(0,900-(performance.now()-t)))};setTimeout(quitaCarga,8000)}</script>
 <style>
 /* Navbar: secciones, buscador al centro y ajustes a la derecha */
 nav{position:sticky;top:0;z-index:20;background:linear-gradient(#0a171d,#111329 38%,#2b0f45);border-bottom:4px solid #b07e2c;box-shadow:0 2px #2b1608,inset 0 -2px #39276b}
 nav .fila{display:grid;grid-template-columns:minmax(max-content,1fr) clamp(230px,calc(100vw - 810px),460px) minmax(max-content,1fr);gap:18px;align-items:center;padding:10px 18px}
-nav .izq{display:flex;align-items:center;gap:6px}nav .izq>svg{width:62px;height:36px;margin-right:8px}
+nav .izq{display:flex;align-items:center;gap:6px}nav .izq>.logo{width:48px;height:48px;margin:-1px 8px -1px 0;flex:none;image-rendering:pixelated}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #q{width:100%;height:46px;padding:0 14px;font-size:16px}#q::placeholder{color:#b5b5b5;opacity:1}
 #q{background:#07070f;color:#fff;color-scheme:dark;border:3px solid;border-color:#06060f #4b3d8c #4b3d8c #06060f;border-radius:0}
-.der{justify-self:end;position:relative;display:flex;align-items:center;gap:10px}.idi{display:flex}.idi .b{margin:2px 0;padding:7px 9px}.idi .b+.b{margin-left:2px}#menu .idi{display:none;margin-bottom:12px}#menu .idi .b{width:auto;flex:1;text-align:center}#menu .mo{display:none}.tec,#aj{padding:4px;background:none;border:0;outline-offset:0;line-height:0;outline:0;min-height:44px;min-width:44px;margin:0}.tec:hover,#aj:hover{background:none;filter:brightness(1.18)}.tec:active,#aj:active{background:none;transform:translateY(2px)}.tec:focus-visible,#aj:focus-visible{outline:3px solid #f0c258}.tec:disabled{opacity:.45;filter:none;cursor:default}#aj .kt{width:45px;height:51px;margin:0}
+.der{justify-self:end;position:relative;display:flex;align-items:center;gap:10px}.idi{display:flex}.idi .b{margin:2px 0;padding:7px 9px}.idi .b+.b{margin-left:2px}#menu .idi{display:none;margin-bottom:12px}#menu .idi .b{width:auto;flex:1;text-align:center}#menu .mo{display:none}.tec,#aj,#act{padding:4px;background:none;border:0;outline-offset:0;line-height:0;outline:0;min-height:44px;min-width:44px;margin:0}.tec:hover,#aj:hover,#act:hover{background:none;filter:brightness(1.18)}.tec:active,#aj:active,#act:active{background:none;transform:translateY(2px)}.tec:focus-visible,#aj:focus-visible,#act:focus-visible{outline:3px solid #f0c258}.tec:disabled{opacity:.45;filter:none;cursor:default}#aj .kt,#act .kt{width:45px;height:51px;margin:0}
 .kt{width:30px;height:34px;flex:none;margin:-4px 0}.tec .kt{width:45px;height:51px;margin:0}#ref,#lim,#vol,nav .izq .b,#lo .b{display:inline-flex;align-items:center;gap:8px}#ref .kt,#lim .kt,#vol .kt{margin:-4px 0}.bus{display:flex;align-items:center;gap:8px}.bus #q{flex:1}.av{display:flex;gap:12px;align-items:center}.av .kt{margin:0}
 #menu{position:absolute;right:0;top:calc(100% + 14px);width:min(270px,calc(100vw - 28px));margin:0}#menu p{margin:0 0 8px;color:var(--oro);font:400 16px/1.3 Monocraft,sans-serif}#menu .b{display:block;width:calc(100% - 4px);text-align:left;margin-bottom:6px}
 .opt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .opt label{display:flex;gap:8px;align-items:center;min-height:44px}.opt input{appearance:none;width:30px;height:34px;margin:0;flex:none;cursor:pointer;background:var(--ck0) 0 0/100% 100%;image-rendering:pixelated}.opt input:checked{background-image:var(--ck1)}.opt label{cursor:pointer}
 .pr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-left:auto}#est{color:var(--dim);font-size:14px}
 main{padding-top:18px!important}
-@media(max-width:960px){nav{position:relative}nav .fila{grid-template-columns:minmax(0,1fr) auto;padding:10px 14px;gap:10px 6px}nav .izq{grid-column:1/-1;gap:2px}nav .izq .b{flex:1;justify-content:center;padding:7px 4px}nav .izq>svg{display:none}.der>.idi{display:none}#menu p.mo{display:block}#menu .idi.mo{display:flex}.pr{margin:0}}
-@media(max-width:1759px){nav .izq>svg{display:none}}@media(min-width:961px) and (max-width:1120px){nav .izq{gap:2px}nav .izq .b{padding:7px 8px;font-size:15px}nav .fila{gap:12px;padding:10px 12px;grid-template-columns:minmax(max-content,1fr) clamp(180px,calc(100vw - 740px),460px) minmax(max-content,1fr)}}@media(max-width:560px),(min-width:961px) and (max-width:1479px){nav .izq .kt{display:none}}@media(min-width:1480px){nav .fila{grid-template-columns:minmax(max-content,1fr) clamp(230px,calc(100vw - 1180px),460px) minmax(max-content,1fr)}}
+@media(max-width:960px){nav{position:relative}nav .fila{grid-template-columns:minmax(0,1fr) auto;padding:10px 14px;gap:10px 6px}nav .izq{grid-column:1/-1;gap:2px}nav .izq .b{flex:1;justify-content:center;padding:7px 4px}nav .izq>.logo{display:none}.der>.idi{display:none}#menu p.mo{display:block}#menu .idi.mo{display:flex}.pr{margin:0}}
+@media(max-width:1239px){nav .izq>.logo{display:none}}@media(min-width:961px) and (max-width:1120px){nav .izq{gap:2px}nav .izq .b{padding:7px 8px;font-size:15px}nav .fila{gap:12px;padding:10px 12px;grid-template-columns:minmax(max-content,1fr) clamp(180px,calc(100vw - 740px),460px) minmax(max-content,1fr)}}@media(max-width:560px),(min-width:961px) and (max-width:1479px){nav .izq .kt{display:none}}@media(min-width:1480px){nav .fila{grid-template-columns:minmax(max-content,1fr) clamp(230px,calc(100vw - 1180px),460px) minmax(max-content,1fr)}}
 </style>
-<nav aria-label="Principal"><h1>Zen's Guía HSkyblock</h1><div class="fila"><div class="izq"><svg viewBox="0 0 38 22" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M1 6h7v1H1zM3 5h4v1H3zM30 3h7v1h-7zM31 2h4v1h-4z"/><path fill="#4d9a35" d="M7 13h24v2H7z"/><path fill="#7a5230" d="M8 15h22v2H8zM11 17h16v1H11z"/><path fill="#85888c" d="M13 18h12v1H13zM16 19h7v2h-7zM18 21h3v1h-3z"/><path fill="#5b3c20" d="M13 8h2v5h-2z"/><path fill="#2f7028" d="M10 5h8v4h-8zM12 3h4v2h-4z"/><path fill="#a87434" d="M23 10h5v3h-5z"/><path fill="#6d4619" d="M23 11h5v1h-5z"/><path fill="#e8e8e8" d="M25 11h1v1h-1z"/></svg><button class="b" type="button" id="vp" aria-pressed="false">Perfiles</button><button class="b" type="button" id="vi" aria-pressed="true">Ítems</button><button class="b" type="button" id="vl" aria-pressed="false">Loadouts</button><button class="b" type="button" id="vb" aria-pressed="false">Bazaar</button></div>
+<nav aria-label="Principal"><h1>Zen's Guía HSkyblock</h1><div class="fila"><div class="izq"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAD90lEQVR4AeyYPUxTURTHjyQ6SAwOnRhkIDEQEwZIxERIQFYT0ciCm4OxS42RGCYGJmNKTFjqYKIsDjLYwVUcwMQuDDrAIAMOxMTG2EEdHPT9Lj319Ple+/robRxK+L/zcc899/zv12vbIx7/bl969xt4HEK8EaDwwutxAei+SHgj4KvgcF4vBJjxn1NLIjcm3Xg+V8ELAVd1hx5dAuGJrm2fUIOvbdRdgdBEd9zsroCd8vD+L28t22YvLzWvKzCZn64j4MPwSmBz4Y2PmutypibAdlHYjM92fzhTpTNiHtofGRPS1J2KAANyryuwwcjHIWHfa/FRW4g+xAJ0BXbTaiMCUhEgT9+pAYSDFpHd75N1GXUkCluvXFvUQ+Oj2lr1pSbAQJYENoAEM1/M/MJMhJ29RGGRQakIPN64cGz+/AuXEBKFgYrT9ZELLp9PixnZmVNPY7l6qyTkbBwV3ZqKgKa6en9IQHbislgS2YwIJKQDf4kJcMgs2Mf5J4uiB3ZOth2JQvmw6qn6RTl0xjzJZXOjx4T+444lQBILBrEgU2Z/WgrBYeXmwXYYq8jwutNaetjc6HZs9LhkdQQIVJDEQiQ6RTa4eTi03D4aceZBWa5tq5VO2rHRtS6kzegI4AQEKmxQEr1obp3Z8nGBRJJ+SWO0LiS1Avr2oPD9lQYcScE2UeQWKkLRti827dbXLp1aAbW7FXj5cFe4DlvBwc0BUSx+HZEo0O5IFMf+1o5eRf/SijSDrcnGasIe7l/udDBwelwaQTu1IisfgiK350WqRWvffnxV4/ujVYlDNcQJjbnydkKyMyX37nArAAlw8ew9UbgeoUeYXKg50mRQGmzB2AejzxGJcOLchDDBCmoFdHYEUABOhRJRSftRUSOxflIkQBQJigVaLPJ6b87NttZm66gjYBs0WKUSUWljW9GVxM7yppTv5OX92qj03s3VZphigY6rMm6MWALhDppIJUTCMVE2xVk/W6p/cNa5eBEC9rTmVekCEjwSE4jKxeegKH8zHyRm1laahSVqT0WA+5d3hx2BA25tq7PXgfVBgmsRn97p6K0iFQEG4d0B0Dl0yFgSwYF1h3av6Pa7xmaeltz7BzstUhOwA3LoOBP730rW7XRm3h3Y4CcWPvQdBCS4WYh3AcFDVyJQW/5PRYCDRhEKbIAdV8GXjWkB2c/52pUICfroIY7r28ifigAJKViBnQbaH5mmP31SE6Dz/4AuAbsKbAX2tPVZ/Shf3m0eq3dsBYYH7bDt070TqH322Wtf0TaTdwJ2MB962wm4c1D90csW7GP/k7/tBEjaSXQJRM12eBv52j6M7X0F+NjMQL7gjYCuAi82dF8E/gAAAP//Kw05/AAAAAZJREFUAwCQqSthkU5AggAAAABJRU5ErkJggg==" width="48" height="48" alt=""><button class="b" type="button" id="vp" aria-pressed="false">Perfiles</button><button class="b" type="button" id="vi" aria-pressed="true">Ítems</button><button class="b" type="button" id="vl" aria-pressed="false">Loadouts</button><button class="b" type="button" id="vb" aria-pressed="false">Bazaar</button></div>
 <div class="bus"><input id="q" type="search" placeholder="Buscar ítem en inglés" aria-label="Buscar ítem" autocomplete="off" spellcheck="false"><button type="button" class="tec" id="ir" aria-label="Buscar" title="Buscar"></button></div>
-<div class="der"><div class="idi" role="group" aria-label="Idioma"><button type="button" class="b" data-lang="es" title="Español" aria-label="Español">ES</button><button type="button" class="b" data-lang="en" title="English" aria-label="English">EN</button></div><button class="b" type="button" id="aj" aria-label="Ajustes" title="Ajustes" aria-expanded="false" aria-controls="menu"></button><div class="inv" id="menu" hidden><p class="mo">Idioma</p><div class="idi mo" role="group" aria-label="Idioma"><button type="button" class="b" data-lang="es" title="Español" aria-label="Español">ES</button><button type="button" class="b" data-lang="en" title="English" aria-label="English">EN</button></div><div class="opt"><label><input type="checkbox" id="ani" checked>Animaciones</label></div><p>Pack de iconos</p><select id="pack" hidden><option value="FSR">FurfSky Reborn</option><option value="HYPIXEL_PLUS">Hypixel Plus</option><option value="HYPIXEL_PACK">Hypixel oficial</option><option value="HYPIXEL_SKYBLOCK_LEGACY">SkyBlock Legacy</option><option value="VANILLA">Minecraft sin pack</option></select><div id="packs"></div><div id="apv" hidden><p>Aplicación</p><small id="apn"></small><button type="button" class="b" id="apb">Buscar actualizaciones</button><small id="ape" role="status"></small></div></div></div></div></nav>
+<div class="der"><div class="idi" role="group" aria-label="Idioma"><button type="button" class="b" data-lang="es" title="Español" aria-label="Español">ES</button><button type="button" class="b" data-lang="en" title="English" aria-label="English">EN</button></div><button class="b" type="button" id="act" aria-label="Buscar actualizaciones" title="Buscar actualizaciones" hidden></button><button class="b" type="button" id="aj" aria-label="Ajustes" title="Ajustes" aria-expanded="false" aria-controls="menu"></button><p id="acm" role="status" hidden></p><div class="inv" id="menu" hidden><p class="mo">Idioma</p><div class="idi mo" role="group" aria-label="Idioma"><button type="button" class="b" data-lang="es" title="Español" aria-label="Español">ES</button><button type="button" class="b" data-lang="en" title="English" aria-label="English">EN</button></div><div class="opt"><label><input type="checkbox" id="ani" checked>Animaciones</label></div><p>Adorno</p><div id="ads" role="group" aria-label="Adorno"><button type="button" class="b" data-ad="1">Estrella</button><button type="button" class="b" data-ad="2">Espada</button><button type="button" class="b" data-ad="3">Cristales</button></div><p>Pack de iconos</p><select id="pack" hidden><option value="FSR">FurfSky Reborn</option><option value="HYPIXEL_PLUS">Hypixel Plus</option><option value="HYPIXEL_PACK">Hypixel oficial</option><option value="HYPIXEL_SKYBLOCK_LEGACY">SkyBlock Legacy</option><option value="VANILLA">Minecraft sin pack</option></select><div id="packs"></div><div id="apv" hidden><p>Aplicación</p><small id="apn"></small><button type="button" class="b" id="apb">Buscar actualizaciones</button><small id="ape" role="status"></small></div></div></div></div></nav>
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
 #lo{margin:0 0 28px}#lo .fil{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-bottom:8px}#lo .fil>div{display:flex;flex-wrap:wrap;gap:2px;align-items:center}#lo .fil small{color:var(--dim);font-weight:700;margin-right:4px}
@@ -76,7 +85,7 @@ main{padding-top:18px!important}
 @keyframes salta{40%{transform:translateY(-4px)}70%{transform:translateY(1px)}}
 .cab .ic img,.ver .ic img{animation:item 2.4s steps(8) infinite}
 .cab .ic::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.42;background:repeating-linear-gradient(115deg,transparent 0 34px,#6a2bd6 46px,#b56bff 52px,#6a2bd6 58px,transparent 70px 96px) 0 0/192px 100%;animation:brillo 5s linear infinite}
-@media(hover:hover){.it:hover .ic,.car:hover .ic,.ln:hover>.ic,.cof button.ic:hover,.b:hover>.kt,.tec:hover .kt,#aj:hover .kt{animation:salta .3s steps(5)}}
+@media(hover:hover){.it:hover .ic,.car:hover .ic,.ln:hover>.ic,.cof button.ic:hover,.b:hover>.kt,.tec:hover .kt,#aj:hover .kt,#act:hover .kt{animation:salta .3s steps(5)}}
 .brr span{animation:sube .7s steps(14)}#dg[open]{animation:abre .16s steps(4)}
 .quieto *,.quieto *::before,.quieto *::after{animation:none!important}
 </style>
@@ -93,7 +102,8 @@ main{padding-top:18px!important}
 .cla{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:640px;margin:10px 0}.cla input{flex:1 1 220px}
 .pft{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:8px 18px;align-items:center}.pft .ic{width:76px;height:76px;font-size:28px}.pft h2{margin:0!important}.pft p{margin:4px 0 0;color:var(--dim)}.pft .b,#pfb .b{display:inline-flex;align-items:center;gap:8px}
 .cif{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px 18px;margin:16px 0 0;padding-top:14px;border-top:2px solid #4b3d8c}.cif dt{color:var(--dim);font-size:14px}.cif dd{margin:0;color:var(--oro);font:400 20px/1.3 Monocraft,sans-serif}
-#pf .kit{grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);margin:0}#pf .kit .ln>span:not(.ic),.pe .ln>span:not(.ic){text-decoration:none}#pf .ln em{font-style:normal;text-decoration:underline;text-underline-offset:3px}#pf .ln small{display:block;text-align:left;font-size:13px;line-height:1.3}#pf .azul h3{margin-bottom:6px}
+#pf .kit{grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);margin:0}#pf .kit .ln>span:not(.ic),.pe .ln>span:not(.ic){text-decoration:none}#pf .ln em{font-style:normal;text-decoration:underline;text-underline-offset:3px}#pf .ln small{display:block;text-align:left;font-size:13px;line-height:1.3}#pf .azul h3{margin-bottom:6px}#pf .kit h3:not(:first-child){margin-top:18px}
+#skv{width:170px;height:270px;max-width:100%}#skv canvas{display:block;cursor:grab;outline:0}#skv canvas:active{cursor:grabbing}#skv.sin{display:none}
 .niv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px 26px;margin:0;padding:0;list-style:none}.niv li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;align-content:start}.niv .kt{grid-row:1/4;width:45px;height:51px;margin:0}.niv b{color:#fff}.niv i{font-style:normal;color:var(--oro);font-family:Monocraft,sans-serif}.niv small{grid-column:2/4;color:var(--dim);font-size:13px}
 .brr{grid-column:2/4;height:14px;background:#07070f;border:2px solid;border-color:#06060f #4b3d8c #4b3d8c #06060f}.brr span{display:block;height:100%;background:linear-gradient(#a6ffbe 0 2px,#18c455 2px)}.brr.ok span{background:linear-gradient(#fff0b0 0 2px,#ec9d1a 2px)}
 .cof{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;max-width:500px;margin-bottom:16px}.cof.lib{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));max-width:none}.cof .ic{width:100%;height:auto;aspect-ratio:1}.cof hr{grid-column:1/-1;width:100%;height:0;border:0;margin:3px 0}
@@ -191,7 +201,8 @@ main{padding:12px 12px 0!important}footer{padding:0 14px 24px}.inv{padding:16px 
 @media(max-width:400px){nav .fila{padding:10px 10px}#lo .fil .b{font-size:14px;gap:6px;padding:7px 5px}nav .izq .b{font-size:14px;padding:7px 1px;margin:2px 1px}.pft{gap:8px 12px}.pft h2{font-size:18px!important}.pre strong{font-size:17px}#pfb{gap:4px}}
 </style>
 <footer class="wrap">Datos de ítems: NotEnoughUpdates-REPO (licencia MIT), copia del 27 de diciembre de 2026. Precios: API pública de Hypixel. Iconos: datos de <a href="https://sky.shiiyu.moe" target="_blank" rel="noopener">SkyCrypt</a>, con respaldo de SkyCofl. Packs: <a href="https://modrinth.com/resourcepack/furfsky-reborn" target="_blank" rel="noopener">FurfSky Reborn</a>, de FurfSky Team; Hypixel Plus, de ic22487; SkyBlock Legacy, de nightlibra. Página no afiliada a Hypixel, SkyCrypt, Mojang ni Microsoft, ni respaldada por ellos.</footer>
-<script type="application/json" id="datos">/*DATOS*/</script>
+<style>
+/*TEMA*/</style><script type="application/json" id="datos">/*DATOS*/</script>
 <script>{
 const $=i=>document.getElementById(i),D=JSON.parse($('datos').textContent);
 const RAR=['Common','Uncommon','Rare','Epic','Legendary','Mythic','Divine','Special','Very Special','Ultimate','Supreme','Admin'];
@@ -288,7 +299,7 @@ lupa:'..GGGG... .GG..GG.. GG....GG. GG....GG. .GG..GG.. ..GGGGG.. ......GG. ....
 copiar:'GGGGGG... G....G... G..GGGGGG G..G....G G..G....G GGGG....G ...G....G ...G....G ...GGGGGG',
 libro:'......... GGG...GGG GGGG.GGGG GGGG.GGGG GGGG.GGGG GGGG.GGGG GGGG.GGGG ..GG.GG.. .........',
 aviso:'...GGG... ...GGG... ...GGG... ...GGG... ...GGG... ....G.... ......... ...GGG... ...GGG...'};
-const TK={gris:['#ffe08a','#d9a441','#5e3a0e','#94651f','#8a5e1f','#6b4712','#fff3c4','#2b1608'],verde:['#a6ffbe','#48f07c','#16803a','#18c455','#1b7a3b','#125c2b','#c6ffd6','#08331a'],rojo:['#ffaabb','#ff5f80','#9c1238','#d61f4b','#8e1a38','#6c1029','#ffd9e1','#3a0716'],azul:['#a9d6ff','#5aa6ff','#1a4f9e','#2a78dc','#1f4f98','#163b75','#d8ecff','#0a1f42'],oro:['#fff0b0','#ffd84a','#b0560f','#ec9d1a','#b4500f','#8c3809','#fff6d8','#3d1604']};
+const TK={gris:['#ffffff','#a9b4e8','#0a0a10','#1d1d28','#50557e','#2c2f48','#eef0f5','#000'],verde:['#e2fff2','#9df0c8','#07140f','#143026','#2f7a5c','#1a4a38','#d6ffec','#000'],rojo:['#ffe3f3','#ffa9dd','#1a0712','#3a1429','#8a3d6b','#54213f','#ffd9ef','#000'],azul:['#e6f8ff','#a9e8ff','#06131a','#12303d','#3a7f9c','#1d4a5e','#d8f5ff','#000'],oro:['#fff3dd','#ffd79a','#1a1206','#382a14','#8f6c37','#574121','#ffeccb','#000']};
 const tecla=(c,g)=>{const F=GL[g].split(' '),en=(x,y)=>F[y]?.[x]==='G',v=[];
  for(let y=0;y<15;y++){let r='';for(let x=0;x<13;x++)r+=(x%12===0&&y%14===0)?'.':y===13?'C':y===14?'B':y===0?(x<6?'H':'L'):x===0?(y<6?'H':'L'):x===12||y===12?'L':y===1||x===1?((x===11||y===11)?'R':'D'):en(x-2,y-2)?'G':en(x-3,y-2)||en(x-3,y-3)?'D':'R';v.push(r)}
  const P=pix(v.join(' ')),k=TK[c];return`<svg xmlns="http://www.w3.org/2000/svg" class="kt" viewBox="0 0 15 17" shape-rendering="crispEdges" aria-hidden="true"><path fill="${k[7]}" d="${P.o}"/>${[...'HLDRCBG'].map((n,i)=>P[n]?`<path fill="${k[i]}" d="${P[n]}"/>`:'').join('')}</svg>`};
@@ -296,21 +307,27 @@ const TC={berserk:'rojo',archer:'verde',mage:'azul',healer:'oro',aviso:'oro'};
 const ICO={copiar:tecla('gris','copiar'),wiki:tecla('gris','libro')};
 {const u=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`,r=document.documentElement.style;r.setProperty('--ck0',u(tecla('gris','vacio')));r.setProperty('--ck1',u(tecla('verde','ok')));r.setProperty('--ckd',u(tecla('gris','abajo')))}
 const ESQ='<svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6b4712" d="M0 0h11v3H9V2H7v2H4v3H2v2h1v2H0z"/><path fill="#f2c14b" d="M1 1h9v1H9V1H6v2H3v3H1v3h1v1H1z"/><path fill="#fff0b0" d="M1 1h3v1H2v2H1z"/></svg>';
+// Caché en disco (IndexedDB): precios, perfiles e iconos. Si no está disponible, todo se pide de nuevo como siempre
+const DB=new Promise(ok=>{try{const r=indexedDB.open('sb',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>ok(null)}catch{ok(null)}});
+const db=(modo,f)=>DB.then(d=>d&&new Promise(ok=>{try{const q=f(d.transaction('c',modo).objectStore('c'));q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}}));
+const saca=k=>db('readonly',s=>s.get(k)),mete=(k,v)=>db('readwrite',s=>s.put(v,k)),borra=k=>db('readwrite',s=>s.delete(k));
 let npc={};
 let fallo=false;
 let bz=null,cur=null,hits=[];
 const nom=i=>i==='SKYBLOCK_COIN'?T('Monedas'):by.get(i)?.p||i;
-// Iconos: primero SkyCrypt, luego SkyCofl o la textura oficial de la cabeza. Si todo falla quedan las iniciales
+// Iconos: primero SkyCrypt, luego la textura oficial si es una cabeza y SkyCofl. Si todo falla quedan las iniciales
 const SC='https://sky.shiiyu.moe/api/',CO='https://sky.coflnet.com/static/icon/';
+// Cabeza dibujada por Crafthead desde la textura oficial
+const cubo=t=>'https://crafthead.net/cube/'+t+'/96';
 const urls=x=>{const e=encodeURIComponent,b=x.id.replace(/-(\d+)$/,':$1');
- if(x.tex)return[SC+'head/'+x.tex,CO+e(b)];
+ if(x.tex)return[SC+'head/'+x.tex,cubo(x.tex),CO+e(b)];
  if(x.cat==='Encantamientos')return[SC+'item/ENCHANTED_BOOK',CO+'ENCHANTED_BOOK'];
  if(/^POTION_.*;/.test(x.id))return[CO+e(x.id.split(';')[0]),SC+'item/POTION'];
  return[SC+'item/'+e(b),CO+e(b)]};
-// Con un pack elegido, SkyCrypt dice qué imagen corresponde (/resolve). Se pide al verse el ítem, de a 6, y se recuerda un día
+// Con un pack elegido, SkyCrypt dice qué imagen corresponde (/resolve). Se pide al verse el ítem, de a 6, y se recuerda una semana
 const PK={FSR:['FSR','HYPIXEL_PACK'],HYPIXEL_PLUS:['HYPIXEL_PLUS','HYPIXEL_PACK'],HYPIXEL_PACK:['HYPIXEL_PACK'],HYPIXEL_SKYBLOCK_LEGACY:['HYPIXEL_SKYBLOCK_LEGACY','HYPIXEL_PACK'],VANILLA:[]};
 let mem={},act=0,sv=0;const cola=[],pend=new Map();
-try{const m=JSON.parse(localStorage.sbicon);if(Date.now()-m.t<864e5)mem=m.d;else localStorage.removeItem('sbicon')}catch{}
+try{const m=JSON.parse(localStorage.sbicon);if(Date.now()-m.t<6048e5)mem=m.d;else localStorage.removeItem('sbicon')}catch{}
 const t0=(()=>{try{return JSON.parse(localStorage.sbicon).t}catch{return Date.now()}})();
 const guarda=()=>{clearTimeout(sv);sv=setTimeout(()=>{try{localStorage.sbicon=JSON.stringify({t:t0,d:mem})}catch{}},800)};
 const sid=x=>/^POTION_.*;/.test(x.id)?'POTION':x.id.replace(/-(\d+)$/,':$1');
@@ -318,10 +335,18 @@ const nores=x=>/NPC|Mobs|Encantamientos/.test(x.cat);
 const sigue=()=>{while(act<6&&cola.length){const[k,x,p,ok]=cola.shift();act++;
  fetch(SC+'item/'+encodeURIComponent(sid(x))+'/resolve?enabledPacks='+encodeURIComponent(JSON.stringify(PK[p])),{signal:AbortSignal.timeout(15000)}).then(async r=>{if(r.status===404)return'';if(!r.ok)throw 0;const u=new URL((await r.json()).texture,SC);return/(^|\.)shiiyu\.moe$/.test(u.hostname)&&u.protocol==='https:'?u.href:''}).then(u=>{mem[k]=u;guarda();ok(u)},()=>ok('')).finally(()=>{act--;pend.delete(k);sigue()})}};
 const resuelve=(x,p)=>{const k=p+'|'+sid(x);if(k in mem)return Promise.resolve(mem[k]);if(!pend.has(k))pend.set(k,new Promise(ok=>cola.push([k,x,p,ok])));sigue();return pend.get(k)};
+// Cada icono se guarda con la imagen que funcionó: 30 días si vino de la primera fuente y 1 si fue de una de respaldo.
+// Vencido, se pide de nuevo y el guardado queda como última opción
+const fotos=new Map(),enCurso=new Set();
+const guardado=async k=>{if(!fotos.has(k)){const g=await saca('i|'+k);if(!fotos.has(k)&&g?.b)fotos.set(k,{v:g.v,u:URL.createObjectURL(g.b)})}return fotos.get(k)};
+const ponG=(m,k,U,g)=>{m.dataset.k=k;m.dataset.p=U[0];pon(m,g?[...U,g.u]:U)};
+document.addEventListener('load',e=>{const m=e.target,k=m.dataset?.k,u=m.src;if(!k||!u.startsWith('https:')||enCurso.has(k))return;enCurso.add(k);
+ fetch(u,{cache:'force-cache',referrerPolicy:'no-referrer'}).then(async r=>{const b=await r.blob();if(!r.ok||!b.type.startsWith('image/'))return;const v=Date.now()+(u===m.dataset.p?2592e6:864e5);await mete('i|'+k,{v,b});fotos.set(k,{v,u:URL.createObjectURL(b)})}).catch(()=>{}).finally(()=>enCurso.delete(k))},true);
 const pon=(m,U)=>{m.dataset.alt=U.slice(1).join(' ');m.src=U[0]};
-const ojo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ojo.unobserve(e.target);const m=e.target,x=by.get(m.dataset.i),p=$('pack').value;if(nores(x)){pon(m,urls(x));continue}
- resuelve(x,p).then(u=>{if(m.isConnected&&$('pack').value===p)pon(m,u?[u,...urls(x)]:urls(x))})}},{rootMargin:'120px'});
-new MutationObserver(ms=>{for(const a of ms)for(const n of a.addedNodes)if(n.nodeType===1)n.querySelectorAll('img[data-i]').forEach(m=>ojo.observe(m))}).observe(document.querySelector('main'),{childList:true,subtree:true});
+const ojo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ojo.unobserve(e.target);const m=e.target,h=m.dataset.h,x=by.get(m.dataset.i),p=$('pack').value,k=h?'h|'+h:(nores(x)?'':p)+'|'+x.id,sirve=()=>m.isConnected&&(h||$('pack').value===p);
+ guardado(k).then(async g=>{if(!sirve())return;if(g?.v>Date.now())return pon(m,[g.u]);if(h)return ponG(m,k,[SC+'head/'+h,cubo(h)],g);if(nores(x))return ponG(m,k,urls(x),g);
+  const u=await resuelve(x,p);if(sirve())ponG(m,k,u?[u,...urls(x)]:urls(x),g)})}},{rootMargin:'120px'});
+new MutationObserver(ms=>{for(const a of ms)for(const n of a.addedNodes)if(n.nodeType===1)n.querySelectorAll('img[data-i],img[data-h]').forEach(m=>ojo.observe(m))}).observe(document.querySelector('main'),{childList:true,subtree:true});
 document.addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const n=(m.dataset.alt||'').split(' ').filter(Boolean);if(n.length)pon(m,n);else m.style.visibility='hidden'},true);
 const ic=(i,n,btn)=>{const x=by.get(i),nm=nom(i),ab=nm.split(' ').filter(w=>/^[\p{L}\d]/u.test(w)).map(w=>w[0]).slice(0,2).join('')||'?';
  const q=n>1?`<em>${n>9999?fmt(n/1000)+'k':n}</em>`:'';
@@ -543,7 +568,7 @@ const NV={"xp":[50,125,200,300,500,750,1000,1500,2000,3500,5000,7500,10000,15000
 const APP='__TAURI__' in window,SUELTA=APP||location.protocol==='file:';
 const LOCAL=SUELTA||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const lee=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},pone=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage[k]=JSON.stringify(v)}catch{}};
-let pf=null,pi=0,pt='hab',pe='',pn='',IT=[],pseq=0;const pcache=new Map();
+let pf=null,pfA=null,pi=0,pt='hab',pe='',pn='',IT=[],pseq=0;const pcache=new Map();
 const nbt=b=>{const v=new DataView(b.buffer,b.byteOffset,b.byteLength),d=new TextDecoder;let p=0;
  const s=()=>{const n=v.getUint16(p);p+=2+n;return d.decode(b.subarray(p-n,p))},i4=()=>{p+=4;return v.getInt32(p-4)};
  const r=t=>{switch(t){case 1:return v.getInt8(p++);case 2:p+=2;return v.getInt16(p-2);case 3:return i4();case 4:p+=8;return Number(v.getBigInt64(p-8));case 5:p+=4;return v.getFloat32(p-4);case 6:p+=8;return v.getFloat64(p-8);
@@ -562,7 +587,7 @@ const obj=t=>{const g=t?.tag;if(!g)return null;const e=g.ExtraAttributes||{},D=g
  return{id,name:String(D.Name||id),n:t.Count||1,hd:e.skin||!by.has(id)?hd:'',...rareza((D.Lore||[]).map(String))}};
 const mira=x=>IT.push(x)-1;
 const ini=n=>plain(n).split(' ').filter(w=>/^[\p{L}\d]/u.test(w)).map(w=>w[0]).slice(0,2).join('')||'?';
-const cara=x=>`<span style="color:${RC[x.r]||'#fff'}">${esc(ini(x.name))}</span>${x.hd?`<img src="${SC}head/${esc(x.hd)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:by.has(x.id)?`<img data-i="${esc(x.id)}" alt="" decoding="async" referrerpolicy="no-referrer">`:''}${x.n>1?`<em>${x.n}</em>`:''}`;
+const cara=x=>`<span style="color:${RC[x.r]||'#fff'}">${esc(ini(x.name))}</span>${x.hd?`<img data-h="${esc(x.hd)}" alt="" decoding="async" referrerpolicy="no-referrer">`:by.has(x.id)?`<img data-i="${esc(x.id)}" alt="" decoding="async" referrerpolicy="no-referrer">`:''}${x.n>1?`<em>${x.n}</em>`:''}`;
 const rcs=x=>x.r>=0?` style="--rc:${RC[x.r]}"`:'';
 const casilla=x=>x?`<button type="button" class="ic${x.r>=0?' rz':''}"${rcs(x)} data-pi="${mira(x)}" title="${esc(plain(x.name))}" aria-label="${esc(plain(x.name)+(x.n>1?' x'+x.n:''))}">${cara(x)}</button>`:'<span class="ic"></span>';
 const fila=(x,vac)=>x?`<li><button type="button" class="ln" data-pi="${mira(x)}"><span class="ic${x.r>=0?' rz':''}"${rcs(x)} aria-hidden="true">${cara(x)}</span><span><em style="color:${RC[x.r]||'#fff'}">${esc(plain(x.name))}</em><small>${esc(x.sub||RAR[x.r]||'')}</small></span></button></li>`:`<li><div class="ln"><span class="ic" aria-hidden="true"></span><span><small>${T(vac)}</small></span></div></li>`;
@@ -590,20 +615,23 @@ const ERR={no_existe:'No existe una cuenta de Minecraft con ese nickname. Revisa
 const falla=c=>{throw{c}};
 const CAMPOS=['player_data','pets_data','leveling','currencies','fairy_soul','inventory','accessory_bag_storage','dungeons','slayer','skill_tree','loadout','jacobs_contest'];
 async function trae(nick){
- const k=nick.toLowerCase(),c=pcache.get(k);if(c&&Date.now()-c.t<3e5)return c.d;let d;const op={signal:AbortSignal.timeout(20000)},key=lee('sbkey','');
+ const k=nick.toLowerCase();let d;const op={signal:AbortSignal.timeout(20000)},key=lee('sbkey','');
  if(LOCAL&&key){const r=await fetch('https://playerdb.co/api/player/minecraft/'+encodeURIComponent(nick),op).catch(()=>falla('red')),j=await r.json().catch(()=>({})),pl=j.data?.player;if(!pl)falla(r.status===429?'limite':r.status>=500&&!/invalid|not.?found/i.test(j.code||'')?'red':'no_existe');
   const h=await fetch('https://api.hypixel.net/v2/skyblock/profiles?uuid='+pl.raw_id,{...op,headers:{'API-Key':key}}).catch(()=>falla('red'));if(h.status===403)falla('key');if(h.status===429)falla('limite');if(!h.ok)falla('red');
   const q=await h.json();d={nombre:pl.username,uuid:pl.raw_id,perfiles:(q.profiles||[]).filter(p=>p.members?.[pl.raw_id]).map(p=>{const m=p.members[pl.raw_id];return{id:p.profile_id,nombre:p.cute_name,elegido:!!p.selected,modo:p.game_mode||'',banco:p.banking?.balance??null,social:Object.values(p.members).reduce((t,x)=>t+(x.player_data?.experience?.SKILL_SOCIAL||0),0),miembros:Object.keys(p.members).length,member:Object.fromEntries(CAMPOS.filter(c=>m[c]).map(c=>[c,m[c]]))}})}}
  else if(SUELTA)falla('usakey');
  else{const r=await fetch('perfiles.php?nick='+encodeURIComponent(nick),op).catch(()=>falla(/claude/.test(location.hostname)?'vista':'red'));let j;try{j=await r.json()}catch{falla(/claude/.test(location.hostname)?'vista':LOCAL?'usakey':'sinphp')}if(j.error)falla(ERR[j.error]?j.error:'red');d=j}
- if(!d.perfiles?.length)falla('sin_perfiles');pcache.set(k,{t:Date.now(),d});return d}
+ if(!d.perfiles?.length)falla('sin_perfiles');const g={t:Date.now(),d:JSON.stringify(d)};mete('p|'+d.nombre.toLowerCase(),g);pcache.set(k,{t:g.t,d});return d}
+// El perfil guardado se muestra al tiro. Si tiene más de 5 minutos, se renueva por detrás
 async function perfil(nick,cute,push){
  nick=nick.trim();if(!nick)return;$('pq').value=nick;const s=++pseq;pe='';pn=nick;if(!/^\w{1,16}$/.test(nick)&&!/^[0-9a-f-]{32,36}$/i.test(nick)){pf=null;pe='nick';return perfiles()}
- pf=null;pe='…';perfiles();
- try{const d=await trae(nick);if(s!==pseq)return;elige(d,cute);const r=[d.nombre,...lee('sbrec',[]).filter(n=>n.toLowerCase()!==d.nombre.toLowerCase())].slice(0,6);pone('sbrec',r);if(push)pon2('perfil-'+d.nombre)}
- catch(e){if(s!==pseq)return;pf=null;pe=ERR[e?.c]?e.c:'red'}
+ const k=nick.toLowerCase();let g=pcache.get(k);if(!g){pf=null;pe='…';perfiles();g=await saca('p|'+k);if(s!==pseq)return;if(g){g={t:g.t,d:JSON.parse(g.d)};pcache.set(k,g)}}
+ if(g){elige(g.d,cute);pfA=Date.now()-g.t<3e5?null:['Buscando datos nuevos. Se muestran los guardados: {0}',g.t]}
+ if(pfA)perfiles();
+ try{const d=g&&!pfA?g.d:await trae(nick);if(s!==pseq)return;if(d!==g?.d)elige(d,g?pf.perfiles[pi].nombre:cute);const R=[d.nombre,...lee('sbrec',[]).filter(n=>n.toLowerCase()!==d.nombre.toLowerCase())],r=R.slice(0,6);pone('sbrec',r);for(const n of R.slice(6))if(n!==lee('sbmio',''))borra('p|'+n.toLowerCase());if(push)pon2('perfil-'+d.nombre)}
+ catch(e){if(s!==pseq)return;const c=ERR[e?.c]?e.c:'red';if(g&&!/no_existe|sin_perfiles/.test(c))pfA=['No se pudo actualizar. Se muestran los datos guardados: {0}',g.t];else pf=null,pe=c}
  perfiles()}
-const elige=(d,cute)=>{pf=d;pe='';const n=d.perfiles.findIndex(p=>p.nombre===cute);pi=n>=0?n:Math.max(0,d.perfiles.findIndex(p=>p.elegido))};
+const elige=(d,cute)=>{pf=d;pe='';pfA=null;skErr='';const n=d.perfiles.findIndex(p=>p.nombre===cute);pi=n>=0?n:Math.max(0,d.perfiles.findIndex(p=>p.elegido))};
 const MODO={ironman:'Ironman',island:'Stranded',bingo:'Bingo'};
 const vacio=t=>`<p class="nota av">${tecla('oro','aviso')}${T(t)}</p>`;
 const OFF='El jugador tiene oculto este apartado. Se activa en el juego, en SkyBlock Menu, Settings, API Settings.';
@@ -619,12 +647,14 @@ function perfiles(){
  const m=p.member,L=p.L,H=habil(m,p),A=m.accessory_bag_storage||{},pet=L.pets.find(x=>x.active),prom=H&&H.filter(([h])=>!/runec|social/.test(h[0])).reduce((t,[,o])=>t+o.l,0)/10;
  const C=[['Nivel de SkyBlock',m.leveling?.experience===undefined?null:fmt(Math.floor(m.leveling.experience/100))],['Promedio de habilidades',H&&fmt(prom)],['Purse',m.currencies?.coin_purse===undefined?null:corto(m.currencies.coin_purse)],['Banco',p.banco===null||p.banco===undefined?null:corto(p.banco)],['Magical Power máximo',A.highest_magical_power?fmt(A.highest_magical_power):null],['Fairy Souls',m.fairy_soul?.total_collected?fmt(m.fairy_soul.total_collected):null]];
  const EQ=['Sin casco','Sin chestplate','Sin leggings','Sin botas'],E4=['Sin necklace','Sin cloak','Sin belt','Sin gloves'];
- P.innerHTML=`${pf.ej?`<p class="inv nota esp" style="color:var(--pink)">${T('Perfil inventado para mostrar cómo se ve la página. No es de un jugador real.')}</p>`:''}
+ const PJ='<div id="skv"></div>';
+ P.innerHTML=`${pf.ej?`<p class="inv nota esp" style="color:var(--pink)">${T('Perfil inventado para mostrar cómo se ve la página. No es de un jugador real.')}</p>`:''}${pfA?`<p class="inv nota esp" role="status" style="color:var(--pink)">${T(pfA[0],hora(pfA[1]))}</p>`:''}
  <div class="inv"><div class="pft"><span class="ic" aria-hidden="true"><span>${esc(pf.nombre.slice(0,2))}</span>${pf.uuid?`<img src="https://crafthead.net/helm/${esc(pf.uuid)}/76" alt="" referrerpolicy="no-referrer">`:''}</span><div><h2>${esc(pf.nombre)}</h2><p>${esc(T('Perfil {0}',p.nombre))}${MODO[p.modo]?', '+MODO[p.modo]:''}${p.miembros>1?', '+T('co-op de {0}',p.miembros):''}</p></div>${pf.ej?'':`<button type="button" class="b mio" id="pmi" aria-pressed="${mio===pf.nombre}">${tecla(mio===pf.nombre?'verde':'gris',mio===pf.nombre?'ok':'persona')}${T('Mi perfil')}</button>`}</div>
  ${pf.perfiles.length>1?`<div class="chs">${pf.perfiles.map((x,i)=>`<button type="button" class="b" data-pp="${i}" aria-pressed="${i===pi}">${esc(x.nombre)}${MODO[x.modo]?' ('+MODO[x.modo]+')':''}</button>`).join('')}</div>`:''}
  <dl class="cif">${C.map(([t,v])=>`<div><dt>${T(t)}</dt><dd>${v??T('Oculto')}</dd></div>`).join('')}</dl></div>
- <div class="inv">${L.armor||L.equip?`<div class="kit"><div><h3>${T('Armadura')}</h3><ul>${EQ.map((t,i)=>fila(L.armor?.[i],t)).join('')}</ul></div><div class="ver">${pet?`<ul><li><button type="button" class="ln" data-pi="${mira(pet)}"><span class="ic" aria-hidden="true">${cara(pet)}</span><span><em style="color:${RC[pet.r]||'#fff'}">${esc(pet.name)}</em><small>${esc(pet.sub)}</small></span></button></li></ul>`:`<small>${T('Sin mascota activa')}</small>`}</div><div class="azul"><h3>${T('Equipamiento')}</h3><ul>${E4.map((t,i)=>fila(L.equip?.[i],t)).join('')}</ul></div></div>`:vacio(OFF)}</div>
- <div class="inv pfc"><div class="tabs">${PT.map(([k,t,g])=>`<button type="button" class="b" data-pt="${k}" aria-pressed="${k===pt}" style="display:inline-flex;align-items:center;gap:8px">${tecla('gris',g)}${T(t)}</button>`).join('')}</div>${PV[pt](p,m,L,H)}</div>`}
+ <div class="inv">${L.armor||L.equip?`<div class="kit"><div><h3>${T('Armadura')}</h3><ul>${EQ.map((t,i)=>fila(L.armor?.[i],t)).join('')}</ul><h3>${T('Mascota')}</h3><ul>${fila(pet,'Sin mascota activa')}</ul></div><div class="ver">${PJ}</div><div class="azul"><h3>${T('Equipamiento')}</h3><ul>${E4.map((t,i)=>fila(L.equip?.[i],t)).join('')}</ul></div></div>`:`<div class="ver" style="margin-bottom:14px">${PJ}</div>`+vacio(OFF)}</div>
+ <div class="inv pfc"><div class="tabs">${PT.map(([k,t,g])=>`<button type="button" class="b" data-pt="${k}" aria-pressed="${k===pt}" style="display:inline-flex;align-items:center;gap:8px">${tecla('gris',g)}${T(t)}</button>`).join('')}</div>${PV[pt](p,m,L,H)}</div>`;
+ personaje()}
 const SLA=[['zombie','Revenant'],['spider','Tarantula'],['wolf','Sven'],['enderman','Voidgloom'],['blaze','Demonlord'],['vampire','Bloodfiend']];
 const cofre=(l,hot)=>`<div class="cof">${l.map((x,i)=>(hot&&i===27?'<hr>':'')+casilla(x)).join('')}</div>`;
 const PV={
@@ -638,6 +668,23 @@ inv:(p,m,L)=>L.inv||L.cajas.length?`<div class="caj">${L.inv?`<div><h3>${T('Inve
 set:(p,m,L)=>L.sets.length?`<div class="sts">${L.sets.map(([t,k,l])=>`<div><small>${T(t,k)}</small><div class="cof">${l.map(casilla).join('')}</div></div>`).join('')}</div>`:`<p>${T('Este perfil no muestra sets guardados.')}</p>`,
 pet:(p,m,L)=>L.pets.length?`<ul class="pe">${L.pets.map(x=>fila(x)).join('')}</ul>`:`<p>${T('Sin mascotas.')}</p>`};
 function detalle(x){const g=$('dg');g.innerHTML=`${ESQ.repeat(4)}<div class="dgs"><div class="cab" style="--rc:${RC[x.r]||'#b9b9c4'}"><span class="ic" aria-hidden="true">${cara({...x,n:1})}</span><div><h2>${/§/.test(x.name)?mc(x.name):`<span style="color:${RC[x.r]||'#fff'}">${esc(x.name)}</span>`}</h2>${x.E.length?`<div class="et">${x.E.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div></div>${x.L.map(linea).join('')}<div class="acc"><button type="button" class="b" id="dgx">${tecla('rojo','no')}${T('Cerrar')}</button>${by.has(x.id)?`<button type="button" class="b" data-go="${esc(x.id)}">${tecla('gris','libro')}${T('Ver ficha del ítem')}</button>`:''}</div></div>`;g.showModal()}
+// Personaje en 3D con skinview3d. Un solo visor para toda la sesión: perfiles() rehace el HTML y aquí se vuelve a colgar su canvas
+const STEVE='c06f89064c8a49119c29ea1dbd1aab82';let visor=null,skU='',skErr='';
+const carga3d=()=>visor??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='skinview3d.js';s.onload=ok;s.onerror=no;document.head.append(s)}).then(()=>{
+ const v=new skinview3d.SkinViewer({width:170,height:270,pixelRatio:Math.max(2,devicePixelRatio),zoom:.85,renderPaused:true}),c=v.controls;c.enableZoom=c.enablePan=false;v.canvas.style.touchAction='pan-y';v.canvas.setAttribute('role','img');v.playerWrapper.rotation.y=.45;
+ // Sin gastar GPU cuando el personaje no está a la vista
+ new IntersectionObserver(e=>{v.renderPaused=!e.at(-1).isIntersecting}).observe(v.canvas);return v});
+const imagen=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const anima=v=>{if(!mueve())v.animation=null;else if(!v.animation)v.animation=new skinview3d.IdleAnimation()};
+async function personaje(){
+ const u=pf.ej?STEVE:pf.uuid,quita=()=>$('skv')?.classList.add('sin');if(!u||skErr===u)return quita();
+ let v;try{v=await carga3d()}catch{return quita()}
+ const h=$('skv');if(!h||(pf?.ej?STEVE:pf?.uuid)!==u)return;
+ v.canvas.setAttribute('aria-label',T('Personaje de {0}. Arrastra para girarlo.',pf.nombre));v.canvas.title=T('Arrastra para girarlo');h.replaceChildren(v.canvas);anima(v);
+ if(skU===u)return;skU=u;v.loadSkin(null);v.loadCape(null);v.resetCameraPose();
+ try{const i=await imagen('https://crafthead.net/skin/'+u);if(skU===u)v.loadSkin(i)}catch{if(skU===u){skU='';skErr=u;quita()}return}
+ // La mayoría no tiene capa: en ese caso responde 404
+ try{const i=await imagen('https://crafthead.net/cape/'+u);if(skU===u)v.loadCape(i)}catch{}}
 // Perfil de ejemplo, armado con los ítems de la base
 const ejemplo=()=>{const it=(i,n=1)=>{const x=by.get(i);return x?{id:i,name:x.name.replace('[Lvl {LVL}] ',''),n,hd:'',...rareza(x.lore.split('\n'))}:null},r=(l,n)=>[...l.map(a=>Array.isArray(a)?it(...a):a?it(a):null),...Array(n).fill(null)].slice(0,n);
  const m={player_data:{experience:{SKILL_FARMING:61e6,SKILL_MINING:74e6,SKILL_COMBAT:98e6,SKILL_FORAGING:9e6,SKILL_FISHING:14e6,SKILL_ENCHANTING:112e6,SKILL_ALCHEMY:57e6,SKILL_TAMING:49e6,SKILL_HUNTING:2.1e6,SKILL_CARPENTRY:6e6,SKILL_RUNECRAFTING:3e4,SKILL_SOCIAL:21e3}},leveling:{experience:24735},currencies:{coin_purse:18450230},fairy_soul:{total_collected:228},accessory_bag_storage:{selected_power:'silky',highest_magical_power:1042},skill_tree:{experience:{mining:71e4,foraging:52e3}},
@@ -653,7 +700,7 @@ $('vp').addEventListener('click',()=>{pon2(pf?'perfil-'+(pf.ej?'ejemplo':pf.nomb
 $('pfb').addEventListener('submit',e=>{e.preventDefault();perfil($('pq').value,'',1)});
 $('pf').addEventListener('submit',e=>{if(e.target.id!=='kfo')return;e.preventDefault();const v=$('kin').value.trim();if(!v)return;pone('sbkey',v);if(pe==='usakey'&&pn)perfil(pn);else perfiles()});
 $('pf').addEventListener('click',e=>{const q=s=>e.target.closest(s),a=q('[data-nk]'),b=q('[data-pp]'),c=q('[data-pt]'),d=q('[data-pi]');
- if(a)perfil(a.dataset.nk,'',1);else if(q('#pej')){++pseq;elige(ejemplo());pon2('perfil-ejemplo');perfiles()}else if(q('#kdel')){pone('sbkey',null);pcache.clear();perfiles()}
+ if(a)perfil(a.dataset.nk,'',1);else if(q('#pej')){++pseq;elige(ejemplo());pon2('perfil-ejemplo');perfiles()}else if(q('#kdel')){pone('sbkey',null);pcache.clear();borra(IDBKeyRange.bound('p|','p|\uffff'));perfiles()}
  else if(q('#pmi')){pone('sbmio',lee('sbmio','')===pf.nombre?null:pf.nombre);perfiles();$('pmi').focus({preventScroll:true})}
  else if(b){pi=+b.dataset.pp;pon2('perfil-'+pf.nombre+'-'+pf.perfiles[pi].nombre);perfiles()}
  else if(c){pt=c.dataset.pt;perfiles();$('pr').querySelector(`[data-pt=${pt}]`).focus({preventScroll:true})}
@@ -662,29 +709,35 @@ $('pf').addEventListener('click',e=>{const q=s=>e.target.closest(s),a=q('[data-n
 const calma=matchMedia('(prefers-reduced-motion:reduce)'),mueve=()=>$('ani').checked&&!calma.matches;
 const pausa=()=>document.documentElement.classList.toggle('quieto',!$('ani').checked);
 if(lee('sbani',1)===0)$('ani').checked=false;pausa();
-$('ani').addEventListener('change',()=>{pone('sbani',$('ani').checked?1:0);pausa()});
+$('ani').addEventListener('change',()=>{pone('sbani',$('ani').checked?1:0);pausa();visor?.then(anima,()=>{})});
 // ---------- App de escritorio: versión y actualizaciones ----------
 const ACT={sin_config:'Esta copia no tiene configurado de dónde actualizarse.',sin_version:'Todavía no hay versiones publicadas.',red:'No se pudo consultar. Revisa tu internet y vuelve a intentar.',instalar:'No se pudo instalar la actualización. Tu versión actual sigue funcionando.'};
-let apV='',apE=null,nv=null,nvE=null,bajando=false;
+let apV='',apE=null,nv=null,nvE=null,bajando=false,acT=0;
+// Aviso junto al botón de la barra: el resultado se va solo
+const avisa=ms=>{clearTimeout(acT);$('acm').hidden=!ms;if(ms>0)acT=setTimeout(()=>avisa(0),ms)};
 // Repinta los textos: también se usa al cambiar de idioma
-function app(){if(!APP)return;$('apv').hidden=false;$('apn').textContent=T('Versión {0}',apV);$('ape').textContent=apE?T(...apE):'';if(nv)$('nvh').textContent=T('Versión {0} disponible',nv.version),$('nvt').textContent=nv.notas||T('Incluye mejoras y correcciones.');$('nve').hidden=!nvE;$('nve').textContent=nvE?T(...nvE):''}
+function app(){if(!APP)return;$('apv').hidden=$('act').hidden=false;$('act').classList.toggle('hay',!!nv);$('apn').textContent=T('Versión {0}',apV);$('ape').textContent=$('acm').textContent=apE?T(...apE):'';if(nv)$('nvh').textContent=T('Versión {0} disponible',nv.version),$('nvt').textContent=nv.notas||T('Incluye mejoras y correcciones.');$('nve').hidden=!nvE;$('nve').textContent=nvE?T(...nvE):''}
 if(APP){const{invoke,Channel}=window.__TAURI__.core;
  const busca=async manual=>{if(bajando)return;$('apb').disabled=true;if(manual)apE=['Buscando actualizaciones'],app();
   try{const n=await invoke('buscar_actualizacion');if(n&&(manual||lee('sbsalta','')!==n.version)){nv=n;nvE=null;$('nva').hidden=false}if(manual||n)apE=n?['Versión {0} disponible',n.version]:['Ya tienes la última versión.']}catch(e){if(manual)apE=[ACT[e]||ACT.red]}
   $('apb').disabled=false;app()};
  $('nva').insertAdjacentHTML('afterbegin',ESQ.repeat(4));
  $('apb').addEventListener('click',()=>busca(true));
+ $('act').addEventListener('click',async()=>{const a=$('act');if(bajando||a.ariaBusy==='true')return;a.ariaBusy='true';menu(false);avisa(-1);await busca(true);a.ariaBusy='false';avisa(nv&&!$('nva').hidden?0:6000)});
  // "Ahora no" calla el aviso de esa versión; el botón de ajustes la sigue ofreciendo
  $('nvn').addEventListener('click',()=>{pone('sbsalta',nv.version);$('nva').hidden=true});
  $('nvi').addEventListener('click',async()=>{if(bajando)return;bajando=true;$('nvi').disabled=$('nvn').disabled=true;const b=$('nvb'),s=b.firstElementChild;b.hidden=false;s.style.width='0';let r=0;nvE=['Descargando'];app();
   const c=new Channel();c.onmessage=m=>{if(m.fin){s.style.width='100%';nvE=['Instalando. La aplicación se va a reiniciar.'];app();return}r+=m.bytes;if(m.total){const p=Math.min(100,Math.floor(r/m.total*100));s.style.width=p+'%';b.setAttribute('aria-valuenow',p);nvE=['Descargando, {0}%',p];app()}};
   try{await invoke('instalar_actualizacion',{avance:c})}catch(e){nvE=[ACT[e]||ACT.instalar];b.hidden=true;bajando=false;$('nvi').disabled=$('nvn').disabled=false;app()}});
  invoke('version').then(v=>{apV=v;app()});setTimeout(busca,3000);setInterval(busca,216e5)}
-// ---------- Ajustes: pack de iconos ----------
-$('aj').innerHTML=tecla('gris','ajustes');$('vp').insertAdjacentHTML('afterbegin',tecla('gris','persona'));$('vi').insertAdjacentHTML('afterbegin',tecla('gris','cofre'));$('vl').insertAdjacentHTML('afterbegin',tecla('gris','pechera'));$('vb').insertAdjacentHTML('afterbegin',tecla('gris','moneda'));$('ref').insertAdjacentHTML('afterbegin',tecla('verde','recargar'));$('lim').insertAdjacentHTML('afterbegin',tecla('rojo','no'));$('ir').innerHTML=tecla('azul','lupa');
+// ---------- Ajustes: adorno y pack de iconos ----------
+const ado=n=>{document.documentElement.dataset.ad=n;for(const b of $('ads').children)b.setAttribute('aria-pressed',+b.dataset.ad===n)};
+ado([1,2,3].includes(lee('sbad'))?lee('sbad'):1);
+$('ads').addEventListener('click',e=>{const n=+e.target.dataset.ad;if(n){ado(n);pone('sbad',n)}});
+$('aj').innerHTML=tecla('gris','ajustes');$('act').innerHTML=tecla('azul','abajo');$('vp').insertAdjacentHTML('afterbegin',tecla('gris','persona'));$('vi').insertAdjacentHTML('afterbegin',tecla('gris','cofre'));$('vl').insertAdjacentHTML('afterbegin',tecla('gris','pechera'));$('vb').insertAdjacentHTML('afterbegin',tecla('gris','moneda'));$('ref').insertAdjacentHTML('afterbegin',tecla('verde','recargar'));$('lim').insertAdjacentHTML('afterbegin',tecla('rojo','no'));$('ir').innerHTML=tecla('azul','lupa');
 const menu=o=>{$('menu').hidden=!o;$('aj').setAttribute('aria-expanded',o)};
 const pks=()=>{$('packs').innerHTML=[...$('pack').options].map(o=>`<button type="button" class="b" data-pk="${o.value}" aria-pressed="${o.selected}">${T(o.text)}</button>`).join('')};
-$('aj').addEventListener('click',()=>{pks();menu($('menu').hidden)});
+$('aj').addEventListener('click',()=>{avisa(0);pks();menu($('menu').hidden)});
 $('packs').addEventListener('click',e=>{const k=e.target.dataset.pk;if(!k)return;$('pack').value=k;$('pack').dispatchEvent(new Event('change'));pks();$('packs').querySelector(`[data-pk="${k}"]`).focus()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.der'))menu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){menu(false);$('aj').focus()}});
@@ -705,15 +758,24 @@ const buscar=()=>{clearTimeout(tm);filtra();(vis===2?$('bt').querySelector('[dat
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});
 $('ir').addEventListener('click',()=>{if($('q').value.trim())buscar();else $('q').focus()});
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
-let es0=['Cargando precios del Bazaar'];const estado=(s,t)=>{es0=[s,t];$('est').textContent=T(s,t?new Date(t).toLocaleTimeString(lang==='en'?'en-US':'es-CL',{hour:'2-digit',minute:'2-digit'}):'')};
+// Hora, y también el día si no es de hoy
+const hoy=t=>new Date(t).toDateString()===new Date().toDateString();
+const hora=t=>new Date(t).toLocaleString(lang==='en'?'en-US':'es-CL',{hour:'2-digit',minute:'2-digit',...hoy(t)?{}:{day:'numeric',month:'short'}});
+const PRE='Precios del Bazaar de las {0}';
+let es0=['Cargando precios del Bazaar'];const estado=(s,t)=>{es0=[s,t];$('est').textContent=T(s===PRE&&!hoy(t)?'Precios del Bazaar del {0}':s,t?hora(t):'')};
+// Se parte con los precios guardados y se piden de nuevo solo si tienen más de un minuto, o cinco al volver al Bazaar
+let bzT=0,bzU=0;
+const usaBz=g=>{bz=g.d;bzT=g.t;bzU=g.u;fallo=false;filas();if(vis===2)tabla();estado(PRE,g.u);if(cur)show(cur)};
+const preciosG=saca('bz').then(g=>{if(g&&!bz)usaBz(g)}).catch(()=>{});
 async function precios(){
- $('ref').disabled=true;estado('Cargando precios del Bazaar');
- try{const r=await fetch('https://api.hypixel.net/v2/skyblock/bazaar',{signal:AbortSignal.timeout(20000)});if(!r.ok)throw 0;const j=await r.json();if(!j.success)throw 0;bz=j.products;fallo=false;filas();if(vis===2)tabla();estado('Precios del Bazaar de las {0}',j.lastUpdated);if(cur)show(cur)}
- catch{estado(bz?'No se pudo actualizar. Se muestran los precios anteriores.':'Sin precios');if(!bz){fallo=true;if(vis===2)tabla()}}
+ if($('ref').disabled)return;$('ref').disabled=true;if(!bz)estado('Cargando precios del Bazaar');
+ try{const r=await fetch('https://api.hypixel.net/v2/skyblock/bazaar',{signal:AbortSignal.timeout(20000)});if(!r.ok)throw 0;const j=await r.json();if(!j.success)throw 0;const uno=l=>l?.length?[{pricePerUnit:l[0].pricePerUnit}]:[],g={t:Date.now(),u:j.lastUpdated,d:Object.fromEntries(Object.entries(j.products).map(([k,p])=>[k,{quick_status:p.quick_status,buy_summary:uno(p.buy_summary),sell_summary:uno(p.sell_summary)}]))};usaBz(g);mete('bz',g)}
+ catch{bz?estado('No se pudo actualizar. Se muestran los precios guardados: {0}',bzU):estado('Sin precios');if(!bz){fallo=true;if(vis===2)tabla()}}
  $('ref').disabled=false}
 $('ref').addEventListener('click',precios);
+$('vb').addEventListener('click',()=>{if(bzT&&Date.now()-bzT>3e5)precios()});
 // Precio de venta a NPC: viene del listado oficial de ítems y se recuerda un día
-async function precioNpc(){try{const m=JSON.parse(localStorage.sbnpc);if(Date.now()-m.t<864e5){npc=m.d;return}}catch{}
+async function precioNpc(){try{const m=JSON.parse(localStorage.sbnpc);npc=m.d;if(Date.now()-m.t<864e5)return}catch{}
  try{const j=await(await fetch('https://api.hypixel.net/v2/resources/skyblock/items')).json();npc=Object.fromEntries(j.items.filter(i=>i.npc_sell_price>0).map(i=>[i.id,i.npc_sell_price]));if(cur)show(cur);try{localStorage.sbnpc=JSON.stringify({t:Date.now(),d:npc})}catch{}}catch{}}
 try{const s=JSON.parse(sessionStorage.sbq);$('q').value=s[0];$('rar').value=s[1];$('cat').value=s[2];$('lore').checked=s[3];$('rec').checked=s[4]}catch{}
 ['rar','cat','bcat'].forEach(selector);
@@ -727,5 +789,6 @@ function idioma(l,ini){lang=l;document.documentElement.lang=l;document.title=T("
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==lang)idioma(b.dataset.lang)});
 {let l='es';try{if(localStorage.sblang==='en')l='en'}catch{}idioma(l,1)}
 $('lista').insertAdjacentHTML('afterbegin',ESQ.repeat(4));
-find();const esp=/^#(loadouts|bazaar|catalogo|perfil)/.test(location.hash);if(!esp)route();if(!cur)show(by.get('HYPERION'));if(esp)route();precios();precioNpc();
+find();const esp=/^#(loadouts|bazaar|catalogo|perfil)/.test(location.hash);if(!esp)route();if(!cur)show(by.get('HYPERION'));if(esp)route();preciosG.then(()=>{if(Date.now()-bzT>6e4)precios()});precioNpc();
+Promise.all([document.fonts.load('16px Monocraft'),document.fonts.load('48px "Jacquard 24"'),preciosG]).catch(()=>{}).then(()=>quitaCarga());
 }</script></body></html>
