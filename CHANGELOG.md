@@ -4,6 +4,8 @@ Anota aquí lo que vas cambiando, bajo "Sin publicar". Al publicar, esas líneas
 
 ## Sin publicar
 
+## 1.3.0 (2026-12-29)
+
 - Loadouts para farmear en The End y en Crimson Isle, con sets de mago y de cuerpo a cuerpo para cada facción.
 - Un solo botón cambia entre español e inglés, con el mismo estilo que Ajustes.
 - El buscador queda centrado en la barra y el botón de actualizaciones, junto a Ajustes.
