@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Zen's HSkyblock Guide",
+  "version": "../package.json",
+  "identifier": "cl.dimunozc.buscadorskyblock",
+  "build": {
+    "beforeDevCommand": "npm run pagina",
+    "beforeBuildCommand": "npm run pagina",
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Zen's Guía HSkyblock",
+        "width": 1366,
+        "height": 860,
+        "minWidth": 360,
+        "minHeight": 560,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
+        "font-src": "'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net",
+        "img-src": "'self' data: blob: https:",
+        "connect-src": "ipc: http://ipc.localhost https://api.hypixel.net https://playerdb.co https://sky.shiiyu.moe",
+        "object-src": "'none'",
+        "base-uri": "'none'"
+      },
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": ["nsis", "appimage", "deb"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Utility",
+    "shortDescription": "Ítems, loadouts, Bazaar y perfiles de SkyBlock",
+    "copyright": "Diego Muñoz Cáceres. No afiliado a Hypixel, Mojang ni Microsoft.",
+    "resources": { "../pagina/LICENCIA-NEU.txt": "LICENCIA-NEU.txt" },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Spanish", "SpanishInternational", "English"]
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [],
+      "pubkey": "",
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

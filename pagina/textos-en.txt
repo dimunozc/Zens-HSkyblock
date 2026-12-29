@@ -1,0 +1,404 @@
+Zen's Guía HSkyblock|Zen's HSkyblock Guide
+Principal|Main
+Perfiles|Profiles
+Ítems|Items
+Buscar ítem|Search items
+Buscar ítem en inglés|Search items
+Buscar|Search
+Idioma|Language
+Ajustes|Settings
+Pack de iconos|Icon pack
+Hypixel oficial|Hypixel official
+Minecraft sin pack|Minecraft, no pack
+Perfiles de SkyBlock|SkyBlock profiles
+Nickname de Minecraft|Minecraft nickname
+Buscar perfil|Search profile
+Categoría del Bazaar|Bazaar category
+Toda categoría|All categories
+Ocultar los de poco movimiento|Hide low-volume products
+Cargando precios del Bazaar|Loading Bazaar prices
+Actualizar precios|Refresh prices
+Todos los ítems|All items
+Rareza|Rarity
+Toda rareza|All rarities
+Categoría|Category
+Buscar también en la descripción|Search descriptions too
+Solo fabricables|Craftable only
+Quitar filtros|Clear filters
+Páginas|Pages
+Resultados|Results
+Ver todos los ítems|See all items
+Ficha del ítem|Item details
+Datos de ítems: NotEnoughUpdates-REPO (licencia MIT), copia del 27 de diciembre de 2026. Precios: API pública de Hypixel. Iconos: datos de|Item data: NotEnoughUpdates-REPO (MIT license), copied on December 27, 2026. Prices: Hypixel public API. Icons: data from
+, con respaldo de SkyCofl. Packs:|, with SkyCofl as a fallback. Packs:
+, de FurfSky Team; Hypixel Plus, de ic22487; SkyBlock Legacy, de nightlibra. Página no afiliada a Hypixel, SkyCrypt, Mojang ni Microsoft, ni respaldada por ellos.|, by FurfSky Team; Hypixel Plus, by ic22487; SkyBlock Legacy, by nightlibra. This page is not affiliated with or endorsed by Hypixel, SkyCrypt, Mojang or Microsoft.
+Accesorios|Accessories
+Armaduras|Armor
+Armas|Weapons
+Cosméticos|Cosmetics
+Encantamientos|Enchantments
+Equipamiento|Equipment
+Herramientas|Tools
+Mascotas|Pets
+Materiales y otros|Materials and other
+Piedras de reforge|Reforge stones
+Los más recomendados|Most recommended
+Volver a la lista|Back to the list
+Copiar ID|Copy ID
+ID copiado|ID copied
+Abrir wiki|Open wiki
+Cómo se consigue|How to get it
+Mesa de crafteo|Crafting table
+Forja|Forge
+Tienda|Shop
+Intercambio|Trade
+Mejora con Kat|Kat upgrade
+Botín|Loot
+Sin precios|No prices
+Sin oferta|No offers
+Recolección|Gathering
+Pesca|Fishing
+Combate|Combat
+Primer set de cultivo, hasta Farming 29|First farming set, up to Farming 29
+Elige un cultivo principal y compra primero su herramienta. La guía recomienda hongos hasta Farming 40, con trigo como alternativa.|Pick one main crop and buy its tool first. The guide recommends mushrooms until Farming 40, with wheat as an alternative.
+Armadura|Armor
+completar Kuudra $1|completing Kuudra $1
+colección de Necron|Necron collection
+Pide |Requires 
+ y | and 
+Rareza |Rarity: 
+Herramienta|Tool
+Armadura Bustling, equipamiento Blooming, herramienta Bountiful.|Bustling armor, Blooming equipment, Bountiful tool.
+Antes de Farming 20, en este orden|Before Farming 20, in this order
+Herramienta según tu cultivo|Tool for your crop
+Guías consultadas el 27 de diciembre de 2026: |Guides consulted on December 27, 2026: 
+Skyblockopedia: armaduras de Farming|Skyblockopedia: Farming armor
+. Los requisitos salen de la descripción de cada ítem. El meta cambia con cada actualización.|. Requirements come from each item's description. The meta changes with every update.
+Cultivar, Farming 40 a 49|Farming crops, Farming 40 to 49
+Armadura: 3 piezas Mossy y 1 Mantid. Equipamiento Rooted, herramienta Bountiful.|Armor: 3 Mossy pieces and 1 Mantid. Rooted equipment, Bountiful tool.
+Mientras llegas a Farming 40|Until you reach Farming 40
+Hacer aparecer pests|Spawning pests
+Cámbiate a este set poco antes de que termine la espera entre pests y sigue cultivando hasta que aparezcan.|Swap to this set shortly before the pest cooldown ends and keep farming until they spawn.
+Equipamiento Squeaky.|Squeaky equipment.
+Matar pests|Killing pests
+Agrega Pesterminator, que es un encantamiento, a la armadura. La guía pide mejorar la aspiradora, sin nombrar un modelo. La Hyper es una sugerencia de esta página.|Add the Pesterminator enchantment to your armor. The guide says to upgrade the vacuum without naming a model. The Hyper is this page's suggestion.
+Cultivar, Farming 50 o más|Farming crops, Farming 50 or higher
+La Rose Dragon rinde completo en nivel 200.|The Rose Dragon reaches its full value at level 200.
+Armadura Mossy, equipamiento Rooted, herramienta Bountiful.|Mossy armor, Rooted equipment, Bountiful tool.
+Segundo set de Helianthus completo en Mantid. Equipamiento Squeaky.|Second Helianthus set, all Mantid. Squeaky equipment.
+La guía no nombra la aspiradora. La InfiniVacuum es una sugerencia de esta página.|The guide doesn't name a vacuum. The InfiniVacuum is this page's suggestion.
+3 piezas Mossy y 1 Mantid. Segundo set de Blossom con Thorny y Thorns IV en la armadura.|3 Mossy pieces and 1 Mantid. Second Blossom set with Thorny, and Thorns IV on the armor.
+Comisiones, HotM 1 y 2|Commissions, HotM 1 and 2
+Entra con el Fractured Mithril Pickaxe, que Bubu vende por 10.000 monedas. En HotM 2 pasa al taladro SX-R226 y al equipamiento de mithril.|Start with the Fractured Mithril Pickaxe, which Bubu sells for 10,000 coins. At HotM 2, move to the SX-R226 drill and mithril equipment.
+Armadura Dimensional desde Mining 20. Taladro Stellar desde Mining 26.|Dimensional armor from Mining 20. Stellar drill from Mining 26.
+Skyblockopedia: equipo de minería|Skyblockopedia: mining gear
+SkyKings: minería|SkyKings: mining
+Mithril y titanio, HotM 3 y 4|Mithril and titanium, HotM 3 and 4
+Desde HotM 4 conviene mudar el farmeo principal a las Crystal Hollows.|From HotM 4 it's better to move your main grind to the Crystal Hollows.
+Armadura Dimensional, taladro Stellar.|Dimensional armor, Stellar drill.
+Piezas para el taladro|Drill parts
+Juntar Mithril Powder|Gathering Mithril Powder
+El SX-R226, la Mithril Golem y la Spicy Goblin Omelette dan 20% más de powder cada uno. Aprovecha los eventos de 2x Powder.|The SX-R226, the Mithril Golem and the Spicy Goblin Omelette each give 20% more powder. Make the most of 2x Powder events.
+Armadura Dimensional.|Dimensional armor.
+HotM 6 o más|HotM 6 or higher
+Mithril Golem para mithril y Scatha para gemas. En HotM 5 usa Sorrow y el DR-X355 como paso intermedio.|Mithril Golem for mithril and Scatha for gemstones. At HotM 5, use Sorrow and the DR-X355 as a stepping stone.
+Divan Jaded, taladro Auspicious y después Lustrous.|Jaded Divan, Auspicious drill and later Lustrous.
+Paso intermedio en HotM 5|Stepping stone at HotM 5
+Siguiente mejora|Next upgrade
+Entrada, HotM 4|Getting started, HotM 4
+Haz aquí las comisiones: dan la misma experiencia de HotM que en las Dwarven Mines y además Gemstone Powder.|Do your commissions here: they give the same HotM experience as in the Dwarven Mines, plus Gemstone Powder.
+Armadura Dimensional desde Mining 20.|Dimensional armor from Mining 20.
+SkyKings: gemas|SkyKings: gemstones
+Guía de Gemstone Powder|Gemstone Powder guide
+Asxent: HotM 1 a 10|Asxent: HotM 1 to 10
+Gemas, HotM 5|Gemstones, HotM 5
+Si la Scatha está fuera de tu presupuesto, sigue con la Armadillo.|If the Scatha is out of your budget, keep the Armadillo.
+Armadura Dimensional, taladro de titanio Auspicious.|Dimensional armor, Auspicious titanium drill.
+Desde HotM 6|From HotM 6
+Rompe Hard Stone con la Jungle Pickaxe y cambia al Jasper Drill X, que pide HotM 6, para abrir los cofres. La guía aconseja esperar a HotM 7 para farmear en serio.|Break Hard Stone with the Jungle Pickaxe and swap to the Jasper Drill X, which needs HotM 6, to open the chests. The guide advises waiting for HotM 7 before grinding seriously.
+Jaded, si te sobran monedas.|Jaded, if you have coins to spare.
+Gemas, HotM 6 o más|Gemstones, HotM 6 or higher
+La Scatha legendaria suma powder y probabilidad de cofres.|The legendary Scatha adds powder and chest chance.
+Primeros túneles, HotM 7|First tunnels, HotM 7
+Esta zona pide HotM 7, así que su "early" ya es equipo avanzado. El equipamiento de titanio alcanza para partir.|This area needs HotM 7, so its "early" is already advanced gear. Titanium equipment is enough to start.
+Divan Jaded, taladro Auspicious.|Jaded Divan, Auspicious drill.
+Lleva siempre una Ascension Rope. Tienes 30 segundos para entrar cuando se abre un portal.|Always carry an Ascension Rope. You have 30 seconds to enter once a portal opens.
+Apoyo|Support items
+Divan Jaded, taladro Lustrous.|Jaded Divan, Lustrous drill.
+La Mammoth se rediseñó hace poco para mineshafts: compárala antes de invertir.|The Mammoth was recently redesigned for mineshafts: compare it before investing.
+Pet alternativo|Alternative pet
+Llegada a Galatea, Foraging 12|Arriving at Galatea, Foraging 12
+Usa la Treecapitator hasta fabricar la Fig Hew. Si te alcanza, salta directo a la armadura Fig en Foraging 15.|Use the Treecapitator until you craft the Fig Hew. If you can afford it, go straight to Fig armor at Foraging 15.
+Foro: progresión de Foraging|Forum: Foraging progression
+Árboles de Fig, Foraging 15 o más|Fig trees, Foraging 15 or higher
+La Sloth se recomienda para los concursos. Quédate en Fig hasta tener unos 300 de Sweep y agrega Forest Pledge a la armadura.|The Sloth is recommended for contests. Stay on Fig until you have about 300 Sweep, and add Forest Pledge to your armor.
+Torrhus Canyon, Foraging 25 o más|Torrhus Canyon, Foraging 25 or higher
+El collar y el brazalete piden Foraging 30. Se recomienda tener Heart of the Forest 7.|The necklace and bracelet need Foraging 30. Heart of the Forest 7 is recommended.
+Agua, Fishing 5 a 19|Water, Fishing 5 to 19
+Antes de Fishing 5 usa la armadura Angler, que no pide nivel.|Before Fishing 5, use Angler armor, which has no level requirement.
+Según subes de nivel|As you level up
+Primer trophy fishing, Fishing 10 a 26|First trophy fishing, Fishing 10 to 26
+Guarda una Starter Lava Rod sin encantar para el pez Vanille. Consigue el set de bronce antes de Fishing 27: pide 15 peces trofeo distintos.|Keep an unenchanted Starter Lava Rod for the Vanille fish. Get the bronze set before Fishing 27: it needs 15 different trophy fish.
+Skyblockopedia: pesca|Skyblockopedia: fishing
+Foro: guía de pesca|Forum: fishing guide
+Agua, Fishing 24 a 35|Water, Fishing 24 to 35
+La Flying Fish sale del Loch Emperor. Mientras tanto sirve la Dolphin.|The Flying Fish drops from the Loch Emperor. The Dolphin works in the meantime.
+Lava, Fishing 27 a 35|Lava, Fishing 27 to 35
+Las piezas se desbloquean de a una: completa con Shark Scale hasta llegar a cada nivel.|Pieces unlock one at a time: fill in with Shark Scale until you reach each level.
+Desde Fishing 36, mientras llegas a 45|From Fishing 36, until you reach 45
+Alternativa de casco, Fishing 40|Alternative helmet, Fishing 40
+Trophy fishing avanzado|Advanced trophy fishing
+Cambia a la Slug solo para el Slugfish. Usa Fish Bait hasta llegar al tope de velocidad y después Hot Bait.|Swap to the Slug only for the Slugfish. Use Fish Bait until you reach the speed cap, then Hot Bait.
+Frozen Amulet con Snowy. Armadura con estrellas y gemas Aquamarine.|Snowy Frozen Amulet. Armor with stars and Aquamarine gemstones.
+Sets anteriores|Earlier sets
+Tiers 1 y 2: Basic y Hot|Tiers 1 and 2: Basic and Hot
+Kuudra exige equipo avanzado desde el primer tier: aquí "early" son sus dos primeros tiers. Apunta a unos 900 de Magical Power.|Kuudra demands advanced gear from the first tier: here "early" means its first two tiers. Aim for about 900 Magical Power.
+completar F|completing F
+completar M|completing M
+Arma y herramienta|Weapon and tool
+Gauntlet of Contagion con Brilliant.|Brilliant Gauntlet of Contagion.
+Set para llevar suministros|Set for carrying supplies
+Con Fishing 45 cámbialo por piernas y botas Magma Lord, Mithril Coat y Racing Helmet.|With Fishing 45, swap it for Magma Lord leggings and boots, Mithril Coat and Racing Helmet.
+Sin pet definido en las guías|No pet named in the guides
+Versión con Fishing 45|Version with Fishing 45
+Notas de un stunner de Infernal|Notes from an Infernal stunner
+Tiers 3 y 4: Burning y Fiery|Tiers 3 and 4: Burning and Fiery
+Usa Hot Terror en tus primeras partidas de Burning. La guía no nombra casco ni arco para estos tiers: el Warden Helmet viene de las notas de un jugador de Infernal. La Skeleton Horse es solo para cruzar la arena.|Use Hot Terror for your first Burning runs. The guide names no helmet or bow for these tiers: the Warden Helmet comes from an Infernal player's notes. The Skeleton Horse is only for crossing the arena.
+Terror con Ancient.|Ancient Terror.
+Al completar Burning|After completing Burning
+Para Fiery|For Fiery
+Estas piezas piden haber completado Infernal. Para tus primeras partidas lleva Fiery Terror, que varios grupos consideran el mínimo. La guía no nombra pet para este tier: se mantiene la del anterior.|These pieces require completing Infernal. For your first runs bring Fiery Terror, which several groups consider the minimum. The guide names no pet for this tier: the previous one is kept.
+Primeras partidas|First runs
+Si te toca stunear|If you are the stunner
+Primeros burrows|First burrows
+La Griffin define qué mobs aparecen. No la subas a Rare hasta pegar unos 100.000 por golpe.|The Griffin decides which mobs spawn. Don't upgrade it to Rare until you deal about 100,000 per hit.
+Arma y pala|Weapon and spade
+Cadenas más largas|Longer chains
+La Griffin Epic pide unos 350.000 de daño por golpe. La Archaic Spade es la primera mejora que conviene comprar.|The Epic Griffin needs about 350,000 damage per hit. The Archaic Spade is the first upgrade worth buying.
+Griffin legendaria|Legendary Griffin
+Pide cerca de 1 millón de daño por golpe. El daño de la Daedalus Blade crece con tu bestiario mitológico.|Needs about 1 million damage per hit. The Daedalus Blade's damage grows with your mythological bestiary.
+Pala Erudite antes de pasar a Mythic.|Erudite spade before moving to Mythic.
+Opcional: más monedas, pero recibes más daño|Optional: more coins, but you take more damage
+Siguiente pet|Next pet
+Revenant Horror, tiers 1 a 3|Revenant Horror, tiers 1 to 3
+Arma|Weapon
+Al subir Zombie Slayer|As you level Zombie Slayer
+SkyKings propone Strong Dragon en vez de Revenant si prefieres más daño.|SkyKings suggests Strong Dragon instead of Revenant if you prefer more damage.
+Pide Combat 25 y Zombie Slayer 7. Con menos presupuesto, usa Shadow Assassin. La guía no nombra pet.|Requires Combat 25 and Zombie Slayer 7. On a lower budget, use Shadow Assassin. The guide names no pet.
+En Zombie Slayer 8|At Zombie Slayer 8
+Tarantula Broodfather, tiers 1 a 3|Tarantula Broodfather, tiers 1 to 3
+La guía solo pide un set melee decente: Strong Dragon es una sugerencia de esta página. |The guide only asks for a decent melee set: Strong Dragon is this page's suggestion. 
+La Recluse Fang pide Spider Slayer 2: parte con la Spider Sword.|The Recluse Fang needs Spider Slayer 2: start with the Spider Sword.
+Al subir Spider Slayer|As you level Spider Slayer
+Si te cuesta sobrevivir, usa la armadura Tarantula completa.|If you struggle to survive, use full Tarantula armor.
+Pide Combat 25 y Spider Slayer 7.|Requires Combat 25 and Spider Slayer 7.
+Rift Necklace con Menacing o Strengthened.|Menacing or Strengthened Rift Necklace.
+Sven Packmaster, tiers 1 a 3|Sven Packmaster, tiers 1 to 3
+También lo es la Aspect of the Dragons, hasta desbloquear las espadas de lobo. La guía no nombra pet.|So is the Aspect of the Dragons, until you unlock the wolf swords. The guide names no pet.
+Al subir Wolf Slayer|As you level Wolf Slayer
+La Pooch Sword, el arma principal, pide Wolf Slayer 6.|The Pooch Sword, the main weapon, needs Wolf Slayer 6.
+Sven tier 4, farmeo rápido|Sven tier 4, fast grinding
+Sin Zombie Slayer 8, la Reaper Mask reemplaza al Warden Helmet.|Without Zombie Slayer 8, the Reaper Mask replaces the Warden Helmet.
+Voidgloom Seraph, tiers 1 y 2|Voidgloom Seraph, tiers 1 and 2
+Este Slayer pide haber matado un Sven tier 4 y Combat 25 para la zona de pelea. La guía solo pide un set melee decente en tier 1: este es una sugerencia de esta página.|This Slayer requires a tier 4 Sven kill, and Combat 25 for the fighting area. The guide only asks for a decent melee set at tier 1: this one is this page's suggestion.
+En Enderman Slayer 3|At Enderman Slayer 3
+La armadura necesita entre 10.000 y 25.000 kills. La Reaper Mask es opcional si te cuesta sobrevivir.|The armor needs between 10,000 and 25,000 kills. The Reaper Mask is optional if you struggle to survive.
+Al subir Enderman Slayer|As you level Enderman Slayer
+Versión económica: Final Destination con más de 25.000 kills y una Enderman Mythic nivel 100.|Budget version: Final Destination with over 25,000 kills and a level 100 Mythic Enderman.
+Katana Withered o Fabled.|Withered or Fabled katana.
+Versión económica|Budget version
+Inferno Demonlord, tiers 1 y 2|Inferno Demonlord, tiers 1 and 2
+Necesitas dos dagas, una de cada par, y piden Blaze Slayer 2. La armadura Crimson pide completar Kuudra Basic. La Wisp sirve para llenar la quest.|You need two daggers, one from each pair, and they need Blaze Slayer 2. Crimson armor requires completing Kuudra Basic. The Wisp helps fill the quest.
+Crimson con Ancient. Rift Necklace con Menacing o Strengthened.|Ancient Crimson. Menacing or Strengthened Rift Necklace.
+En Blaze Slayer 4|At Blaze Slayer 4
+Usa el tier de Crimson más alto que puedas. Apunta a 400 de velocidad para aprovechar el Warden Helmet.|Use the highest Crimson tier you can. Aim for 400 speed to make the most of the Warden Helmet.
+Crimson con Ancient, The Primordial con Bloodshot.|Ancient Crimson, Bloodshot The Primordial.
+En Blaze Slayer 6|At Blaze Slayer 6
+Crimson con Ancient, The Primordial con Bloodshot, Ragnarock con Withered.|Ancient Crimson, Bloodshot The Primordial, Withered Ragnarock.
+Paso final|Final step
+Riftstalker Bloodfiend, tiers 1 y 2|Riftstalker Bloodfiend, tiers 1 and 2
+Dentro del Rift solo sirve el equipo del Rift. Para tu primer tier 1, antes de Vampire Slayer 1, basta un pico y los Healing Melon.|Only Rift gear works inside the Rift. For your first tier 1, before Vampire Slayer 1, a pickaxe and Healing Melons are enough.
+Menos respaldo: para este Slayer del Rift solo encontré guías de armadura antiguas. Las armas sí están verificadas en la wiki.|Less support: for this Rift Slayer I only found old armor guides. The weapons are verified on the wiki.
+Al subir Vampire Slayer|As you level Vampire Slayer
+Foro: Vampire Slayer|Forum: Vampire Slayer
+Wiki: armas de Slayer|Wiki: Slayer weapons
+El Steak Stake remata al jefe cuando le queda poca vida.|The Steak Stake finishes the boss when it's low on health.
+Riftstalker Bloodfiend, tiers 4 y 5|Riftstalker Bloodfiend, tiers 4 and 5
+Las guías no detallan la armadura de estos tiers: se mantiene la del tier 3.|The guides don't detail armor for these tiers: the tier 3 set is kept.
+Pide Catacombs {0}. |Requires Catacombs {0}. 
+Si aún no tienes Combat 18 para la Aspect of the Dragons, usa la Aspect of the End.|If you don't have Combat 18 for the Aspect of the Dragons yet, use the Aspect of the End.
+Armadura Fierce o Pure. Espada Spicy y después Fabled.|Fierce or Pure armor. Spicy sword, later Fabled.
+Skyblockopedia: equipo por piso|Skyblockopedia: gear by floor
+Skyblockopedia: necklace, cloak, belt y gloves|Skyblockopedia: necklace, cloak, belt and gloves
+Lo que desbloqueas al completar F{0}|What you unlock by completing F{0}
+La wiki también acepta la armadura Adaptive en estos pisos. Skyblockopedia prefiere la de dragón dungeonizada.|The wiki also accepts Adaptive armor on these floors. Skyblockopedia prefers dungeonized dragon armor.
+Livid Dagger si vas con poco presupuesto, Shadow Fury si te alcanza.|Livid Dagger on a low budget, Shadow Fury if you can afford it.
+Armadura Ancient. Espada Fabled y después Withered.|Ancient armor. Fabled sword, later Withered.
+M1 pide Catacombs 24 y cada piso suma 2, hasta 36 en M7. |M1 needs Catacombs 24 and each floor adds 2, up to 36 on M7. 
+En Master Mode el melee rinde menos, por eso la guía pasa al Terminator. Usa la cabeza dorada o de diamante del jefe del piso.|Melee is weaker in Master Mode, so the guide moves to the Terminator. Use the floor boss's gold or diamond head.
+Armadura Ancient.|Ancient armor.
+Chestplate que prefiere Skyblockopedia|Chestplate Skyblockopedia prefers
+Opción melee tras completar M7|Melee option after completing M7
+Armadura Fierce, arco Rapid, equipamiento Menacing.|Fierce armor, Rapid bow, Menacing equipment.
+Foro: Archer F1 a F7|Forum: Archer F1 to F7
+Las guías no coinciden en el Spirit Shortbow que se desbloquea en F4: Skyblockopedia lo recomienda y la guía de Archer dice que no vale la pena.|The guides disagree on the Spirit Shortbow unlocked at F4: Skyblockopedia recommends it and the Archer guide says it isn't worth it.
+El Juju Shortbow pide Enderman Slayer 5. Si no lo tienes, sigue con el Dragon Shortbow dungeonizado.|The Juju Shortbow needs Enderman Slayer 5. If you don't have it, keep the dungeonized Dragon Shortbow.
+Armadura Ancient, arco Rapid, equipamiento Menacing o Strengthened.|Ancient armor, Rapid bow, Menacing or Strengthened equipment.
+Usa la cabeza dorada o de diamante del jefe del piso. El Juju Shortbow sirve mientras juntas para el Terminator.|Use the floor boss's gold or diamond head. The Juju Shortbow works while you save for the Terminator.
+Alternativas|Alternatives
+El Bonzo's Staff que recomiendan las guías exige completar F1. Para tu primera vez, la Frozen Scythe es la opción que aparece en una guía más antigua.|The Bonzo's Staff the guides recommend requires completing F1. For your first time, the Frozen Scythe is the option an older guide gives.
+Arma Heroic, chestplate Necrotic o Loving.|Heroic weapon, Necrotic or Loving chestplate.
+Wiki: armaduras|Wiki: armor
+Skyblockopedia aconseja ir con un tank de verdad en el grupo.|Skyblockopedia advises having a real tank in the party.
+Este es el set de clic derecho. Mage en Master Mode es caro y difícil: la guía no lo aconseja para empezar.|This is the right-click set. Mage in Master Mode is expensive and hard: the guide doesn't advise it for beginners.
+Arma Heroic, armadura Necrotic y chestplate Loving.|Heroic weapon, Necrotic armor and Loving chestplate.
+Para jugar con clic izquierdo|For left-click play
+Menos respaldo: para Healer en estos pisos solo encontré guías antiguas o sin fecha.|Less support: for Healer on these floors I only found old or undated guides.
+Las fuentes no dan un reforge para estos pisos.|The sources give no reforge for these floors.
+Foro: Healer (antiguo)|Forum: Healer (old)
+La recomendación más reciente es jugar Healer con un set de Archer.|The most recent advice is to play Healer with an Archer set.
+Armadura Ancient, arco Rapid.|Ancient armor, Rapid bow.
+Foro: ayuda para Healer|Forum: Healer help
+La guía recomienda Healer en M4, M6 y M7. En M4 lleva un Bonemerang o Tribal Spear para aturdir a Thorn.|The guide recommends Healer on M4, M6 and M7. On M4, bring a Bonemerang or Tribal Spear to stun Thorn.
+Para M4|For M4
+Alternativa de pet|Alternative pet
+La guía acepta también armadura Heavy o Holy Dragon. No nombra espada para estos pisos: la Aspect of the Dragons es una sugerencia de esta página.|The guide also accepts Heavy armor or Holy Dragon. It names no sword for these floors: the Aspect of the Dragons is this page's suggestion.
+Armadura Heavy o Titanic.|Heavy or Titanic armor.
+Las guías no detallan una armadura de tank entre F3 y F6: aquí se mantiene la de dragón, dungeonizada.|The guides don't detail tank armor between F3 and F6: the dungeonized dragon set is kept here.
+La Reaper Mask pide Zombie Slayer 7.|The Reaper Mask needs Zombie Slayer 7.
+Armadura Giant.|Giant armor.
+Tras completar M4|After completing M4
+1 ítem|1 item
+{0} ítems|{0} items
+Los {0} más relevantes|The {0} most relevant
+Nada coincide. Prueba con menos palabras o en inglés.|Nothing matches. Try fewer words.
+Ver los {0} resultados|See all {0} results
+{0} a {1} de {2} ítems|{0} to {1} of {2} items
+ para "{0}"| for "{0}"
+Nada coincide. Quita algún filtro o prueba con menos palabras.|Nothing matches. Remove a filter or try fewer words.
+Página {0}|Page {0}
+Página anterior|Previous page
+Página siguiente|Next page
+ días| days
+Botín de {0}|Drop from {0}
+ (nivel {0})| (level {0})
+Probabilidad sin datos|No chance data
+Lo que suelta {0}|What {0} drops
+ de {0}| from {0}
+, entre {0} y {1} por unidad|, between {0} and {1} per unit
+Costo parcial: {0} monedas. Falta el precio de {1} ingredientes.|Partial cost: {0} coins. Prices for {1} ingredients are missing.
+Costo parcial: {0} monedas. Falta el precio de {1} ingrediente.|Partial cost: {0} coins. The price of {1} ingredient is missing.
+Costo: {0} monedas.|Cost: {0} coins.
+ Vendido al instante ganas {0}, antes de impuestos.| Sold instantly you gain {0}, before tax.
+ Vendido al instante pierdes {0}, antes de impuestos.| Sold instantly you lose {0}, before tax.
+No se vende en el Bazaar|Not sold on the Bazaar
+Comprar ya|Buy now
+Vender ya|Sell now
+Comprados en 7 días|Bought in 7 days
+Comprados 7 días|Bought, 7 days
+Vendidos 7 días|Sold, 7 days
+Ítem|Item
+Ubicación: {0}, coordenadas {1}|Location: {0}, coordinates {1}
+El repositorio no registra receta, tienda ni botín para este ítem. Revisa la wiki.|The repository lists no recipe, shop or drop for this item. Check the wiki.
+Hay {0} fuentes más en la wiki.|There are {0} more sources on the wiki.
+Qué ofrece|What it offers
+Qué entrega|What it gives
+Se usa en 1 ítem|Used in 1 item
+Se usa en {0} ítems|Used in {0} items
+Mostrar todos|Show all
+No se pudieron cargar los precios. En la vista previa de Claude las conexiones externas están bloqueadas: abre el archivo HTML en tu navegador para ver el Bazaar.|Prices could not be loaded. External connections are blocked in Claude's preview: open the HTML file in your browser to see the Bazaar.
+Cargando los productos del Bazaar.|Loading Bazaar products.
+Diferencia|Spread
+Mostrar más ({0} restantes)|Show more ({0} left)
+{0} productos. La diferencia es lo que separa comprar ya de vender ya, antes de impuestos.|{0} products. The spread is the gap between buying now and selling now, before tax.
+ Se ocultan los que mueven menos de 10.000 unidades por semana.| Products moving fewer than 10,000 units a week are hidden.
+Ningún producto del Bazaar coincide.|No Bazaar product matches.
+ Prueba mostrando también los de poco movimiento.| Try showing low-volume products too.
+Precios del Bazaar de las {0}|Bazaar prices from {0}
+No se pudo actualizar. Se muestran los precios anteriores.|Could not refresh. Showing the previous prices.
+Monedas|Coins
+Ver un ejemplo|See an example
+Conecta tu API key de Hypixel|Connect your Hypixel API key
+Hypixel la pide para entregar perfiles. Se crea gratis en {0}. Se guarda solo en este equipo y viaja solo a api.hypixel.net.|Hypixel requires it to serve profiles. You can create one for free at {0}. It is stored only on this computer and sent only to api.hypixel.net.
+Guardar key|Save key
+Borrar key|Delete key
+Tu API key está guardada en este equipo|Your API key is saved on this computer
+Buscando a {0}|Looking up {0}
+Escribe un nickname para ver su equipo, habilidades, accesorios, inventario y mascotas. No hace falta iniciar sesión.|Type a nickname to see their gear, skills, accessories, inventory and pets. No sign-in needed.
+Jugador_Ejemplo|Sample_Player
+Ender Chest, página {0}|Ender Chest, page {0}
+Mochila {0}|Backpack {0}
+Nivel|Level
+Ítem de la mascota|Pet item
+activa|active
+Perfil inventado para mostrar cómo se ve la página. No es de un jugador real.|Made-up profile that shows what the page looks like. It isn't a real player's.
+Perfil {0}|{0} profile
+co-op de {0}|co-op of {0}
+Mi perfil|My profile
+Nivel de SkyBlock|SkyBlock level
+Promedio de habilidades|Skill average
+Banco|Bank
+Magical Power máximo|Highest Magical Power
+Oculto|Hidden
+Habilidades|Skills
+Slayers y dungeons|Slayers and dungeons
+Inventario|Inventory
+Sets guardados|Saved sets
+Nivel máximo|Max level
+{0} de {1} XP para el nivel {2}|{0} of {1} XP to level {2}
+{0} de {1} XP|{0} of {1} XP
+{0} jefes|{0} bosses
+ mil M|B
+elegida|selected
+Secrets encontrados: {0}|Secrets found: {0}
+Piso|Floor
+Completados|Completions
+Mejor S+|Best S+
+Sin progreso en Dungeons.|No Dungeons progress.
+Sin jefes de Slayer derrotados.|No Slayer bosses defeated.
+{0} accesorios|{0} accessories
+poder {0}|{0} power
+Armadura {0}|Armor {0}
+Equipamiento {0}|Equipment {0}
+Este perfil no muestra sets guardados.|This profile shows no saved sets.
+Sin mascotas.|No pets.
+Sin mascota activa|No active pet
+Sin casco|No helmet
+Sin chestplate|No chestplate
+Sin leggings|No leggings
+Sin botas|No boots
+Sin necklace|No necklace
+Sin cloak|No cloak
+Sin belt|No belt
+Sin gloves|No gloves
+Cerrar|Close
+Ver ficha del ítem|See item details
+El jugador tiene oculto este apartado. Se activa en el juego, en SkyBlock Menu, Settings, API Settings.|The player keeps this section hidden. It can be enabled in game, under SkyBlock Menu, Settings, API Settings.
+No existe una cuenta de Minecraft con ese nickname. Revisa cómo se escribe.|There is no Minecraft account with that nickname. Check the spelling.
+Esta cuenta existe, pero no tiene perfiles de SkyBlock.|This account exists, but it has no SkyBlock profiles.
+Se alcanzó el límite de consultas de Hypixel. Espera un minuto y vuelve a buscar.|The Hypixel request limit was reached. Wait a minute and search again.
+Hypixel rechazó la API key. Puede haber vencido: genera una nueva en el panel de Hypixel.|Hypixel rejected the API key. It may have expired: create a new one in the Hypixel dashboard.
+Falta la API key en el servidor. Ponla en perfiles-config.php.|The API key is missing on the server. Add it to perfiles-config.php.
+No se pudo conectar. Revisa tu internet y vuelve a intentar.|Could not connect. Check your internet and try again.
+Este sitio no encontró perfiles.php. Súbelo a la misma carpeta que esta página.|This site could not find perfiles.php. Upload it to the same folder as this page.
+En la vista previa de Claude las conexiones externas están bloqueadas, así que aquí solo funciona el perfil de ejemplo.|External connections are blocked in Claude's preview, so only the sample profile works here.
+Para buscar jugadores reales falta tu API key de Hypixel. Pégala arriba.|To look up real players, your Hypixel API key is missing. Paste it above.
+Un nickname tiene entre 1 y 16 letras, números o guiones bajos.|A nickname has 1 to 16 letters, numbers or underscores.
+Animaciones|Animations
+Aplicación|App
+Buscar actualizaciones|Check for updates
+Actualizar y reiniciar|Update and restart
+Ahora no|Not now
+Descarga|Download
+Versión {0}|Version {0}
+Versión {0} disponible|Version {0} available
+Incluye mejoras y correcciones.|Includes improvements and fixes.
+Buscando actualizaciones|Checking for updates
+Ya tienes la última versión.|You have the latest version.
+Descargando|Downloading
+Descargando, {0}%|Downloading, {0}%
+Instalando. La aplicación se va a reiniciar.|Installing. The app will restart.
+Esta copia no tiene configurado de dónde actualizarse.|This copy has no update source configured.
+Todavía no hay versiones publicadas.|No versions have been published yet.
+No se pudo consultar. Revisa tu internet y vuelve a intentar.|Could not check. Check your internet and try again.
+No se pudo instalar la actualización. Tu versión actual sigue funcionando.|The update could not be installed. Your current version still works.

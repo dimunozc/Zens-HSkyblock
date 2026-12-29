@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Zen's Guía HSkyblock</title>
+<meta name="claude:search" content="Buscador de ítems de Hypixel SkyBlock en español. Se busca por nombre o ID, se filtra por rareza y categoría, y cada ítem muestra su descripción, cómo se consigue, en qué se usa y su precio del Bazaar. Incluye loadouts de farming, minería, pesca, foraging, Dungeons, Slayers, Kuudra y Diana. Paneles de degradado azul a morado con marcos dorados pixelados, sobre un cielo celeste. También: wiki, item finder, recetas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=VT323&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/monocraft@6.0.0/latin-400.css">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8cc7ee,#14284a);--ink:light-dark(#10233a,#e9f1fb);--inv:linear-gradient(#0a171d,#111329 38%,#2b0f45);--slot:#1a1838;--hi:#4b3d8c;--lo:#06060f;--pink:#dfe5f5;--dim:#b4bbd8;--oro:#f2c14b;--tit:#f2c14b;--tip:#1a0b24;--edge:#5a2ba8;--btn:#2f6b2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Monocraft,"Nunito Sans",sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffcf33;outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 16px}
+/* Paneles con el degradado de la ficha del ítem y marco dorado. El azul queda para el equipamiento */
+.inv{color-scheme:dark;position:relative;background:var(--inv);color:var(--pink);padding:18px;margin:3px;border:4px solid;border-color:#f0c258 #b07e2c #8a5e1f #d9a441;outline:2px solid #2b1608;box-shadow:inset 0 0 0 2px #39276b}.inv h2{color:var(--tit)}
+.azul{--slot:#4d8097;--hi:#4d8097;--lo:#33475a;--pink:#fff;--dim:#dcedf6;--tit:#ffe47a;position:relative;background:#3d7294;color:#fff;border:4px solid;border-color:#f0c258 #b07e2c #8a5e1f #d9a441;outline:2px solid #46260f;box-shadow:inset 0 0 0 2px #2c566f}
+.azul::before{content:"";position:absolute;left:-16px;top:-17px;width:40px;height:56px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAcCAYAAABh2p9gAAABkElEQVR4Xs2UIU8DURCEXwk/oAKPaQjqgqjgBxBc/wBBoRBogiZg0CgEqoqgioIQBLqCnCKkhgR5ov/gyFwzL3PLvrvjMEzy0vbSfDe7b3YH4Y/a3xqWRDx9LAdrfXkA4Ty+HIeTw1HErPcBEvQ5fwuXp/fhdV70wawEWPl1Vs7Ox+XFwahyqbRflazOIDhD3xTolmzfapXnRcjfl26ZP4CEodkQ+gRtjnfi7yzbCNfThQus2bUlwQkEAMVnEKC25AhUmJaUbQ9dJwRCCq1dCsqb3i2qN6PhOPiu/VK3mj+q6iHdMVO2jBBCCbgHsIoOH26f3RhoSbwIdZkEpm6NclynY9P2Z80l4sMoeVlsnGUvk4BpdKySQIVFR3kR+wd3nUePwrRYR8xoasO4y8GGHIIjnMnRXoR5ve+0bQDixCBeN1e71fGWSLKHWiqnBloF3I8M1OhQA4zyWKI+ty4bY6PxaNuRVCeH6Bf3Iz9TE1Tbhyo40mVgd2Iqh0kgt5DdMBw3L9RQI5BQ707b5v//6hso5hhwK7wJiAAAAABJRU5ErkJggg==) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none}
+.b{min-height:42px;padding:7px 14px;background:#221c4a;color:#e6e9f8;border:3px solid;border-color:#5a4a9e #2a2158 #2a2158 #5a4a9e;outline:2px solid #07060f;margin:2px;font-weight:700}
+.b:hover{background:#30286a;border-color:#d9a441 #8a5e1f #8a5e1f #d9a441}.b:active{background:#171235}.b:focus-visible{outline:3px solid #f0c258}.b:disabled{opacity:.6}
+.b[aria-pressed=true]{background:#3d7294;color:#fff;border-color:#f0c258 #b07e2c #8a5e1f #d9a441;outline-color:#46260f}
+@media(min-width:1240px){.orn{padding-left:56px}.orn::after{content:"";position:absolute;left:-36px;top:20px;width:88px;height:184px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAABcCAYAAAAVplfAAAAFOElEQVR4Xu2bPWtUURCGV/EHpLC3EbESixRWFkEUhDTB0soipLCyCIL/IIWVRbCw2srCRhAUUbCyEJFUKim0D+I/iLx3nXV27nyevXcDkgdCvjZ7n52dM+fMOTeTySnjcmbcp4+5eWntWD7qzfffpte5+CmHRQq+frfTXeDnpy+Tg4OjyZPpoXvBlUWYRKUgOPj6e/Lh09Fc1Ivw6MJZUU+SM6owl6W3XEY0K0qMJhzJVkWJs8MOqRljyYJRhAEGF9KAoIHVGtnRIizLFkrVkIwSYRndIRlFeJ4GLLq8zi7D0lVCm1ppciBePnvbfclnsdZcbhaWE0KFWxv73cNbpMvCniivChm2dz+WxUvCmmxVUlKVTgtDluemFJXl68qV893P8DkDxDMpkhLmsguTQbHGRvIZ6VBYk62KWmgvIJJ2haUsF8VUa4pcXstkQQelDkGlz0oPU9hbwHDkhHB9fZazGWkeYR4MSDcJ0xRLT0ZR9boDPpHcv3sxFWkSz0irPR1dtGXRvRCZ6WHXYEbilTFhriV4CeM9V6b0EHgsPvAWR82lBC9Sm/ZNYYouX8dWZDn0d1VpjZ4wf1VDLbqBJh3V5ZQweLp3rZRXWeQ7RDOhJa6lhZoSF9avDhpdmR5IDUhq1SFCFab166rg8hGqMCKAWts6yDLQKo3IlraeMEmOKas9d3YAqhEeU3ZZRm1Cl0VbYJ2oMKpRlRMRlt1LhRMRzmCtt1cuzKf+lnYrbJGGRksHEtfW3bJirTTCnizI1OKVH8oQ1jaB1tVwViac3SpAL0jS2gS20pTIIE+UJEsLI3JaK2PhbW3xUmYtD0op4YlVTzSBtkKLVokpYS7j7a8BPt3e2tifH8vKPWOJtzHDCeuw3FBpgb8IWXMJXh2sdABuhGlk4yJ8j8LDq6VW/mZlXWEuK2cgCd+W4nmZmQiqqCkhZaNSA7Cnpu2nbd670f3eWjdUoqtGmG9TTZ/Pejvg5RX+Bo/DhyU+FL0I4+LYl8jKSugFY09h6OiChYmDUgF5SPXQi6wHyXKy+8sevZkOexLe/qyHd2iTbeMjesKtG3YVWT5JVE9Iw4kjwhMFMrKabCXtmoStqdorX508OxfJVB+NsrDVNWD6tWqtJluJKictHL31VjUYUhakhCNZqwLIFVi0dMwQCkvZ6MiWGCJfNVLrYX5z3FxIHNta69nWwWVROgmtyA4tSpgRzuzQaFGVEwE9T2tVkLgpIdsaay3waO/O/Hkf9S4xg9qlZcXVrlmLbkZWQgMUn+nFVzpsjXABr+UtpQKPLOG18UR0i4FHqkpwLFmruQTy7hSst7d3Px63pIcpXN0K1fo+apkW0ulvOewOzKeHZWn16DbaQ9BSAVDvR+2SbEKHWBOrEc7kIQePp3X0w28/ul/tvv882d7Z6r62bj9oiXK4t+ZFhfYrCC4Lfu2/WHhhlRNPi1DYgr8LGPVSloB01MVUSl1ZGAPJShmkQQae29HdKpJQOLt7k5FtOZeT9AYdaiNqJGpllq6u7mxNvtx+0PuTq68eu1G0VnmD5rCsq/Q95Dj8+6qYRXqm4zfEaTdmUC4+mf6Tpp95stU2XxVuSQuCDyIuyicbOStWpuhw0Hl12BuQmmx2j9nDTAmKclR2ZHpYUe31guL/j7Kkc1gONBldfI+ytSmurC2iMqdFFqmuWYtytj4DbfHf2vKHwgBTp5Uabh4bnfUyDWpKmKTxOcppjSH3KNLCXDpzLKDt+oBKCdMoCRO0uqKbmz28e41baBKW4hHLRvWUU/4n/gCC8ofLFaoftQAAAABJRU5ErkJggg==) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none}}
+/* Barra de desplazamiento: riel oscuro y agarre dorado pixelado, en la página, la lista y los selectores */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0c0b1c;border:1px solid #39276b}
+::-webkit-scrollbar-thumb{min-height:40px;background:#d9a441;border:2px solid;border-color:#ffe08a #a8701f #7a4c12 #f0c258}
+::-webkit-scrollbar-thumb:hover{background-color:#f0c258}::-webkit-scrollbar-thumb:active{background-color:#b07e2c}
+::-webkit-scrollbar-corner{background:#0c0b1c}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-color:#d9a441 #0c0b1c}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+/* Navbar: secciones, buscador al centro y ajustes a la derecha */
+nav{position:sticky;top:0;z-index:20;background:linear-gradient(#0a171d,#111329 38%,#2b0f45);border-bottom:4px solid #b07e2c;box-shadow:0 2px #2b1608,inset 0 -2px #39276b}
+nav .fila{display:grid;grid-template-columns:minmax(max-content,1fr) clamp(230px,calc(100vw - 810px),460px) minmax(max-content,1fr);gap:18px;align-items:center;padding:10px 18px}
+nav .izq{display:flex;align-items:center;gap:6px}nav .izq>svg{width:62px;height:36px;margin-right:8px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#q{width:100%;height:46px;padding:0 14px;font-size:16px}#q::placeholder{color:#b5b5b5;opacity:1}
+#q{background:#07070f;color:#fff;color-scheme:dark;border:3px solid;border-color:#06060f #4b3d8c #4b3d8c #06060f;border-radius:0}
+.der{justify-self:end;position:relative;display:flex;align-items:center;gap:10px}.idi{display:flex}.idi .b{margin:2px 0;padding:7px 9px}.idi .b+.b{margin-left:2px}#menu .idi{display:none;margin-bottom:12px}#menu .idi .b{width:auto;flex:1;text-align:center}#menu .mo{display:none}.tec,#aj{padding:4px;background:none;border:0;outline-offset:0;line-height:0;outline:0;min-height:44px;min-width:44px;margin:0}.tec:hover,#aj:hover{background:none;filter:brightness(1.18)}.tec:active,#aj:active{background:none;transform:translateY(2px)}.tec:focus-visible,#aj:focus-visible{outline:3px solid #f0c258}.tec:disabled{opacity:.45;filter:none;cursor:default}#aj .kt{width:45px;height:51px;margin:0}
+.kt{width:30px;height:34px;flex:none;margin:-4px 0}.tec .kt{width:45px;height:51px;margin:0}#ref,#lim,#vol,nav .izq .b,#lo .b{display:inline-flex;align-items:center;gap:8px}#ref .kt,#lim .kt,#vol .kt{margin:-4px 0}.bus{display:flex;align-items:center;gap:8px}.bus #q{flex:1}.av{display:flex;gap:12px;align-items:center}.av .kt{margin:0}
+#menu{position:absolute;right:0;top:calc(100% + 14px);width:min(270px,calc(100vw - 28px));margin:0}#menu p{margin:0 0 8px;color:var(--oro);font:400 16px/1.3 Monocraft,sans-serif}#menu .b{display:block;width:calc(100% - 4px);text-align:left;margin-bottom:6px}
+.opt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.opt label{display:flex;gap:8px;align-items:center;min-height:44px}.opt input{appearance:none;width:30px;height:34px;margin:0;flex:none;cursor:pointer;background:var(--ck0) 0 0/100% 100%;image-rendering:pixelated}.opt input:checked{background-image:var(--ck1)}.opt label{cursor:pointer}
+.pr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-left:auto}#est{color:var(--dim);font-size:14px}
+main{padding-top:18px!important}
+@media(max-width:960px){nav{position:relative}nav .fila{grid-template-columns:minmax(0,1fr) auto;padding:10px 14px;gap:10px 6px}nav .izq{grid-column:1/-1;gap:2px}nav .izq .b{flex:1;justify-content:center;padding:7px 4px}nav .izq>svg{display:none}.der>.idi{display:none}#menu p.mo{display:block}#menu .idi.mo{display:flex}.pr{margin:0}}
+@media(max-width:1759px){nav .izq>svg{display:none}}@media(min-width:961px) and (max-width:1120px){nav .izq{gap:2px}nav .izq .b{padding:7px 8px;font-size:15px}nav .fila{gap:12px;padding:10px 12px;grid-template-columns:minmax(max-content,1fr) clamp(180px,calc(100vw - 740px),460px) minmax(max-content,1fr)}}@media(max-width:560px),(min-width:961px) and (max-width:1479px){nav .izq .kt{display:none}}@media(min-width:1480px){nav .fila{grid-template-columns:minmax(max-content,1fr) clamp(230px,calc(100vw - 1180px),460px) minmax(max-content,1fr)}}
+</style>
+<nav aria-label="Principal"><h1>Zen's Guía HSkyblock</h1><div class="fila"><div class="izq"><svg viewBox="0 0 38 22" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M1 6h7v1H1zM3 5h4v1H3zM30 3h7v1h-7zM31 2h4v1h-4z"/><path fill="#4d9a35" d="M7 13h24v2H7z"/><path fill="#7a5230" d="M8 15h22v2H8zM11 17h16v1H11z"/><path fill="#85888c" d="M13 18h12v1H13zM16 19h7v2h-7zM18 21h3v1h-3z"/><path fill="#5b3c20" d="M13 8h2v5h-2z"/><path fill="#2f7028" d="M10 5h8v4h-8zM12 3h4v2h-4z"/><path fill="#a87434" d="M23 10h5v3h-5z"/><path fill="#6d4619" d="M23 11h5v1h-5z"/><path fill="#e8e8e8" d="M25 11h1v1h-1z"/></svg><button class="b" type="button" id="vp" aria-pressed="false">Perfiles</button><button class="b" type="button" id="vi" aria-pressed="true">Ítems</button><button class="b" type="button" id="vl" aria-pressed="false">Loadouts</button><button class="b" type="button" id="vb" aria-pressed="false">Bazaar</button></div>
+<div class="bus"><input id="q" type="search" placeholder="Buscar ítem en inglés" aria-label="Buscar ítem" autocomplete="off" spellcheck="false"><button type="button" class="tec" id="ir" aria-label="Buscar" title="Buscar"></button></div>
+<div class="der"><div class="idi" role="group" aria-label="Idioma"><button type="button" class="b" data-lang="es" title="Español" aria-label="Español">ES</button><button type="button" class="b" data-lang="en" title="English" aria-label="English">EN</button></div><button class="b" type="button" id="aj" aria-label="Ajustes" title="Ajustes" aria-expanded="false" aria-controls="menu"></button><div class="inv" id="menu" hidden><p class="mo">Idioma</p><div class="idi mo" role="group" aria-label="Idioma"><button type="button" class="b" data-lang="es" title="Español" aria-label="Español">ES</button><button type="button" class="b" data-lang="en" title="English" aria-label="English">EN</button></div><div class="opt"><label><input type="checkbox" id="ani" checked>Animaciones</label></div><p>Pack de iconos</p><select id="pack" hidden><option value="FSR">FurfSky Reborn</option><option value="HYPIXEL_PLUS">Hypixel Plus</option><option value="HYPIXEL_PACK">Hypixel oficial</option><option value="HYPIXEL_SKYBLOCK_LEGACY">SkyBlock Legacy</option><option value="VANILLA">Minecraft sin pack</option></select><div id="packs"></div><div id="apv" hidden><p>Aplicación</p><small id="apn"></small><button type="button" class="b" id="apb">Buscar actualizaciones</button><small id="ape" role="status"></small></div></div></div></div></nav>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+#lo{margin:0 0 28px}#lo .fil{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-bottom:8px}#lo .fil>div{display:flex;flex-wrap:wrap;gap:2px;align-items:center}#lo .fil small{color:var(--dim);font-weight:700;margin-right:4px}
+#lo h2{font-size:clamp(18px,2.6vw,24px);color:var(--tit);margin:4px 0 8px}#lo h3{margin:0 0 8px;font-size:16px}#lo p{margin:0 0 10px;max-width:75ch}
+#lo .inv{margin-bottom:14px}.gru{width:88px}#lo .sub{margin:12px 0 0;padding-top:12px;border-top:2px solid #4b3d8c}.kit{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1.1fr);gap:20px 26px;align-items:stretch;margin:16px 0 0}.ver{background:#07070f;border:3px solid;border-color:#06060f #4b3d8c #4b3d8c #06060f;color:#fff;display:grid;align-content:space-evenly;justify-items:center;gap:10px;padding:14px 8px;--dim:#c4c4c4}.ver button{display:grid;justify-items:center;gap:6px;background:none;border:0;text-align:center;color:#fff;padding:4px}.ver .ic{width:96px;height:96px;background:none;border:0;font-size:32px}.ver li:nth-child(n+2) .ic{width:60px;height:60px;font-size:22px}.ver .ic img{background:#07070f}.ver small{display:block;color:var(--dim);font-size:13px}.kit .azul{padding:18px 18px 12px 26px;margin:2px}.kit .azul h3{color:var(--tit)}.uno{--f:1}.kit.sin{grid-template-columns:190px minmax(0,1fr)}
+.barra{margin-top:18px}.barra ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px}.barra li.sel .ic{--slot:#3d7294;border:4px solid;border-color:#f0c258 #b07e2c #8a5e1f #d9a441;outline:2px solid #46260f}.kit ul,.mej ul{margin:0;padding:0;list-style:none}
+.kit .ln,.mej .ln,.barra .ln{align-items:center;padding:3px 0}#lo .ln>span:not(.ic){text-decoration:none}#lo .ln em{font-style:normal;text-decoration:underline;text-underline-offset:3px}#lo .ln small{display:block;text-align:left;font-size:13px;line-height:1.3}.kit h3:not(:first-child){margin-top:16px}
+.mej{margin-top:14px;padding-top:12px;border-top:2px solid #4b3d8c}.mej ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 18px}
+.nota{border-left:5px solid #b07e2c;background:#0c0b1c;padding:8px 12px}.fue{font-size:14px}.fue a{color:inherit}
+@media(max-width:560px){#lo .gru{width:100%}#lo .fil .b{padding:8px 11px}}
+@media(max-width:960px){.kit,.kit.sin{grid-template-columns:1fr;gap:16px}.ver{grid-auto-flow:column}}
+</style>
+<style>
+/* Lista con el mismo contenedor de la ficha */
+#lista{position:sticky;padding:20px 18px}#lista>p{color:var(--oro);font-weight:400;font-size:17px}#lista #res{border:2px solid #39276b;background:#07070f99}#lista .it b{font-weight:400;font-size:15px}#lista .it small{font-size:12px;color:#a9b3cf}#lista .it[aria-current=true] small{color:#fff}#lista #todos{font-weight:400;font-size:14px}
+/* Movimiento al estilo del juego: ítem que flota, brillo de encantamiento, barras de experiencia */
+@keyframes item{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
+@keyframes brillo{to{background-position:192px 0}}
+@keyframes sube{from{width:0}}
+@keyframes abre{from{transform:scale(.9);opacity:0}}
+@keyframes salta{40%{transform:translateY(-4px)}70%{transform:translateY(1px)}}
+.cab .ic img,.ver .ic img{animation:item 2.4s steps(8) infinite}
+.cab .ic::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.42;background:repeating-linear-gradient(115deg,transparent 0 34px,#6a2bd6 46px,#b56bff 52px,#6a2bd6 58px,transparent 70px 96px) 0 0/192px 100%;animation:brillo 5s linear infinite}
+@media(hover:hover){.it:hover .ic,.car:hover .ic,.ln:hover>.ic,.cof button.ic:hover,.b:hover>.kt,.tec:hover .kt,#aj:hover .kt{animation:salta .3s steps(5)}}
+.brr span{animation:sube .7s steps(14)}#dg[open]{animation:abre .16s steps(4)}
+.quieto *,.quieto *::before,.quieto *::after{animation:none!important}
+</style>
+<style>
+/* Aviso de versión nueva, solo en la app de escritorio */
+#apv{margin-top:14px}#apv small{display:block;color:var(--dim);margin:4px 0 8px;max-width:240px}#apv .b{width:100%}
+#nva{position:fixed;right:18px;bottom:18px;z-index:50;width:min(400px,calc(100vw - 36px));box-shadow:0 8px 30px #0009}#nva[hidden]{display:none}#nva h2{margin:0 0 8px;color:var(--oro);font-size:18px;font-weight:400}#nvt{white-space:pre-wrap;max-height:30vh;overflow:auto;margin:0 0 12px;font-size:14px}#nva .brr{margin:0 0 8px}#nva .brr span{animation:none}
+</style><section id="nva" class="fic" hidden aria-labelledby="nvh"><h2 id="nvh"></h2><p id="nvt"></p><div id="nvb" class="brr" hidden role="progressbar" aria-label="Descarga"><span style="width:0"></span></div><p id="nve" role="status" hidden></p><div class="acc"><button type="button" class="b" id="nvi">Actualizar y reiniciar</button><button type="button" class="b" id="nvn">Ahora no</button></div></section><main class="wrap">
+<style>
+/* Perfiles */
+#pf{margin-bottom:28px}#pf .inv+.inv,#pf .inv+.pfc{margin-top:14px}#pf h2{font-size:clamp(20px,2.8vw,28px);margin:2px 0 12px}#pf h3{margin:0 0 10px;font-size:16px}#pf p{max-width:75ch}
+#pfb{display:flex;gap:8px;align-items:center;max-width:560px}#pfb input,.cla input{flex:1;height:46px;padding:0 14px;font-size:16px;background:#07070f;color:#fff;border:3px solid;border-color:#06060f #4b3d8c #4b3d8c #06060f;border-radius:0}#pfb input::placeholder{color:#b5b5b5;opacity:1}
+.chs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:10px}.chs small{color:var(--dim);font-weight:700;margin-right:4px}.chs .b{min-height:44px}
+.cla{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:640px;margin:10px 0}.cla input{flex:1 1 220px}
+.pft{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:8px 18px;align-items:center}.pft .ic{width:76px;height:76px;font-size:28px}.pft h2{margin:0!important}.pft p{margin:4px 0 0;color:var(--dim)}.pft .b,#pfb .b{display:inline-flex;align-items:center;gap:8px}
+.cif{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px 18px;margin:16px 0 0;padding-top:14px;border-top:2px solid #4b3d8c}.cif dt{color:var(--dim);font-size:14px}.cif dd{margin:0;color:var(--oro);font:400 20px/1.3 Monocraft,sans-serif}
+#pf .kit{grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);margin:0}#pf .kit .ln>span:not(.ic),.pe .ln>span:not(.ic){text-decoration:none}#pf .ln em{font-style:normal;text-decoration:underline;text-underline-offset:3px}#pf .ln small{display:block;text-align:left;font-size:13px;line-height:1.3}#pf .azul h3{margin-bottom:6px}
+.niv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px 26px;margin:0;padding:0;list-style:none}.niv li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;align-content:start}.niv .kt{grid-row:1/4;width:45px;height:51px;margin:0}.niv b{color:#fff}.niv i{font-style:normal;color:var(--oro);font-family:Monocraft,sans-serif}.niv small{grid-column:2/4;color:var(--dim);font-size:13px}
+.brr{grid-column:2/4;height:14px;background:#07070f;border:2px solid;border-color:#06060f #4b3d8c #4b3d8c #06060f}.brr span{display:block;height:100%;background:linear-gradient(#a6ffbe 0 2px,#18c455 2px)}.brr.ok span{background:linear-gradient(#fff0b0 0 2px,#ec9d1a 2px)}
+.cof{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;max-width:500px;margin-bottom:16px}.cof.lib{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));max-width:none}.cof .ic{width:100%;height:auto;aspect-ratio:1}.cof hr{grid-column:1/-1;width:100%;height:0;border:0;margin:3px 0}
+.rz{--lo:color-mix(in srgb,var(--rc) 70%,#12081a);--hi:var(--lo);--slot:color-mix(in srgb,var(--rc) 20%,#12081a)}button.ic:hover{filter:brightness(1.25)}
+.caj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:6px 26px;align-items:start}
+.pis{width:100%;border-collapse:collapse;background:#07070f;border:3px solid;border-color:#06060f #4b3d8c #4b3d8c #06060f;margin-bottom:16px}.pis th,.pis td{padding:7px 10px;text-align:right;border-bottom:1px solid #231f45;font-variant-numeric:tabular-nums}.pis thead th{background:#1a1838}.pis tr>:first-child{text-align:left}
+.sts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 22px}.sts .cof{grid-template-columns:repeat(4,46px);margin:0}.sts small{color:var(--dim);display:block;margin-bottom:4px}
+.pe{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px;margin:0;padding:0;list-style:none}
+#dg{width:min(620px,calc(100vw - 28px));max-height:min(86vh,900px);margin:auto;overflow:visible;padding:0;color-scheme:dark}#dg[open]{display:flex}#dg::backdrop{background:#05060ccc}.dgs{overflow-y:auto;padding:20px 22px;flex:1}#dg .acc{margin-top:16px}#dg .cab h2{font-size:clamp(18px,2.3vw,24px);font-weight:500}
+#pf .esp{margin:14px 3px;max-width:none}#pf .nota{margin:0 0 14px}.pfc .tabs{margin-bottom:16px}
+@media(max-width:960px){#pf .kit{grid-template-columns:1fr}}@media(max-width:560px){.pfc .tabs{display:grid;grid-template-columns:1fr 1fr}.pfc .tabs .b{justify-content:center;padding:7px 4px}.pfc .tabs .kt{display:none}.pft{grid-template-columns:56px minmax(0,1fr)}.pft .ic{width:56px;height:56px}.pft .mio{grid-column:1/-1;justify-self:start}.cof{gap:2px}.cof .ic{font-size:12px}.cof .ic em{font-size:15px}.cof .ic img{inset:1px;width:calc(100% - 2px);height:calc(100% - 2px)}.cif{grid-template-columns:1fr 1fr}.cif dd{font-size:17px}}
+</style>
+<section id="pf" hidden aria-label="Perfiles"><div class="inv orn"><h2>Perfiles de SkyBlock</h2><form id="pfb"><input id="pq" type="text" maxlength="36" placeholder="Nickname de Minecraft" aria-label="Nickname de Minecraft" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="submit" class="tec" id="pir" aria-label="Buscar perfil" title="Buscar perfil"></button></form><div class="chs" id="pch"></div><div id="pcl"></div></div><div id="pr" class="pfc" aria-live="polite"></div><dialog id="dg" class="fic tip"></dialog></section>
+<section id="lo" hidden aria-label="Loadouts"></section>
+<style>
+#bv{margin-bottom:28px}#bv h2{font-size:clamp(20px,2.8vw,28px);margin:2px 0 10px}#bv p{margin:0 0 12px;max-width:75ch}
+#bv table{width:100%;border-collapse:collapse;margin-top:14px;background:#07070f;border:3px solid;border-color:#06060f #4b3d8c #4b3d8c #06060f}
+#bv th{padding:0;text-align:right;background:#1a1838;border-bottom:2px solid #4b3d8c}#bv th:first-child{text-align:left}#bv th button{width:100%;min-height:44px;padding:6px 12px;background:none;border:0;text-align:inherit;font-weight:700;color:#dfe5f5}#bv th button:hover{color:var(--oro)}#bv th[aria-sort] button{color:var(--oro)}
+#bv td{padding:4px 12px;text-align:right;border-bottom:1px solid #231f45;font-variant-numeric:tabular-nums}#bv td:first-child{text-align:left}#bv tbody tr:hover{background:#1c1839}#bv .ln{padding:0;min-height:48px}#bv .ln>span:not(.ic){text-decoration:none}#bv .pos{color:#6fe06f}#bv .neg{color:#ff8080}
+#bv .mv{display:none}@media(min-width:961px){#bv th{white-space:nowrap}}#bmas{margin-top:12px}@media(max-width:960px){#bv .x{display:none}#bv .mv{display:block;text-align:left;font-size:13px}#bv table{table-layout:fixed}#bv th:first-child{width:50%}#bv td,#bv th button{padding-inline:6px}#bv table{font-size:14px}#bv .ic{width:34px;height:34px;font-size:13px}#bv .ln{gap:7px}}
+</style>
+<section class="inv orn" id="bv" hidden aria-label="Bazaar"><h2>Bazaar</h2><div class="opt"><select id="bcat" aria-label="Categoría del Bazaar" hidden><option value="">Toda categoría</option></select><label><input type="checkbox" id="bmov" checked>Ocultar los de poco movimiento</label><span class="pr"><span id="est" role="status">Cargando precios del Bazaar</span><button class="b" id="ref" type="button">Actualizar precios</button></span></div><div id="bt"></div></section>
+<style>
+/* Selector propio, en lugar del nativo */
+.dd{position:relative;display:inline-block}.dd>.b{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:190px;margin:2px;text-align:left}.dd>.b::after{content:"";width:30px;height:34px;margin:-4px -4px -4px 0;flex:none;background:var(--ckd) 0 0/100% 100%;image-rendering:pixelated}.dd>.b[aria-expanded=true]::after{transform:scaleY(1) translateY(2px)}
+.dd>.b[aria-expanded=true]{border-color:#f0c258 #b07e2c #8a5e1f #d9a441}
+.dd ul{position:absolute;z-index:12;left:2px;top:calc(100% + 6px);width:max-content;min-width:calc(100% - 4px);max-width:78vw;max-height:330px;overflow-y:auto;margin:0;padding:6px;list-style:none;background:linear-gradient(#0a171d,#111329 38%,#2b0f45);border:4px solid;border-color:#f0c258 #b07e2c #8a5e1f #d9a441;outline:2px solid #2b1608}
+.dd li{padding:9px 14px;cursor:pointer;font-weight:700;color:#e6e9f8;border-left:4px solid transparent}.dd li.act{background:#30286a}.dd li[aria-selected=true]{background:#3d7294;border-color:#f0c258}
+#ca{margin-bottom:28px}#ca h2{font-size:clamp(20px,2.8vw,28px);margin:2px 0 12px}#cn{margin:14px 0 10px;color:var(--dim)}
+.rej{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.car{display:grid;justify-items:center;align-content:start;gap:8px;padding:14px 8px 12px;background:#0d0c1f;border:3px solid;border-color:#5a4a9e #2a2158 #2a2158 #5a4a9e;color:#fff;text-align:center}.car:hover,.car:focus-visible{border-color:#f0c258 #b07e2c #8a5e1f #d9a441;background:#1c1839}
+.car .ic{width:68px;height:68px;font-size:22px}.car b{line-height:1.25;overflow-wrap:anywhere}.car small{font-size:13px;color:#b4bbd8}
+.pag{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin-top:18px}.pag .b{min-width:46px}.pag span{padding:0 4px}
+#todos{width:calc(100% - 4px);margin-top:14px}
+@media(max-width:1000px){.rej{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){.rej{grid-template-columns:repeat(2,minmax(0,1fr))}.dd,.dd>.b{width:100%}.dd>.b{width:calc(100% - 4px)}}
+</style>
+<section class="inv orn" id="ca" hidden aria-label="Todos los ítems"><h2>Todos los ítems</h2><div class="opt"><select id="rar" aria-label="Rareza" hidden><option value="">Toda rareza</option></select><select id="cat" aria-label="Categoría" hidden><option value="">Toda categoría</option></select><label><input type="checkbox" id="lore">Buscar también en la descripción</label><label><input type="checkbox" id="rec">Solo fabricables</label><button type="button" class="b" id="lim">Quitar filtros</button></div><p id="cn" role="status"></p><div class="rej" id="cg"></div><div class="pag" id="cp" role="navigation" aria-label="Páginas"></div></section>
+<div id="vis">
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:16px;margin:16px 0 28px;align-items:start}
+#lista{position:sticky;top:88px;max-height:calc(100vh - 102px);display:flex;flex-direction:column}
+#n{margin:0 0 8px;font-weight:700}#res{overflow-y:auto;background:#07070f;border:3px solid;border-color:#06060f #4b3d8c #4b3d8c #06060f;flex:1}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:56px;padding:5px 8px;background:none;border:0;border-left:4px solid transparent;text-align:left;color:#fff;content-visibility:auto;contain-intrinsic-size:56px}
+.it:hover{background:#1c1839}.it[aria-current=true]{background:#3d7294;border-color:#f0c258}.it[aria-current=true] small{color:#fff}
+.it b{display:block;line-height:1.2;overflow-wrap:anywhere}.it small{font-size:13px;color:#c4c4c4}
+#mas{width:calc(100% - 4px)}
+.ic{position:relative;display:grid;place-items:center;width:44px;height:44px;background:var(--slot);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);font:600 17px Monocraft,sans-serif;color:#fff;text-shadow:2px 2px #1c1c1c;overflow:hidden;flex:none}
+.ic img:not([src]){visibility:hidden}.ic img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain;image-rendering:pixelated;background:var(--slot)}.ic em{position:absolute;right:2px;bottom:-1px;font:19px/1 VT323,monospace;color:#fff;text-shadow:2px 2px #000}
+#top{display:grid;gap:12px;align-items:start}#lado{display:grid;gap:12px;align-content:start}
+@media(min-width:1100px){#top.dos{grid-template-columns:minmax(0,1fr) 210px}#lado .pre{grid-template-columns:1fr}}
+.fic{--slot:#0c0e20;--hi:#433e86;--lo:#433e86;position:relative;margin:0;padding:20px 22px;color:#c9d3e6;font:400 16px/1.5 Monocraft,VT323,monospace;background:linear-gradient(#0a171d,#111329 38%,#2b0f45);border:3px solid #05060c;box-shadow:inset 0 0 0 2px #39276b,0 0 0 2px #05060c}
+.fic>svg{position:absolute;width:33px;height:33px}.fic>svg:nth-child(1){left:-5px;top:-5px}.fic>svg:nth-child(2){right:-5px;top:-5px;transform:scaleX(-1)}.fic>svg:nth-child(3){left:-5px;bottom:-5px;transform:scaleY(-1)}.fic>svg:nth-child(4){right:-5px;bottom:-5px;transform:scale(-1)}
+.gl{width:.95em;height:.95em;vertical-align:-.12em;fill:currentColor;shape-rendering:crispEdges}
+.st{display:flex;align-items:center;gap:8px}.st .n{color:#c9d3e6}.st u{flex:1;height:2px;min-width:12px;margin-top:8px;background:repeating-linear-gradient(90deg,#66708a 0 2px,transparent 2px 9px)}.st .v{white-space:nowrap}
+.tip .pie{margin-top:14px;color:#80879c}.tip .pie .acc{margin-top:12px}.tip .pie b{font-weight:400;color:#ff5}.tip .pie i{font-style:normal;color:#5ff}
+/* Marco con esquinas recortadas y color de rareza, como en el juego */
+.cab{display:flex;gap:16px;align-items:center;margin:4px 0 16px 4px}
+.cab .ic,.et span{border:0;background:color-mix(in srgb,var(--rc) 24%,#12081a);box-shadow:0 -4px var(--rc),0 4px var(--rc),-4px 0 var(--rc),4px 0 var(--rc)}
+.cab .ic{width:88px;height:88px;font-size:32px}.cab .ic img{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);background:color-mix(in srgb,var(--rc) 24%,#12081a)}
+.et{display:flex;flex-wrap:wrap;gap:10px 14px;margin:2px}.et span{--w:2px;box-shadow:0 -2px var(--rc),0 2px var(--rc),-2px 0 var(--rc),2px 0 var(--rc);color:var(--rc);padding:2px 8px;font-size:14px;line-height:1.2}.et span+span{--rc:#b9b9c4}
+@media(max-width:480px){.cab{gap:14px}.cab .ic{width:64px;height:64px;font-size:24px}}
+.tip h2{font-size:clamp(19px,2.4vw,26px);font-weight:500;margin-bottom:8px}.tip p{margin:0;min-height:.7em;overflow-wrap:anywhere}
+.acc{display:flex;flex-wrap:wrap;gap:8px 12px}.acc .b{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:400;font-family:inherit}
+.acc a{color:var(--pink);display:inline-flex;align-items:center;text-decoration:none}
+.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pre strong{color:var(--oro);display:block;font:400 20px/1.3 Monocraft,sans-serif}
+#det section+section,#ob,#us{margin-top:12px}#det .inv h2,.rcs h2{font-size:20px;margin-bottom:12px;color:var(--oro)}.rcs{font-size:15px}.rcs h3{font-weight:400;color:#fff}.rcs .sum{font-weight:400}
+.r{padding:12px 0;border-top:2px solid #4b3d8c}.r:first-of-type{border-top:0;padding-top:0}.fl{width:45px;height:51px;margin:0}.sal .ic{width:52px;height:52px}.r h3{margin:0 0 8px;font-size:16px}
+.gr{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.g{display:grid;grid-template-columns:repeat(3,44px);gap:3px;flex:none}
+button.ic{padding:0}.ing{flex:1 1 230px;margin:0;padding:0;list-style:none}
+.ln{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:4px 0;background:none;border:0;text-align:left;color:inherit}.ln>span:not(.ic){flex:1;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}.ln:hover>span:not(.ic),.ln:hover em{text-decoration-thickness:3px}.ln small{color:var(--dim);font-size:14px;text-align:right}
+.sum{margin:12px 0 0;padding:8px 12px;background:#0c0b1c;border-left:5px solid #f0c258;font-weight:700}.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px}
+#det #vol{display:none}footer a{color:inherit}footer{padding-bottom:28px;font-size:14px}
+@media(max-width:960px){.cols{display:block}#lista{position:static;max-height:none}#res{max-height:none}#det{display:none}.open #lista{display:none}.open #det{display:block}#det #vol{display:inline-flex;margin-bottom:10px}}
+@media(max-width:480px){.pre{grid-template-columns:1fr}.pre div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}}
+@media(max-width:480px){.fic{font-size:14px;padding:18px 16px}}
+</style>
+<div class="cols" id="cols"><section class="fic" id="lista" aria-label="Resultados"><p id="n" role="status"></p><div id="res"></div><button type="button" class="b" id="todos">Ver todos los ítems</button></section>
+<article id="det" aria-label="Ficha del ítem"></article></div></div></main>
+<style>
+/* Celulares y tablets. Va al final para mandar sobre lo anterior */
+button,a,summary,label{-webkit-tap-highlight-color:transparent}summary{padding:10px 0}#q,#pq{text-overflow:ellipsis}.pft h2,.pre strong{overflow-wrap:anywhere}
+@media(max-width:960px){
+#lista{position:relative;top:0;max-height:none}#res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));max-height:none;overflow:visible}
+.ver ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px}.ver .ic{width:72px;height:72px}
+}
+@media(min-width:561px) and (max-width:960px){#lo .kit:not(.sin),#pf .kit{grid-template-columns:1fr 1fr}#lo .kit:not(.sin) .ver,#pf .kit .ver{grid-column:1/-1;grid-row:1}}
+@media(max-width:560px){
+main{padding:12px 12px 0!important}footer{padding:0 14px 24px}.inv{padding:16px 14px}.fic{padding:18px 15px}.cols{margin-top:4px}
+#lo .fil{display:block}#lo .fil>div{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px}#lo .fil .b{height:100%;justify-content:flex-start;text-align:left;line-height:1.2;font-size:15px;padding:7px 8px;margin:0 2px}#lo .fil>div{align-items:stretch}#lo .fil>div:has(>[data-lo^='s:']){grid-template-columns:repeat(3,1fr)}#lo .fil [data-lo^='s:']{justify-content:center;text-align:center;padding:7px 2px}#lo .fil [data-lo^='s:'] .kt{display:none}#lo .fil small{grid-column:1/-1;width:auto;margin:6px 2px 0}
+#lo .fil>div>div{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px;margin:0!important}#lo .fil>div>div .b{justify-content:center}
+.ver{padding:10px 8px}.ver button{grid-auto-flow:column;justify-content:center;align-items:center;gap:12px;text-align:left}.ver .ic,.ver li:nth-child(n+2) .ic{width:60px;height:60px;font-size:22px}
+.acc .b,.pr .b{flex:1 1 auto;justify-content:center}.pr{width:100%}.pis{font-size:14px}.pis th,.pis td{padding:7px 6px}.sts{grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr))}
+.car{padding:12px 6px}.car .ic{width:58px;height:58px}.pag .b{min-width:42px;padding:7px 8px}
+}
+@media(max-width:400px){nav .fila{padding:10px 10px}#lo .fil .b{font-size:14px;gap:6px;padding:7px 5px}nav .izq .b{font-size:14px;padding:7px 1px;margin:2px 1px}.pft{gap:8px 12px}.pft h2{font-size:18px!important}.pre strong{font-size:17px}#pfb{gap:4px}}
+</style>
+<footer class="wrap">Datos de ítems: NotEnoughUpdates-REPO (licencia MIT), copia del 27 de diciembre de 2026. Precios: API pública de Hypixel. Iconos: datos de <a href="https://sky.shiiyu.moe" target="_blank" rel="noopener">SkyCrypt</a>, con respaldo de SkyCofl. Packs: <a href="https://modrinth.com/resourcepack/furfsky-reborn" target="_blank" rel="noopener">FurfSky Reborn</a>, de FurfSky Team; Hypixel Plus, de ic22487; SkyBlock Legacy, de nightlibra. Página no afiliada a Hypixel, SkyCrypt, Mojang ni Microsoft, ni respaldada por ellos.</footer>
+<script type="application/json" id="datos">/*DATOS*/</script>
+<script>{
+const $=i=>document.getElementById(i),D=JSON.parse($('datos').textContent);
+const RAR=['Common','Uncommon','Rare','Epic','Legendary','Mythic','Divine','Special','Very Special','Ultimate','Supreme','Admin'];
+const RC=['#fff','#5f5','#7c8cff','#d65cff','#fa0','#f5f','#5ff','#ff6b6b','#ff6b6b','#ff6b6b','#ff6b6b','#ff6b6b'];
+// Los azules y morados oscuros de Minecraft se aclaran para leerse sobre el fondo
+const MC={0:'#8b8b9b',1:'#7c8cff',2:'#2fc42f',3:'#1fc4c4',4:'#ff5c5c',5:'#d65cff',6:'#fa0',7:'#c9d3e6',8:'#94949f',9:'#8c8cff',a:'#5f5',b:'#5ff',c:'#ff6b6b',d:'#f5f',e:'#ff5',f:'#fff'};
+// Idioma: el español es la clave y DIC trae el inglés. Los nombres y descripciones del juego quedan en inglés
+const DIC=/*DIC*/{};let lang='es';
+const T=(s,...a)=>{let t=lang==='en'&&DIC[s]||s;return a.length?t.replace(/\{(\d)\}/g,(_,i)=>a[i]):t};
+const EST=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){if(n.nodeType===3){if(n.data.trim()&&!/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))EST.push([n,'',n.data])}else for(const k of['aria-label','title','placeholder'])if(n.hasAttribute(k))EST.push([n,k,n.getAttribute(k)])}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plain=s=>s.replace(/§./g,'');
+// Símbolos propios de 9x9 para reemplazar la fuente privada del juego. Cada fila es un número binario
+const G={corazon:'000000000 011000110 111101111 111111111 111111111 011111110 001111100 000111000 000010000',
+escudo:'110010011 111111111 111101111 111101111 110000011 111101111 011101110 001111100 000010000',
+flor:'000111000 001111100 011111110 111101111 111000111 111101111 011111110 001111100 000111000',
+espada:'000000011 000000111 000001110 000011100 110111000 011110000 001100000 011110000 110010000',
+rayo:'000001110 000011100 000111000 001111110 000011100 000111000 001110000 001100000 001000000',
+cruz:'110000011 111000111 011101110 001111100 000111000 001111100 011101110 111000111 110000011',
+ataque:'111000111 110101011 101111101 000111000 011111110 000111000 101111101 110101011 111000111',
+bota:'001110000 001110000 001110000 001110000 001111000 011111110 111111111 111111111 000000000',
+gota:'000010000 000111000 000111000 001111100 011111110 011111110 011111110 001111100 000000000',
+garra:'100100100 110110110 110110110 011011011 011011011 001001001 001001001 000000000 000000000',
+estrella:'000010000 000010000 000111000 111111111 011111110 001111100 011101110 011000110 010000010',
+pico:'001111100 011111110 110010011 100010001 000010000 000010000 000010000 000010000 000010000',
+trebol:'011000110 111101111 111111111 011111110 000111000 011111110 111111111 111111111 011010110',
+pez:'000000000 000111001 011111011 110111111 111111110 111111111 011111011 000111001 000000000',
+bicho:'010000010 001010100 001111100 111111111 001111100 111111111 001111100 110111011 000010000',
+lugar:'001111100 011111110 111000111 111000111 111000111 011111110 001111100 000111000 000010000',
+hacha:'000111000 001111110 001111111 001111111 000111110 000110100 001100000 011000000 110000000',
+llama:'000010000 000110000 001110100 001111100 011111110 111011110 110001111 110001110 011111100',
+hielo:'000010000 010010010 001010100 000111000 111111111 000111000 001010100 010010010 000010000',
+huella:'001000100 011000110 011010110 100111001 110111011 001111100 011111110 011111110 001101100',
+reloj:'001111100 010010010 100010001 100010001 100011101 100000001 100000001 010000010 001111100',
+rombo:'000010000 000111000 001111100 011111110 111111111 011111110 001111100 000111000 000010000'};
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+Object.entries(G).map(([k,v])=>`<symbol id="g-${k}" viewBox="0 0 9 9"><path d="${v.split(' ').map((f,y)=>[...f].map((c,x)=>c==='1'?`M${x} ${y}h1v1h-1z`:'').join('')).join('')}"/></symbol>`).join('')+'</svg>');
+// Contorno y tonos para los iconos de los botones
+const pix=v=>{const f=v.split(' '),en=(x,y)=>(f[y]?.[x]||'.')!=='.',P={o:''},W=f[0].length,H=f.length;
+ for(let y=-1;y<=H;y++)for(let x=-1;x<=W;x++){const q=`M${x+1} ${y+1}h1v1h-1z`;if(en(x,y))P[f[y][x]]=(P[f[y][x]]||'')+q;else if(en(x-1,y)||en(x+1,y)||en(x,y-1)||en(x,y+1))P.o+=q}return P};
+const gl=(k,c)=>`<svg class="gl" aria-hidden="true"${c?` style="color:${c}"`:''}><use href="#g-${k}"/></svg>`;
+const PU={};for(const[k,l]of Object.entries({corazon:'10 11 14 28',escudo:'8 27 80',flor:'d',espada:'50 24',rayo:'2c',cruz:'7',ataque:'1',bota:'22',gota:'3',garra:'b',estrella:'1a 1c 2b',pico:'15 16',trebol:'51 53 54 5b 13',pez:'21 c 25 2a 72',bicho:'19 18 7f 74',lugar:'67',hacha:'23',llama:'12 7c 7d',hielo:'6',reloj:'20',huella:'70 71 73 75 76 77 78 79 7a 7b 7e 81 82 83 84 85 86 87 88'}))l.split(' ').forEach(h=>PU[String.fromCharCode(0xe000+parseInt(h,16))]=k);
+const sim=t=>t.replace(/[\ue000-\uf8ff]/g,c=>gl(PU[c]||'rombo'));
+// Estadísticas que se muestran con icono y línea de puntos
+const ST={};for(const[c,l]of [['#ff5c5c','Health:corazon Health_Regen:corazon Vitality:corazon Hearts:corazon Damage:espada Strength:flor Ferocity:garra Fear:garra Rift_Damage:espada Ability_Damage:estrella Heat_Resistance:llama'],['#5f5','Defense:escudo Mending:corazon Rift_Time:reloj'],['#fff','True_Defense:escudo Speed:bota'],['#55a8ff','Crit_Chance:rayo Crit_Damage:cruz Pressure_Resistance:gota'],['#5ff','Intelligence:gota Magic_Find:estrella Mana_Regen:gota Sea_Creature_Chance:pez Fishing_Speed:pez Cold_Resistance:hielo Respiration:gota'],['#ff5','Attack_Speed:ataque Swing_Range:espada'],['#fa0','Mining_Speed:pico Mining_Fortune:trebol Block_Fortune:trebol Farming_Fortune:trebol Foraging_Fortune:trebol Treasure_Chance:estrella Trophy_Chance:pez'],['#3fd08a','Bonus_Pest_Chance:bicho Sweep:hacha'],['#4fc4d8','Farming_Wisdom:estrella Combat_Wisdom:estrella'],['#f5f','Gear_Score:rombo Accessory_Power:estrella']])l.split(' ').forEach(p=>{const[n,k]=p.split(':');ST[n.replace(/_/g,' ')]=[k,c]});
+const linea=l=>{const m=l.match(/^(?:§.)*([A-Z][A-Za-z ]+): ((?:§.)*)([+-]?[\d.,]+%?[a-z]*)(.*)$/),d=m&&ST[m[1]];if(!d)return`<p>${mc(l)}</p>`;
+ const ex=m[4].replace(/^(?:§.|\s)*[\ue000-\uf8ff]/,'').trim(),col=MC[m[2].slice(-1)]||d[1];
+ return`<div class="st">${gl(d[0],d[1])}<span class="n">${esc(m[1])}</span><u></u><span class="v" style="color:${col}">${esc(m[3])}${gl(d[0],d[1])}${plain(ex)?' '+mc(ex):''}</span></div>`};
+const mc=s=>{let c='#c9d3e6',b=0,o='';for(const p of ('§7'+s).split('§').slice(1)){const k=p[0]?.toLowerCase();if(MC[k]){c=MC[k];b=0}else if(k==='l')b=1;else if(k==='r'){c='#fff';b=0}const t=p.slice(1);if(t)o+=`<span style="color:${c}${b?';font-weight:600':''}">${sim(esc(t))}</span>`}return o};
+const NF={es:new Intl.NumberFormat('es-CL',{maximumFractionDigits:1}),en:new Intl.NumberFormat('en-US',{maximumFractionDigits:1})},fmt=n=>NF[lang].format(n);
+const dur=s=>s<60?s+' s':s<3600?fmt(s/60)+' min':s<86400?fmt(s/3600)+' h':fmt(s/86400)+T(' días');
+const slug=i=>i.replace(/-/g,'--').replace(/[^A-Za-z0-9]/g,'-');
+const items=D.items.map(a=>({id:a[0],name:a[1],lore:a[2],r:a[3],cat:a[4],tex:a[5],url:a[6],bz:a[7]||a[0].replace(/-(\d+)$/,':$1'),pos:a[8],mat:a[9],p:plain(a[1]).replace('[Lvl {LVL}] ',''),out:[],use:[],own:[]}));
+const by=new Map(items.map(x=>[x.id,x])),bs=new Map(items.map(x=>[slug(x.id),x]));
+for(const x of items){x.s=(x.p+' '+x.id.replace(/[_;-]/g,' ')+' '+x.id).toLowerCase();x.l=plain(x.lore).toLowerCase()}
+for(const r of D.recipes){new Set(r.o.map(a=>a[0])).forEach(i=>by.get(i)?.out.push(r));new Set(r.i.map(a=>a[0])).forEach(i=>by.get(i)?.use.push(r));if(!r.o.some(a=>a[0]===r.s))by.get(r.s)?.own.push(r)}
+RAR.forEach((r,i)=>items.some(x=>x.r===i)&&$('rar').add(new Option(r,i)));
+[...new Set(items.map(x=>x.cat))].sort((a,b)=>a.localeCompare(b,'es')).forEach(c=>$('cat').add(new Option(c,c)));
+// Todos los iconos son teclas en relieve de 15x17. H brillo, L borde, D sombra del hueco, R hueco, C canto, B base, G símbolo
+const GL={ok:'......... .......GG ......GGG GG...GGG. GGG.GGG.. .GGGGG... ..GGG.... ...G..... .........',
+no:'GG.....GG GGG...GGG .GGG.GGG. ..GGGGG.. ...GGG... ..GGGGG.. .GGG.GGG. GGG...GGG GG.....GG',
+ajustes:'...GGG... .G.GGG.G. .GGGGGGG. GGG...GGG GGG...GGG GGG...GGG .GGGGGGG. .G.GGG.G. ...GGG...',
+izq:'....G.... ...GG.... ..GGG.... .GGGGGGGG GGGGGGGGG .GGGGGGGG ..GGG.... ...GG.... ....G....',
+der:'....G.... ....GG... ....GGG.. GGGGGGGG. GGGGGGGGG GGGGGGGG. ....GGG.. ....GG... ....G....',
+abajo:'...GGG... ...GGG... ...GGG... GGGGGGGGG .GGGGGGG. ..GGGGG.. ...GGG... ....G.... .........',
+recargar:'..GGGG..G .GG..GGGG GG....GGG GG...GGGG GG....... GG.....GG GG.....GG .GG...GG. ..GGGGG..',
+vacio:'......... ......... ......... ......... ......... ......... ......... ......... .........',
+cofre:'......... .GGGGGGG. GGGGGGGGG GGGG.GGGG ....G.... GGG.G.GGG GGG...GGG GGGGGGGGG .........',
+pechera:'GG.....GG GGG...GGG GGGGGGGGG GGGGGGGGG ..GGGGG.. ..GGGGG.. ..GGGGG.. ..GGGGG.. .........',
+moneda:'..GGGGG.. .G.....G. G..GGG..G G..GGG..G G..GGG..G G..GGG..G G..GGG..G .G.....G. ..GGGGG..',
+brote:'GGG...GGG GGGG.GGGG .GGG.GGG. ..GG.GG.. ....G.... ....G.... ....G.... ..GGGGG.. .GGGGGGG.',
+pico:'..GGGGG.. .G..GGGG. ....GG.GG ...GG...G ..GG....G .GG.....G GG....... G........ .........',
+cristal:'....G.... ...GGG... ...GGG.G. G..GGG.GG GG.GGG.GG GG.GGG.GG GG.GGG.GG .G.GGG.G. .........',
+nieve:'....G.... .G..G..G. ..G.G.G.. ...GGG... GGGG.GGGG ...GGG... ..G.G.G.. .G..G..G. ....G....',
+arbol:'...GGG... .GGGGGGG. GGGGGGGGG GGGGGGGGG .GGGGGGG. ...GGG... ....G.... ....G.... ..GGGGG..',
+pez:'......... ......... ..GGG...G .GGGGG.GG G.GGGGGG. GGGGGGGG. GGGGGG.GG .GGGG...G .........',
+calavera:'.GGGGGGG. GGGGGGGGG G..GGG..G G..GGG..G GGGG.GGGG .GGGGGGG. ..GGGGG.. ..G.G.G.. .........',
+espada:'.......GG ......GGG .....GGG. G...GGG.. GG.GGG... .GGGG.... ..GG..... .GGGG.... GG..G....',
+llama:'....G.... ...GG.... ...GGG.G. ..GGGGGG. .GGGGGGG. .GG.GGGG. .GG..GGG. .GGG.GG.. ..GGGG...',
+pala:'.......GG .......GG ......G.. .....G... GG..G.... GGGG..... GGGG..... GGGGG.... .GGG.....',
+flecha:'....GGGGG ......GGG .....GGGG ....GG.GG ...GG...G ..GG..... .GG...... GG....... .........',
+baston:'.....GGG. ....GG.GG ....G...G ....GG.GG ....GGGG. ...GG.... ..GG..... .GG...... GG.......',
+corazon:'.GG...GG. GGGG.GGGG GGGGGGGGG GGGGGGGGG GGGGGGGGG .GGGGGGG. ..GGGGG.. ...GGG... ....G....',
+escudo:'GGGGGGGGG GGGGG...G GGGGG...G GGGGG...G GGGGG...G .GGGG..G. .GGGG.GG. ..GGGGG.. ....G....',
+persona:'...GGG... ..GGGGG.. ..GGGGG.. ..GGGGG.. ...GGG... ......... .GGGGGGG. GGGGGGGGG GGGGGGGGG',
+pocion:'...GGG... ....G.... ...G.G... ...G.G... ..G...G.. .GGGGGGG. .GGGGGGG. .GGGGGGG. ..GGGGG..',
+huella:'..G...G.. .GG...GG. .GG...GG. G...G...G GG.GGG.GG ..GGGGG.. .GGGGGGG. .GGGGGGG. ..GG.GG..',
+mesa:'GGGGGGGGG GGGGGGGGG ......... GGG...GGG GG.....GG GG.....GG GG.....GG GG.....GG GG.....GG',
+runa:'...GGG... ..G...G.. .G..G..G. .G.GGG.G. .G..G..G. .G.G.G.G. .G.....G. ..G...G.. ...GGG...',
+lazo:'...GGGG.. ..G....G. .G......G .G......G ..G....G. ...GGGG.. ..GG..... .GG...... GG.......',
+n1:'......... ......... ......... ......... ......... ......... GG....... GG....... GG.......',
+n2:'......... ......... ......... ...GGG... ...GGG... ...GGG... GG.GGG... GG.GGG... GG.GGG...',
+n3:'.......GG .......GG .......GG ...GGG.GG ...GGG.GG ...GGG.GG GG.GGG.GG GG.GGG.GG GG.GGG.GG',
+lupa:'..GGGG... .GG..GG.. GG....GG. GG....GG. .GG..GG.. ..GGGGG.. ......GG. .......GG ........G',
+copiar:'GGGGGG... G....G... G..GGGGGG G..G....G G..G....G GGGG....G ...G....G ...G....G ...GGGGGG',
+libro:'......... GGG...GGG GGGG.GGGG GGGG.GGGG GGGG.GGGG GGGG.GGGG GGGG.GGGG ..GG.GG.. .........',
+aviso:'...GGG... ...GGG... ...GGG... ...GGG... ...GGG... ....G.... ......... ...GGG... ...GGG...'};
+const TK={gris:['#ffe08a','#d9a441','#5e3a0e','#94651f','#8a5e1f','#6b4712','#fff3c4','#2b1608'],verde:['#a6ffbe','#48f07c','#16803a','#18c455','#1b7a3b','#125c2b','#c6ffd6','#08331a'],rojo:['#ffaabb','#ff5f80','#9c1238','#d61f4b','#8e1a38','#6c1029','#ffd9e1','#3a0716'],azul:['#a9d6ff','#5aa6ff','#1a4f9e','#2a78dc','#1f4f98','#163b75','#d8ecff','#0a1f42'],oro:['#fff0b0','#ffd84a','#b0560f','#ec9d1a','#b4500f','#8c3809','#fff6d8','#3d1604']};
+const tecla=(c,g)=>{const F=GL[g].split(' '),en=(x,y)=>F[y]?.[x]==='G',v=[];
+ for(let y=0;y<15;y++){let r='';for(let x=0;x<13;x++)r+=(x%12===0&&y%14===0)?'.':y===13?'C':y===14?'B':y===0?(x<6?'H':'L'):x===0?(y<6?'H':'L'):x===12||y===12?'L':y===1||x===1?((x===11||y===11)?'R':'D'):en(x-2,y-2)?'G':en(x-3,y-2)||en(x-3,y-3)?'D':'R';v.push(r)}
+ const P=pix(v.join(' ')),k=TK[c];return`<svg xmlns="http://www.w3.org/2000/svg" class="kt" viewBox="0 0 15 17" shape-rendering="crispEdges" aria-hidden="true"><path fill="${k[7]}" d="${P.o}"/>${[...'HLDRCBG'].map((n,i)=>P[n]?`<path fill="${k[i]}" d="${P[n]}"/>`:'').join('')}</svg>`};
+const TC={berserk:'rojo',archer:'verde',mage:'azul',healer:'oro',aviso:'oro'};
+const ICO={copiar:tecla('gris','copiar'),wiki:tecla('gris','libro')};
+{const u=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`,r=document.documentElement.style;r.setProperty('--ck0',u(tecla('gris','vacio')));r.setProperty('--ck1',u(tecla('verde','ok')));r.setProperty('--ckd',u(tecla('gris','abajo')))}
+const ESQ='<svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6b4712" d="M0 0h11v3H9V2H7v2H4v3H2v2h1v2H0z"/><path fill="#f2c14b" d="M1 1h9v1H9V1H6v2H3v3H1v3h1v1H1z"/><path fill="#fff0b0" d="M1 1h3v1H2v2H1z"/></svg>';
+let npc={};
+let fallo=false;
+let bz=null,cur=null,hits=[];
+const nom=i=>i==='SKYBLOCK_COIN'?T('Monedas'):by.get(i)?.p||i;
+// Iconos: primero SkyCrypt, luego SkyCofl o la textura oficial de la cabeza. Si todo falla quedan las iniciales
+const SC='https://sky.shiiyu.moe/api/',CO='https://sky.coflnet.com/static/icon/';
+const urls=x=>{const e=encodeURIComponent,b=x.id.replace(/-(\d+)$/,':$1');
+ if(x.tex)return[SC+'head/'+x.tex,CO+e(b)];
+ if(x.cat==='Encantamientos')return[SC+'item/ENCHANTED_BOOK',CO+'ENCHANTED_BOOK'];
+ if(/^POTION_.*;/.test(x.id))return[CO+e(x.id.split(';')[0]),SC+'item/POTION'];
+ return[SC+'item/'+e(b),CO+e(b)]};
+// Con un pack elegido, SkyCrypt dice qué imagen corresponde (/resolve). Se pide al verse el ítem, de a 6, y se recuerda un día
+const PK={FSR:['FSR','HYPIXEL_PACK'],HYPIXEL_PLUS:['HYPIXEL_PLUS','HYPIXEL_PACK'],HYPIXEL_PACK:['HYPIXEL_PACK'],HYPIXEL_SKYBLOCK_LEGACY:['HYPIXEL_SKYBLOCK_LEGACY','HYPIXEL_PACK'],VANILLA:[]};
+let mem={},act=0,sv=0;const cola=[],pend=new Map();
+try{const m=JSON.parse(localStorage.sbicon);if(Date.now()-m.t<864e5)mem=m.d;else localStorage.removeItem('sbicon')}catch{}
+const t0=(()=>{try{return JSON.parse(localStorage.sbicon).t}catch{return Date.now()}})();
+const guarda=()=>{clearTimeout(sv);sv=setTimeout(()=>{try{localStorage.sbicon=JSON.stringify({t:t0,d:mem})}catch{}},800)};
+const sid=x=>/^POTION_.*;/.test(x.id)?'POTION':x.id.replace(/-(\d+)$/,':$1');
+const nores=x=>/NPC|Mobs|Encantamientos/.test(x.cat);
+const sigue=()=>{while(act<6&&cola.length){const[k,x,p,ok]=cola.shift();act++;
+ fetch(SC+'item/'+encodeURIComponent(sid(x))+'/resolve?enabledPacks='+encodeURIComponent(JSON.stringify(PK[p])),{signal:AbortSignal.timeout(15000)}).then(async r=>{if(r.status===404)return'';if(!r.ok)throw 0;const u=new URL((await r.json()).texture,SC);return/(^|\.)shiiyu\.moe$/.test(u.hostname)&&u.protocol==='https:'?u.href:''}).then(u=>{mem[k]=u;guarda();ok(u)},()=>ok('')).finally(()=>{act--;pend.delete(k);sigue()})}};
+const resuelve=(x,p)=>{const k=p+'|'+sid(x);if(k in mem)return Promise.resolve(mem[k]);if(!pend.has(k))pend.set(k,new Promise(ok=>cola.push([k,x,p,ok])));sigue();return pend.get(k)};
+const pon=(m,U)=>{m.dataset.alt=U.slice(1).join(' ');m.src=U[0]};
+const ojo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ojo.unobserve(e.target);const m=e.target,x=by.get(m.dataset.i),p=$('pack').value;if(nores(x)){pon(m,urls(x));continue}
+ resuelve(x,p).then(u=>{if(m.isConnected&&$('pack').value===p)pon(m,u?[u,...urls(x)]:urls(x))})}},{rootMargin:'120px'});
+new MutationObserver(ms=>{for(const a of ms)for(const n of a.addedNodes)if(n.nodeType===1)n.querySelectorAll('img[data-i]').forEach(m=>ojo.observe(m))}).observe(document.querySelector('main'),{childList:true,subtree:true});
+document.addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const n=(m.dataset.alt||'').split(' ').filter(Boolean);if(n.length)pon(m,n);else m.style.visibility='hidden'},true);
+const ic=(i,n,btn)=>{const x=by.get(i),nm=nom(i),ab=nm.split(' ').filter(w=>/^[\p{L}\d]/u.test(w)).map(w=>w[0]).slice(0,2).join('')||'?';
+ const q=n>1?`<em>${n>9999?fmt(n/1000)+'k':n}</em>`:'';
+ const h=`<span style="color:${i==='SKYBLOCK_COIN'?'#ffcf33':RC[x?.r]||'#fff'}">${esc(ab)}</span>${x?`<img data-i="${esc(i)}" alt="" decoding="async" referrerpolicy="no-referrer">`:''}${q}`;
+ return btn&&x?`<button type="button" class="ic" data-go="${esc(i)}" title="${esc(nm)}" aria-label="${esc(nm+(n>1?' x'+n:''))}">${h}</button>`:`<span class="ic" aria-hidden="true">${h}</span>`};
+const price=i=>{if(i==='SKYBLOCK_COIN')return{b:1,s:1};const p=bz?.[by.get(i)?.bz||i];if(!p)return null;const q=p.quick_status||{};return{b:p.buy_summary?.[0]?.pricePerUnit||q.buyPrice||0,s:p.sell_summary?.[0]?.pricePerUnit||q.sellPrice||0,v:q.buyMovingWeek||0}};
+const pal=()=>$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+// Sin búsqueda, lo relevante son los ítems que más se repiten en los loadouts
+const rank=(l,w)=>{const q=w.join(' '),k=x=>{const p=x.p.toLowerCase();return(p===q||x.id.toLowerCase()===q?0:p.startsWith(q)?1:p.includes(q)?2:x.s.includes(q)?3:4)+(/NPC|Mobs/.test(x.cat)?.5:0)};
+ return q?l.map(x=>[k(x),x]).sort((a,b)=>a[0]-b[0]||(b[1].pop||0)-(a[1].pop||0)||b[1].r-a[1].r||a[1].p.localeCompare(b[1].p)).map(a=>a[1]):l.sort((a,b)=>(b.pop||0)-(a.pop||0)||a.p.localeCompare(b.p))};
+const TOP=15,POR=20;let pg=1;
+function find(){
+ const w=pal();hits=rank(items.filter(x=>w.every(t=>x.s.includes(t))),w);const v=hits.slice(0,TOP);
+ $('n').textContent=!w.length?T('Los más recomendados'):hits.length===1?T('1 ítem'):hits.length>TOP?T('Los {0} más relevantes',TOP):T('{0} ítems',fmt(hits.length));
+ $('res').scrollTop=0;$('res').innerHTML=v.length?v.map(x=>`<button type="button" class="it" data-go="${esc(x.id)}" aria-current="${x===cur}">${ic(x.id)}<span><b style="color:${RC[x.r]||'#fff'}">${esc(x.p)}</b><small>${esc(sub(x))}</small></span></button>`).join(''):`<p style="color:#fff;padding:12px;margin:0">${T('Nada coincide. Prueba con menos palabras o en inglés.')}</p>`;
+ $('todos').textContent=w.length&&hits.length>TOP?T('Ver los {0} resultados',fmt(hits.length)):T('Ver todos los ítems');
+ try{sessionStorage.sbq=JSON.stringify([$('q').value,$('rar').value,$('cat').value,$('lore').checked,$('rec').checked])}catch{}
+}
+const sub=x=>(RAR[x.r]?RAR[x.r]+', ':'')+T(x.cat).toLowerCase().replace('npc','NPC');
+function catalogo(){
+ const w=pal(),r=$('rar').value,c=$('cat').value,L=$('lore').checked,f=$('rec').checked;
+ const l=rank(items.filter(x=>(r===''||x.r===+r)&&(!c||x.cat===c)&&(!f||x.out.some(o=>o.t==='crafting'||o.t==='forge'))&&w.every(t=>x.s.includes(t)||L&&x.l.includes(t))),w);
+ const N=Math.max(1,Math.ceil(l.length/POR));pg=Math.min(Math.max(1,pg),N);const i=(pg-1)*POR,v=l.slice(i,i+POR);
+ $('cn').textContent=l.length?T('{0} a {1} de {2} ítems',fmt(i+1),fmt(i+v.length),fmt(l.length))+(w.length?T(' para "{0}"',$('q').value.trim()):''):T('Nada coincide. Quita algún filtro o prueba con menos palabras.');
+ $('lim').hidden=!(r||c||L||f);
+ $('cg').innerHTML=v.map(x=>`<button type="button" class="car" data-go="${esc(x.id)}">${ic(x.id)}<b style="color:${RC[x.r]||'#fff'}">${esc(x.p)}</b><small>${esc(sub(x))}</small></button>`).join('');
+ const P=[...new Set([1,pg-1,pg,pg+1,N])].filter(n=>n>0&&n<=N);let h='',u=0;for(const n of P){if(n-u>1)h+=n-u===2?bp(n-1,fmt(n-1)):'<span>…</span>';h+=bp(n,fmt(n));u=n}
+ $('cp').innerHTML=N>1?fl('izq',T('Página anterior'),pg-1,pg===1)+h+fl('der',T('Página siguiente'),pg+1,pg===N):'';
+}
+const fl=(k,t,n,off)=>`<button type="button" class="tec" data-pg="${n}" aria-label="${t}" title="${t}"${off?' disabled':''}>${tecla(off?'gris':'azul',k)}</button>`;
+const bp=(n,t,off)=>`<button type="button" class="b" data-pg="${n}"${off?' disabled':''}${/^\D/.test(t)?'':` aria-pressed="${n===pg}" aria-label="${T('Página {0}',t)}"`}>${t}</button>`;
+const line=(a,extra='')=>{const x=by.get(a[0]),coin=a[0]==='SKYBLOCK_COIN',p=coin?null:price(a[0]);const t=esc((coin?fmt(a[1])+' ':a[1]>1?fmt(a[1])+' x ':'')+nom(a[0])),e=extra||(p?fmt(p.b*a[1]):'');
+ return `<li>${x?`<button type="button" class="ln" data-go="${esc(a[0])}">${ic(a[0])}<span>${t}</span><small>${esc(e)}</small></button>`:`<div class="ln">${ic(a[0])}<span style="text-decoration:none">${t}</span><small>${esc(e)}</small></div>`}</li>`};
+const TT={crafting:'Mesa de crafteo',forge:'Forja',npc_shop:'Tienda',trade:'Intercambio',katgrade:'Mejora con Kat',drops:'Botín'};
+const FL=tecla('gris','der').replace('class="kt"','class="kt fl"');
+function rec(r,id){
+ const src=by.get(r.s);
+ if(r.t==='drops'&&id!==r.s){const d=r.o.filter(o=>o[0]===id);return `<div class="r"><h3>${T('Botín de {0}',esc(plain(r.n||nom(r.s))))}${r.l?T(' (nivel {0})',esc(r.l)):''}</h3><ul class="ing">${line([r.s,1],d.map(o=>o[2]).filter(Boolean).join(' / ')||T('Probabilidad sin datos'))}</ul></div>`}
+ if(r.t==='drops')return `<div class="r"><h3>${T('Lo que suelta {0}',esc(plain(r.n||nom(r.s))))}</h3><ul class="ing dl">${r.o.map(o=>line(o,o[2]||' ')).join('')}</ul></div>`;
+ const o=r.o[0];let h=T(TT[r.t])+(r.t==='npc_shop'&&src&&r.s!==o[0]?T(' de {0}',src.p):'');if(o[0]!==id||o[1]>1)h+=': '+(o[1]>1?o[1]+' x ':'')+nom(o[0]);if(r.d)h+=', '+dur(r.d);if(r.m&&r.m!==r.i[0][1])h+=T(', entre {0} y {1} por unidad',r.i[0][1],r.m);
+ let s='';if(bz){const P=r.i.map(a=>[a,price(a[0])]),miss=P.filter(a=>!a[1]?.b).length,c=P.reduce((t,[a,p])=>t+(p?.b||0)*a[1],0),v=price(o[0]);
+  if(r.i.some(a=>a[0]!=='SKYBLOCK_COIN')){s=miss===r.i.length?'':miss?T(miss>1?'Costo parcial: {0} monedas. Falta el precio de {1} ingredientes.':'Costo parcial: {0} monedas. Falta el precio de {1} ingrediente.',fmt(c),miss):T('Costo: {0} monedas.',fmt(c));
+  if(!miss&&v?.s){const g=v.s*o[1]-c;s+=T(g>=0?' Vendido al instante ganas {0}, antes de impuestos.':' Vendido al instante pierdes {0}, antes de impuestos.',fmt(Math.abs(g)))}}}
+ return `<div class="r"><h3>${esc(h)}</h3><div class="gr">${r.g?`<div class="g">${r.g.map(a=>a?ic(a[0],a[1],1):'<span class="ic"></span>').join('')}</div>${FL}<div class="sal">${ic(o[0],o[1],1)}</div>`:''}<ul class="ing">${r.i.map(a=>line(a)).join('')}</ul></div>${s?`<p class="sum">${s}</p>`:''}</div>`;
+}
+function show(x,user){
+ cur=x;document.querySelectorAll('.it').forEach(e=>e.setAttribute('aria-current',e.dataset.go===x.id));
+ const p=price(x.id),ways=[...x.out].sort((a,b)=>(a.t==='drops')-(b.t==='drops')),W=ways.slice(0,12),uses=[...new Set(x.use.flatMap(r=>r.o.map(o=>o[0])))].filter(i=>i!==x.id);
+ // La línea final de rareza y tipo pasa a etiquetas junto al nombre
+ const L=x.lore.split('\n'),E=[];if(x.r>=0){const R=RAR[x.r].toUpperCase();for(let i=L.length-1;i>=0;i--){const t=plain(L[i]).trim().replace(/^a (.*) a$/,'$1');if(t===R||t.startsWith(R+' ')){E.push(R);if(t!==R)E.push(t.slice(R.length+1));L.splice(i,1);while(L.length&&!plain(L[L.length-1]).trim())L.pop();break}}}
+ $('det').innerHTML=`<button type="button" class="b" id="vol">${tecla('gris','izq')}${T('Volver a la lista')}</button><div id="top"${p?' class="dos"':''}><div id="tip" class="fic tip">${ESQ.repeat(4)}<div id="cab" class="cab" style="--rc:${RC[x.r]||'#b9b9c4'}">${ic(x.id)}<div><h2>${mc(x.name.replace('[Lvl {LVL}] ',''))}</h2>${E.length?`<div class="et">${E.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div></div>${L.map(linea).join('')}<div class="pie">${npc[x.id]?`<p><b>NPC Sell Price:</b> <i>${fmt(npc[x.id])} Coins</i></p>`:''}${bz&&!p?`<p>${T('No se vende en el Bazaar')}</p>`:''}<div class="acc"><button type="button" class="b" id="cop" title="${esc(x.id)}">${ICO.copiar}<span role="status">${T('Copiar ID')}</span></button>${x.url?`<a class="b" href="${esc(x.url)}" target="_blank" rel="noopener">${ICO.wiki}<span>${T('Abrir wiki')}</span></a>`:''}</div></div></div>
+ ${p?`<div id="lado"><div class="inv pre"><div>${T('Comprar ya')}<strong>${p.b?fmt(p.b):T('Sin oferta')}</strong></div><div>${T('Vender ya')}<strong>${p.s?fmt(p.s):T('Sin oferta')}</strong></div><div>${T('Comprados en 7 días')}<strong>${fmt(p.v)}</strong></div></div></div>`:''}</div>
+ ${x.pos?`<p>${T('Ubicación: {0}, coordenadas {1}',esc(x.pos[0]),x.pos.slice(1).map(esc).join(', '))}</p>`:''}
+ ${W.length||!x.own.length?`<section class="fic rcs" id="ob">${ESQ.repeat(4)}<h2>${T('Cómo se consigue')}</h2>${W.map(r=>rec(r,x.id)).join('')||`<p style="margin:0">${T('El repositorio no registra receta, tienda ni botín para este ítem. Revisa la wiki.')}</p>`}${ways.length>12?`<p>${T('Hay {0} fuentes más en la wiki.',ways.length-12)}</p>`:''}</section>`:''}
+ ${x.own.length?`<section class="fic rcs">${ESQ.repeat(4)}<h2>${T(x.cat==='NPC'?'Qué ofrece':'Qué entrega')}</h2>${x.own.map(r=>rec(r,x.id)).join('')}</section>`:''}
+ ${uses.length?`<section class="inv" id="us"><h2>${uses.length===1?T('Se usa en 1 ítem'):T('Se usa en {0} ítems',fmt(uses.length))}</h2><ul class="ing dl">${uses.slice(0,40).map(i=>line([i,1],' ')).join('')}</ul>${uses.length>40?`<button type="button" class="b" id="tod">${T('Mostrar todos')}</button>`:''}</section>`:''}`;
+ $('tod')?.addEventListener('click',()=>{$('us').querySelector('ul').innerHTML=uses.map(i=>line([i,1],' ')).join('');$('tod').remove()});
+ if(user){if(typeof mueve==='function'&&mueve())$('top').animate([{transform:'scale(.97)',opacity:.2},{transform:'none',opacity:1}],{duration:150,easing:'steps(4)'});$('cols').classList.add('open');scrollTo({top:innerWidth<961?$('cols').offsetTop-8:Math.min(scrollY,$('cols').offsetTop-88)})}
+}
+const route=()=>{if(/^perfil(-|$)/.test(location.hash.slice(1)))return verP();if(/^loadouts/.test(location.hash.slice(1)))return verLo(location.hash.slice(1));if(location.hash==='#bazaar')return vista(2);const cm=location.hash.match(/^#catalogo(?:-(\d+))?$/);if(cm){pg=+cm[1]||1;return vista(3)}if(vis)vista(0);const x=bs.get(location.hash.slice(1));if(x&&x!==cur)show(x,true)};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const x=by.get(g.dataset.go);if($('dg').open)$('dg').close();vista(0);show(x,true);try{history.pushState(null,'','#'+slug(x.id))}catch{}return}
+ if(e.target.id==='vol'){$('cols').classList.remove('open')}
+ const cp=e.target.closest('#cop');if(cp){const t=cp.querySelector('span'),d=m=>{const v=cp.querySelector('svg');t.textContent=m;if(m===T('ID copiado'))v.outerHTML=tecla('verde','ok');setTimeout(()=>{if(t.isConnected){t.textContent=T('Copiar ID');cp.querySelector('svg').outerHTML=ICO.copiar}},2500)};if(navigator.clipboard)navigator.clipboard.writeText(cur.id).then(()=>d(T('ID copiado')),()=>d(cur.id));else d(cur.id)}});
+// ---------- Loadouts ----------
+// Cada set usa solo ítems que se pueden equipar al entrar: lo que exige completar el piso va en "mej"
+const A=(p,c)=>['HELMET','CHESTPLATE','LEGGINGS','BOOTS'].map((k,i)=>i===0&&c?c:p+'_'+k);
+const EN=['ENDER_NECKLACE','ENDER_CLOAK','ENDER_BELT','ENDER_GAUNTLET'],RI=['RIFT_NECKLACE_OUTSIDE','ENDER_CLOAK','ENDER_BELT','ENDER_GAUNTLET'];
+const FIN=['BONE_NECKLACE','SHADOW_ASSASSIN_CLOAK','ADAPTIVE_BELT','SOULWEAVER_GLOVES'];
+const eq=(b,f)=>[f>4?'BONE_NECKLACE':b[0],f>5?'SHADOW_ASSASSIN_CLOAK':b[1],f>2?'ADAPTIVE_BELT':b[2],f>6?'SOULWEAVER_GLOVES':b[3]];
+const HOE={1:'_1',3:'_3'},DI={1:'',3:'_3'};
+const tools=n=>[...['WHEAT','CARROT','POTATO','WARTS','CANE','SUNFLOWER'].map(c=>'THEORETICAL_HOE_'+c+HOE[n]),...['PUMPKIN_DICER','MELON_DICER','FUNGI_CUTTER','CACTUS_KNIFE','COCO_CHOPPER'].map(c=>c+DI[n])];
+const F={sg:['Skyblockopedia: equipo por piso','https://skyblockopedia.com/guides/dungeon-gear-guide.html'],se:['Skyblockopedia: necklace, cloak, belt y gloves','https://skyblockopedia.com/guides/dungeon-equipment-guide.html'],mm:['Wiki: Master Mode','https://hypixelskyblock.minecraft.wiki/w/Tutorial:Master_Mode_Guide'],ar:['Foro: Archer F1 a F7','https://hypixel.net/threads/a-guide-to-archer-class-f1-to-f7.6089924/'],be:['Wiki: Berserk','https://hypixelskyblock.minecraft.wiki/w/Tutorial:Berserk_Guide'],aw:['Wiki: armaduras','https://hypixelskyblock.minecraft.wiki/w/Tutorial:Armor_Guide'],he:['Foro: ayuda para Healer','https://hypixel.net/threads/healer-help.6058451/'],sp:['SkyPath: Healer','https://skypath-stats.com/class/healer'],ho:['Foro: Healer (antiguo)','https://hypixel.net/threads/ultimate-healer-guide-for-dungeons-f1-m5.4266371/'],fw:['Wiki: Farming','https://hypixelskyblock.minecraft.wiki/w/Tutorial:Farming_Guide'],fs:['Skyblockopedia: armaduras de Farming','https://skyblockopedia.com/guides/farming-armor-progression.html'],ms:['Skyblockopedia: equipo de minería','https://skyblockopedia.com/guides/mining-gear-progression.html'],mk:['SkyKings: minería','https://skykings.net/guides/mining'],zr:['Skyblockopedia: Revenant','https://skyblockopedia.com/guides/revenant-slayer-guide.html'],zk:['SkyKings: Revenant','https://skykings.net/guides/revenant'],za:['Skyblockopedia: Tarantula','https://skyblockopedia.com/guides/tarantula-slayer-guide.html'],zg:['Wiki: Slayers','https://hypixelskyblock.minecraft.wiki/w/Tutorial:Slayer_Guide'],zs:['Skyblockopedia: Sven','https://skyblockopedia.com/guides/sven-slayer-guide.html'],ze:['Skyblockopedia: Voidgloom','https://skyblockopedia.com/guides/enderman-slayer-guide.html'],zb:['Skyblockopedia: Inferno Demonlord','https://skyblockopedia.com/guides/blaze-slayer-gear-guide.html'],zv:['Foro: Vampire Slayer','https://hypixel.net/threads/comprehensive-vampire-slayer-guide-edited-for-post-update-high-effort.5799801/'],zw:['Wiki: armas de Slayer','https://hypixelskyblock.minecraft.wiki/w/Slayer_Weapons'],ku:['Skyblockopedia: Kuudra','https://skyblockopedia.com/guides/kuudra-gear-guide.html'],kn:['Notas de un stunner de Infernal','https://note.com/bear6/n/n598afe076d17?hl=en'],di:['Skyblockopedia: Diana','https://skyblockopedia.com/guides/diana-money-guide.html'],m2:['Skyblockopedia: Master Mode','https://skyblockopedia.com/guides/master-mode-guide.html'],ch:['SkyKings: Crystal Hollows','https://skykings.net/guides/crystal-hollows'],gp:['SkyKings: gemas','https://skykings.net/guides/gemstone'],pg:['Guía de Gemstone Powder','https://wiki.scd.wtf/guides/mining/Gemstone_Powder_Grind'],ax:['Asxent: HotM 1 a 10','https://asxent.gg/guides/mining/mining-progression'],gm:['SkyKings: Glacite Mineshafts','https://skykings.net/guides/glacite-mineshaft'],fg:['Skyblockopedia: pesca','https://skyblockopedia.com/guides/fishing-gear-progression.html'],ft:['Skyblockopedia: trophy fishing','https://skyblockopedia.com/guides/trophy-fishing-guide.html'],fc:['Foro: guía de pesca','https://hypixel.net/threads/that1creepers-ultimate-fishing-guide.5933620/'],fo:['Wiki: Foraging','https://hypixelskyblock.minecraft.wiki/w/Tutorial:Foraging_Guide'],fp:['Foro: progresión de Foraging','https://hypixel.net/threads/new-foresting-progression.6148425/'],fm:['Skyblockopedia: Foraging','https://skyblockopedia.com/guides/foraging-money-guide.html'],dk:['SkyKings: Dwarven Mines','https://skykings.net/guides/dwarven-mines']};
+const ET={early:'Early game',mid:'Mid game',late:'Late game'};
+const PEQ=['PESTHUNTERS_NECKLACE','PEST_VEST','PESTHUNTERS_BELT','PESTHUNTERS_GLOVES'],BL=['BLOSSOM_NECKLACE','BLOSSOM_CLOAK','BLOSSOM_BELT','BLOSSOM_BRACELET'],TI=['TITANIUM_NECKLACE','TITANIUM_CLOAK','TITANIUM_BELT','TITANIUM_GAUNTLET'];
+const LO={garden:{n:'Garden: farming',f:['fw','fs'],
+ early:[{t:'Primer set de cultivo, hasta Farming 29',a:A('MELON'),e:['LOTUS_NECKLACE','LOTUS_CLOAK','LOTUS_BELT','LOTUS_BRACELET'],w:['THEORETICAL_HOE_WHEAT_1','FUNGI_CUTTER','SKYMART_VACUUM'],p:['RABBIT;3'],r:'Armadura Bustling, equipamiento Blooming, herramienta Bountiful.',d:'Elige un cultivo principal y compra primero su herramienta. La guía recomienda hongos hasta Farming 40, con trigo como alternativa.',mej:[['Antes de Farming 20, en este orden',['FARM_SUIT_CHESTPLATE','FARM_ARMOR_CHESTPLATE','PUMPKIN_CHESTPLATE']],['Herramienta según tu cultivo',tools(1)]]}],
+ mid:[{t:'Cultivar, Farming 40 a 49',a:A('FERMENTO'),e:BL,w:['THEORETICAL_HOE_WHEAT_3'],p:['MOOSHROOM_COW;4'],r:'Armadura: 3 piezas Mossy y 1 Mantid. Equipamiento Rooted, herramienta Bountiful.',mej:[['Mientras llegas a Farming 40',['CROPIE_CHESTPLATE','SQUASH_CHESTPLATE']],['Herramienta según tu cultivo',tools(3)]]},
+ {t:'Hacer aparecer pests',a:A('FERMENTO'),e:PEQ,w:['THEORETICAL_HOE_WHEAT_3'],p:['SLUG;4','BROWN_BANDANA'],r:'Equipamiento Squeaky.',d:'Cámbiate a este set poco antes de que termine la espera entre pests y sigue cultivando hasta que aparezcan.'},
+ {t:'Matar pests',a:A('FERMENTO'),e:BL,w:['SKYMART_HYPER_VACUUM'],p:['HEDGEHOG;4'],d:'Agrega Pesterminator, que es un encantamiento, a la armadura. La guía pide mejorar la aspiradora, sin nombrar un modelo. La Hyper es una sugerencia de esta página.'}],
+ late:[{t:'Cultivar, Farming 50 o más',a:A('HELIANTHUS'),e:BL,w:['THEORETICAL_HOE_WHEAT_3'],p:['ROSE_DRAGON;4','GREEN_BANDANA'],r:'Armadura Mossy, equipamiento Rooted, herramienta Bountiful.',d:'La Rose Dragon rinde completo en nivel 200.',mej:[['Herramienta según tu cultivo',tools(3)]]},
+ {t:'Hacer aparecer pests',a:A('HELIANTHUS'),e:PEQ,w:['THEORETICAL_HOE_WHEAT_3'],p:['MOSQUITO;4','BROWN_BANDANA'],r:'Segundo set de Helianthus completo en Mantid. Equipamiento Squeaky.'},
+ {t:'Matar pests',a:A('HELIANTHUS'),e:BL,w:['INFINI_VACUUM'],p:['ROSE_DRAGON;4','POIGNANT_LUCKY_CLOVER'],r:'3 piezas Mossy y 1 Mantid. Segundo set de Blossom con Thorny y Thorns IV en la armadura.',d:'La guía no nombra la aspiradora. La InfiniVacuum es una sugerencia de esta página.'}]},
+mines:{n:'Dwarven Mines: mining',f:['ms','mk','dk'],
+ early:[{t:'Comisiones, HotM 1 y 2',a:A('GLACITE'),e:['MITHRIL_NECKLACE','MITHRIL_CLOAK','MITHRIL_BELT','MITHRIL_GAUNTLET'],w:['FRACTURED_MITHRIL_PICKAXE','MITHRIL_DRILL_1'],p:['SILVERFISH;4'],r:'Armadura Dimensional desde Mining 20. Taladro Stellar desde Mining 26.',d:'Entra con el Fractured Mithril Pickaxe, que Bubu vende por 10.000 monedas. En HotM 2 pasa al taladro SX-R226 y al equipamiento de mithril.'}],
+ mid:[{t:'Mithril y titanio, HotM 3 y 4',a:A('GLACITE'),e:TI,w:['MITHRIL_DRILL_2'],p:['MITHRIL_GOLEM;4'],r:'Armadura Dimensional, taladro Stellar.',d:'Desde HotM 4 conviene mudar el farmeo principal a las Crystal Hollows.',mej:[['Piezas para el taladro',['MITHRIL_DRILL_ENGINE','MITHRIL_FUEL_TANK','GOBLIN_OMELETTE']]]},
+ {t:'Juntar Mithril Powder',a:A('GLACITE'),e:TI,w:['MITHRIL_DRILL_1','GOBLIN_OMELETTE_SPICY'],p:['MITHRIL_GOLEM;4'],r:'Armadura Dimensional.',d:'El SX-R226, la Mithril Golem y la Spicy Goblin Omelette dan 20% más de powder cada uno. Aprovecha los eventos de 2x Powder.'}],
+ late:[{t:'HotM 6 o más',a:A('DIVAN'),e:TI,w:['TITANIUM_DRILL_4'],p:['MITHRIL_GOLEM;4','SCATHA;4'],r:'Divan Jaded, taladro Auspicious y después Lustrous.',d:'Mithril Golem para mithril y Scatha para gemas. En HotM 5 usa Sorrow y el DR-X355 como paso intermedio.',mej:[['Paso intermedio en HotM 5',['SORROW_CHESTPLATE','TITANIUM_DRILL_1']],['Siguiente mejora',['DWARVEN_HANDWARMERS','DIVAN_PENDANT','DIVAN_DRILL']],['Piezas para el taladro',['AMBER_POLISHED_DRILL_ENGINE','PERFECTLY_CUT_FUEL_TANK','GOBLIN_OMELETTE_BLUE_CHEESE']]]}]}};
+const SUG='La guía solo pide un set melee decente: Strong Dragon es una sugerencia de esta página. ',MO=['MOLTEN_NECKLACE','MOLTEN_CLOAK','MOLTEN_BELT','MOLTEN_BRACELET'],VQ=['VANQUISHED_MAGMA_NECKLACE','VANQUISHED_GHAST_CLOAK','VANQUISHED_BLAZE_BELT','VANQUISHED_GLOWSTONE_GAUNTLET'];
+const NC=['POWER_WITHER_CHESTPLATE','POWER_WITHER_LEGGINGS','POWER_WITHER_BOOTS'];
+Object.assign(LO,{
+crystal:{n:'Crystal Hollows',f:['ch','gp','ms','pg','ax'],
+ early:[{t:'Entrada, HotM 4',a:A('GLACITE'),e:TI,w:['JUNGLE_PICKAXE','GEMSTONE_DRILL_1'],p:['ARMADILLO;4'],r:'Armadura Dimensional desde Mining 20.',d:'Haz aquí las comisiones: dan la misma experiencia de HotM que en las Dwarven Mines y además Gemstone Powder.'}],
+ mid:[{t:'Gemas, HotM 5',a:A('SORROW'),e:TI,w:['GEMSTONE_DRILL_3','TITANIUM_DRILL_1'],p:['SCATHA;4'],r:'Armadura Dimensional, taladro de titanio Auspicious.',d:'Si la Scatha está fuera de tu presupuesto, sigue con la Armadillo.',mej:[['Desde HotM 6',['GEMSTONE_GAUNTLET','GEMSTONE_DRILL_4']]]},
+ {t:'Gemstone Powder',a:A('MINERAL'),e:TI,w:['JUNGLE_PICKAXE','GEMSTONE_DRILL_4'],p:['ARMADILLO;4'],r:'Jaded, si te sobran monedas.',d:'Rompe Hard Stone con la Jungle Pickaxe y cambia al Jasper Drill X, que pide HotM 6, para abrir los cofres. La guía aconseja esperar a HotM 7 para farmear en serio.'}],
+ late:[{t:'Gemas, HotM 6 o más',a:A('DIVAN'),e:TI,w:['TITANIUM_DRILL_4'],p:['SCATHA;4'],r:'Divan Jaded, taladro Auspicious y después Lustrous.',mej:[['Siguiente mejora',['DIVAN_DRILL','DWARVEN_HANDWARMERS','DIVAN_PENDANT']]]},
+ {t:'Gemstone Powder',a:A('GLOSSY_MINERAL'),e:TI,w:['GEMSTONE_DRILL_4','GOBLIN_OMELETTE_SPICY'],p:['SCATHA;4'],r:'Jaded.',d:'La Scatha legendaria suma powder y probabilidad de cofres.'}]},
+glacite:{n:'Glacite Tunnels',f:['gm','ms','ax'],
+ early:[{t:'Primeros túneles, HotM 7',a:A('DIVAN'),e:TI,w:['TITANIUM_DRILL_4'],p:['GLACITE_GOLEM;4'],r:'Divan Jaded, taladro Auspicious.',d:'Esta zona pide HotM 7, así que su "early" ya es equipo avanzado. El equipamiento de titanio alcanza para partir.'}],
+ mid:[{t:'Mineshafts, HotM 8',a:A('DIVAN'),e:[...TI.slice(0,3),'DWARVEN_HANDWARMERS'],w:['TITANIUM_DRILL_4'],p:['GLACITE_GOLEM;4'],x:['ASCENSION_ROPE'],r:'Divan Jaded, taladro Lustrous.',d:'Lleva siempre una Ascension Rope. Tienes 30 segundos para entrar cuando se abre un portal.'}],
+ late:[{t:'Mineshafts, HotM 10',a:A('DIVAN'),e:['DIVAN_PENDANT','TITANIUM_CLOAK','TITANIUM_BELT','DWARVEN_HANDWARMERS'],w:['DIVAN_DRILL'],p:['GLACITE_GOLEM;4'],x:['ASCENSION_ROPE'],r:'Divan Jaded, taladro Lustrous.',d:'La Mammoth se rediseñó hace poco para mineshafts: compárala antes de invertir.',mej:[['Pet alternativo',['MAMMOTH;4']],['Piezas para el taladro',['AMBER_POLISHED_DRILL_ENGINE','PERFECTLY_CUT_FUEL_TANK','GOBLIN_OMELETTE_BLUE_CHEESE']]]}]},
+foraging:{n:'Foraging',f:['fo','fp','fm'],
+ early:[{t:'Llegada a Galatea, Foraging 12',a:['CANOPY_HELMET','CANOPY_CHESTPLATE','CANOPY_LEGGINGS','CANOPY_BOOTS'],e:['MANGROVE_LOCKET','DAVIDS_CLOAK','MANGROVE_VINE','MANGROVE_GRIPPERS'],w:['TREECAPITATOR_AXE','FIG_AXE'],p:['FROG;3','SLOTH;3'],d:'Usa la Treecapitator hasta fabricar la Fig Hew. Si te alcanza, salta directo a la armadura Fig en Foraging 15.'}],
+ mid:[{t:'Árboles de Fig, Foraging 15 o más',a:A('FIG'),e:['MANGROVE_LOCKET','DAVIDS_CLOAK','MANGROVE_VINE','MANGROVE_GRIPPERS'],w:['FIGSTONE_AXE'],p:['FROG;4','SLOTH;4'],d:'La Sloth se recomienda para los concursos. Quédate en Fig hasta tener unos 300 de Sweep y agrega Forest Pledge a la armadura.'}],
+ late:[{t:'Torrhus Canyon, Foraging 25 o más',a:A('HELIX_ARMOR'),e:['HONEYCOMB_NECKLACE','DAVIDS_CLOAK','TORRHUS_BELT','VEILSHROOM_BRACELET'],w:['HELIX_CHOPPER'],p:['JADE_DRAGON;4'],d:'El collar y el brazalete piden Foraging 30. Se recomienda tener Heart of the Forest 7.'}]},
+fishing:{n:'Pesca',f:['fg','ft','fc'],
+ early:[{t:'Agua, Fishing 5 a 19',a:A('BACKWATER'),e:['BACKWATER_NECKLACE','BACKWATER_CLOAK','BACKWATER_BELT','BACKWATER_GLOVES'],w:['CHALLENGE_ROD'],p:['DOLPHIN;3'],x:['SPEEDY_LINE','STINGY_SINKER'],d:'Antes de Fishing 5 usa la armadura Angler, que no pide nivel.',mej:[['Según subes de nivel',['SALMON_HELMET_NEW','CHAMP_ROD','SPONGE_HELMET']]]},
+ {t:'Primer trophy fishing, Fishing 10 a 26',a:A('BRONZE_HUNTER'),w:['STARTER_LAVA_ROD'],p:['SLUG;3'],d:'Guarda una Starter Lava Rod sin encantar para el pez Vanille. Consigue el set de bronce antes de Fishing 27: pide 15 peces trofeo distintos.'}],
+ mid:[{t:'Agua, Fishing 24 a 35',a:A('SHARK_SCALE'),e:['ICHTHYIC_CLOAK','ICHTHYIC_BELT','ICHTHYIC_GLOVES'],w:['ROD_OF_THE_SEA'],p:['FLYING_FISH;4'],x:['HOTSPOT_HOOK','SPEEDY_LINE','HOTSPOT_SINKER'],d:'La Flying Fish sale del Loch Emperor. Mientras tanto sirve la Dolphin.'},
+ {t:'Lava, Fishing 27 a 35',a:['TAURUS_HELMET','FLAMING_CHESTPLATE','MOOGMA_LEGGINGS','SLUG_BOOTS'],e:['FINWAVE_CLOAK','FINWAVE_BELT','FINWAVE_GLOVES'],w:['MAGMA_ROD','INFERNO_ROD'],p:['FLYING_FISH;4'],x:['HOTSPOT_HOOK','SPEEDY_LINE','HOTSPOT_SINKER'],d:'Las piezas se desbloquean de a una: completa con Shark Scale hasta llegar a cada nivel.'}],
+ late:[{t:'Lava, Fishing 45',a:A('MAGMA_LORD'),e:['THUNDERBOLT_NECKLACE','GILLSPLASH_CLOAK','GILLSPLASH_BELT','GILLSPLASH_GLOVES'],w:['HELLFIRE_ROD'],p:['FLYING_FISH;4'],x:['HOTSPOT_HOOK','SPEEDY_LINE','HOTSPOT_SINKER'],mej:[['Desde Fishing 36, mientras llegas a 45',A('THUNDER')],['Alternativa de casco, Fishing 40',['TIKI_MASK']]]},
+ {t:'Trophy fishing avanzado',a:A('DIAMOND_HUNTER'),e:['FROZEN_AMULET','GILLSPLASH_CLOAK','GILLSPLASH_BELT','GILLSPLASH_GLOVES'],w:['HELLFIRE_ROD'],p:['FLYING_FISH;4','SLUG;4'],x:['HOT_BAIT','FISH_BAIT'],r:'Frozen Amulet con Snowy. Armadura con estrellas y gemas Aquamarine.',d:'Cambia a la Slug solo para el Slugfish. Usa Fish Bait hasta llegar al tope de velocidad y después Hot Bait.',mej:[['Sets anteriores',['SILVER_HUNTER_HELMET','GOLD_HUNTER_HELMET']]]}]},
+kuudra:{n:'Kuudra',f:['ku','kn'],
+ early:[{t:'Tiers 1 y 2: Basic y Hot',a:A('WISE_WITHER','WITHER_GOGGLES'),e:['IMPLOSION_BELT','GAUNTLET_OF_CONTAGION'],w:['HYPERION','FIRE_VEIL_WAND'],p:['SHEEP;4'],x:['STARTER_LAVA_ROD','ASPECT_OF_THE_VOID','OVERFLUX_POWER_ORB','SOS_FLARE','KUUDRAS_KIDNEY'],r:'Gauntlet of Contagion con Brilliant.',d:'Kuudra exige equipo avanzado desde el primer tier: aquí "early" son sus dos primeros tiers. Apunta a unos 900 de Magical Power.'},
+ {t:'Set para llevar suministros',a:A('REKINDLED_EMBER'),w:['STARTER_LAVA_ROD'],d:'Con Fishing 45 cámbialo por piernas y botas Magma Lord, Mithril Coat y Racing Helmet.',mej:[['Versión con Fishing 45',['RACING_HELMET','MITHRIL_COAT','MAGMA_LORD_LEGGINGS','MAGMA_LORD_BOOTS']]]}],
+ mid:[{t:'Tiers 3 y 4: Burning y Fiery',a:['WARDEN_HELMET','HOT_TERROR_CHESTPLATE','HOT_TERROR_LEGGINGS','HOT_TERROR_BOOTS'],e:['IMPLOSION_BELT','GAUNTLET_OF_CONTAGION'],w:['HYPERION','FIRE_VEIL_WAND'],p:['GOLDEN_DRAGON;4','SKELETON_HORSE;4'],x:['BOUQUET_OF_LIES','SOS_FLARE','KUUDRAS_LUNG'],r:'Terror con Ancient.',d:'Usa Hot Terror en tus primeras partidas de Burning. La guía no nombra casco ni arco para estos tiers: el Warden Helmet viene de las notas de un jugador de Infernal. La Skeleton Horse es solo para cruzar la arena.',mej:[['Al completar Burning',['BURNING_TERROR_CHESTPLATE','BURNING_TERROR_LEGGINGS','BURNING_TERROR_BOOTS']],['Para Fiery',['KUUDRAS_HEART']]]}],
+ late:[{t:'Tier 5: Infernal',a:['INFERNAL_AURORA_HELMET','INFERNAL_TERROR_CHESTPLATE','INFERNAL_TERROR_LEGGINGS','INFERNAL_TERROR_BOOTS'],e:['IMPLOSION_BELT','GAUNTLET_OF_CONTAGION'],w:['TERMINATOR','LAST_BREATH','RAGNAROCK_AXE','END_STONE_SWORD'],p:['GOLDEN_DRAGON;4'],x:['SOS_FLARE','KUUDRAS_HEART'],r:'Terror con Ancient.',d:'Estas piezas piden haber completado Infernal. Para tus primeras partidas lleva Fiery Terror, que varios grupos consideran el mínimo. La guía no nombra pet para este tier: se mantiene la del anterior.',mej:[['Primeras partidas',['WARDEN_HELMET','FIERY_TERROR_CHESTPLATE','FIERY_TERROR_LEGGINGS','FIERY_TERROR_BOOTS']],['Si te toca stunear',['INFERNAL_HOLLOW_HELMET','HOLLOW_WAND']]]}]},
+diana:{n:'Diana',f:['di'],
+ early:[{t:'Primeros burrows',a:A('CHALLENGER'),w:['SWORD_OF_REVELATIONS','ANCESTRAL_SPADE'],p:['GRIFFIN;1'],d:'La Griffin define qué mobs aparecen. No la subas a Rare hasta pegar unos 100.000 por golpe.'}],
+ mid:[{t:'Cadenas más largas',a:A('MYTHOS'),w:['DAEDALUS_AXE','ARCHAIC_SPADE'],p:['GRIFFIN;3'],d:'La Griffin Epic pide unos 350.000 de daño por golpe. La Archaic Spade es la primera mejora que conviene comprar.'}],
+ late:[{t:'Griffin legendaria',a:A('BURNING_CRIMSON'),w:['DAEDALUS_AXE','DEIFIC_SPADE'],p:['GRIFFIN;4'],r:'Pala Erudite antes de pasar a Mythic.',d:'Pide cerca de 1 millón de daño por golpe. El daño de la Daedalus Blade crece con tu bestiario mitológico.',mej:[['Opcional: más monedas, pero recibes más daño',['CROWN_OF_GREED']],['Siguiente pet',['GRIFFIN;5']]]}]}});
+const SL={revenant:{n:'Revenant',f:['zr','zk'],
+ early:[{t:'Revenant Horror, tiers 1 a 3',a:A('GLACITE','ZOMBIE_HEART'),w:['UNDEAD_SWORD'],p:['GHOUL;3'],x:['WAND_OF_HEALING'],mej:[['Al subir Zombie Slayer',['ZOMBIE_RING','REVENANT_SWORD','CRYSTALLIZED_HEART','REVENANT_CHESTPLATE','REVENANT_LEGGINGS','REVENANT_BOOTS']]]}],
+ mid:[{t:'Revenant Horror, tier 4',a:A('REVENANT','CRYSTALLIZED_HEART'),w:['REVENANT_SWORD'],p:['ENDERMAN;3'],x:['WAND_OF_MENDING','ZOMBIE_RING'],d:'SkyKings propone Strong Dragon en vez de Revenant si prefieres más daño.',mej:[['Al subir Zombie Slayer',['REAPER_SWORD','REVIVED_HEART','REAPER_CHESTPLATE','REAPER_LEGGINGS','REAPER_BOOTS']]]}],
+ late:[{t:'Atoned Horror, tier 5',a:['REAPER_MASK',...NC],w:['REAPER_SWORD'],x:['WAND_OF_ATONEMENT','OVERFLUX_POWER_ORB'],d:'Pide Combat 25 y Zombie Slayer 7. Con menos presupuesto, usa Shadow Assassin. La guía no nombra pet.',mej:[['En Zombie Slayer 8',['WARDEN_HELMET','AXE_OF_THE_SHREDDED']]]}]},
+tarantula:{n:'Tarantula',f:['za','zg'],
+ early:[{t:'Tarantula Broodfather, tiers 1 a 3',a:A('STRONG_DRAGON'),w:['SPIDER_SWORD','RECLUSE_FANG'],p:['TARANTULA;3'],x:['WAND_OF_HEALING'],d:SUG+'La Recluse Fang pide Spider Slayer 2: parte con la Spider Sword.',mej:[['Al subir Spider Slayer',[...A('TARANTULA'),'TARANTULA_FANG']]]}],
+ mid:[{t:'Tarantula Broodfather, tier 4',a:A('SHADOW_ASSASSIN','TARANTULA_HELMET'),e:['MOLTEN_NECKLACE'],w:['TARANTULA_FANG','SCORPION_FOIL'],p:['TARANTULA;4'],x:['WAND_OF_MENDING','MANA_FLUX_POWER_ORB'],d:'Si te cuesta sobrevivir, usa la armadura Tarantula completa.'}],
+ late:[{t:'Tarantula Broodfather, tier 5',a:['REAPER_MASK',...NC],e:['RIFT_NECKLACE_OUTSIDE'],w:['SCORPION_FOIL'],p:['TARANTULA;4'],x:['WAND_OF_ATONEMENT','OVERFLUX_POWER_ORB'],r:'Rift Necklace con Menacing o Strengthened.',d:'Pide Combat 25 y Spider Slayer 7.',mej:[['Siguiente mejora',['WARDEN_HELMET','PRIMORDIAL_HELMET','HYPERION']]]}]},
+sven:{n:'Sven',f:['zs'],
+ early:[{t:'Sven Packmaster, tiers 1 a 3',a:A('STRONG_DRAGON'),w:['ASPECT_OF_THE_DRAGON'],x:['WAND_OF_MENDING','WOLF_RING'],d:SUG+'También lo es la Aspect of the Dragons, hasta desbloquear las espadas de lobo. La guía no nombra pet.',mej:[['Al subir Wolf Slayer',['SHAMAN_SWORD','MANA_FLUX_POWER_ORB',...A('MASTIFF'),'POOCH_SWORD']]]}],
+ mid:[{t:'Sven Packmaster, tier 4',a:A('SHADOW_ASSASSIN','TARANTULA_HELMET'),w:['SHAMAN_SWORD','POOCH_SWORD'],x:['WAND_OF_RESTORATION','MANA_FLUX_POWER_ORB','WOLF_RING','RED_CLAW_ARTIFACT'],d:'La Pooch Sword, el arma principal, pide Wolf Slayer 6.'}],
+ late:[{t:'Sven tier 4, farmeo rápido',a:['WARDEN_HELMET',...NC],w:['POOCH_SWORD'],x:['WAND_OF_ATONEMENT','PLASMAFLUX_POWER_ORB','WOLF_RING','RED_CLAW_ARTIFACT'],d:'Sin Zombie Slayer 8, la Reaper Mask reemplaza al Warden Helmet.'}]},
+voidgloom:{n:'Voidgloom',f:['ze'],
+ early:[{t:'Voidgloom Seraph, tiers 1 y 2',a:A('SHADOW_ASSASSIN','TARANTULA_HELMET'),e:VQ,w:['VOIDWALKER_KATANA'],p:['ENDERMAN;3'],x:['WAND_OF_MENDING','MANA_FLUX_POWER_ORB'],d:'Este Slayer pide haber matado un Sven tier 4 y Combat 25 para la zona de pelea. La guía solo pide un set melee decente en tier 1: este es una sugerencia de esta página.',mej:[['En Enderman Slayer 3',['VOIDEDGE_KATANA',...A('FINAL_DESTINATION')]]]}],
+ mid:[{t:'Voidgloom Seraph, tier 3',a:A('FINAL_DESTINATION'),e:MO,w:['VOIDEDGE_KATANA','VORPAL_KATANA'],p:['ENDERMAN;4'],x:['WAND_OF_ATONEMENT','OVERFLUX_POWER_ORB'],d:'La armadura necesita entre 10.000 y 25.000 kills. La Reaper Mask es opcional si te cuesta sobrevivir.',mej:[['Al subir Enderman Slayer',['ATOMSPLIT_KATANA']]]}],
+ late:[{t:'Voidgloom Seraph, tier 4',a:A('BURNING_CRIMSON'),e:['RIFT_NECKLACE_OUTSIDE',...MO.slice(1)],w:['ATOMSPLIT_KATANA','HYPERION'],p:['ENDER_DRAGON;4'],x:['WAND_OF_ATONEMENT','PLASMAFLUX_POWER_ORB'],r:'Katana Withered o Fabled.',d:'Versión económica: Final Destination con más de 25.000 kills y una Enderman Mythic nivel 100.',mej:[['Versión económica',['FINAL_DESTINATION_CHESTPLATE','ENDERMAN;5']],['Siguiente mejora',['TERMINATOR','FIERY_CRIMSON_CHESTPLATE','INFERNAL_CRIMSON_CHESTPLATE']]]}]},
+demonlord:{n:'Demonlord',f:['zb'],
+ early:[{t:'Inferno Demonlord, tiers 1 y 2',a:A('CRIMSON','WARDEN_HELMET'),e:['RIFT_NECKLACE_OUTSIDE','DAVIDS_CLOAK'],w:['FIREDUST_DAGGER','MAWDUST_DAGGER'],p:['BLAZE;4'],r:'Crimson con Ancient. Rift Necklace con Menacing o Strengthened.',d:'Necesitas dos dagas, una de cada par, y piden Blaze Slayer 2. La armadura Crimson pide completar Kuudra Basic. La Wisp sirve para llenar la quest.',mej:[['En Blaze Slayer 4',['BURSTFIRE_DAGGER','BURSTMAW_DAGGER','DEMONLORD_GAUNTLET']]]}],
+ mid:[{t:'Inferno Demonlord, tier 3',a:A('BURNING_CRIMSON','WARDEN_HELMET'),e:['RIFT_NECKLACE_OUTSIDE','DAVIDS_CLOAK','THE_PRIMORDIAL','DEMONLORD_GAUNTLET'],w:['BURSTFIRE_DAGGER','BURSTMAW_DAGGER'],p:['BLAZE;4'],r:'Crimson con Ancient, The Primordial con Bloodshot.',d:'Usa el tier de Crimson más alto que puedas. Apunta a 400 de velocidad para aprovechar el Warden Helmet.',mej:[['En Blaze Slayer 6',['HEARTFIRE_DAGGER','HEARTMAW_DAGGER']]]}],
+ late:[{t:'Inferno Demonlord, tier 4',a:A('FIERY_CRIMSON','CROWN_OF_AVARICE'),e:['RIFT_NECKLACE_OUTSIDE','DAVIDS_CLOAK','THE_PRIMORDIAL','DEMONLORD_GAUNTLET'],w:['HEARTFIRE_DAGGER','HEARTMAW_DAGGER','HYPERION'],p:['GOLDEN_DRAGON;4'],x:['SOS_FLARE','RAGNAROCK_AXE'],r:'Crimson con Ancient, The Primordial con Bloodshot, Ragnarock con Withered.',mej:[['Paso final',A('INFERNAL_CRIMSON').slice(1)]]}]},
+bloodfiend:{n:'Bloodfiend',f:['zv','zw'],low:'Menos respaldo: para este Slayer del Rift solo encontré guías de armadura antiguas. Las armas sí están verificadas en la wiki.',
+ early:[{t:'Riftstalker Bloodfiend, tiers 1 y 2',w:['SILVER_LACED_KARAMBIT'],x:['HOLY_ICE','HEALING_MELON'],d:'Dentro del Rift solo sirve el equipo del Rift. Para tu primer tier 1, antes de Vampire Slayer 1, basta un pico y los Healing Melon.',mej:[['Al subir Vampire Slayer',['ANTI_BITE_SCARF','STEAK_STAKE','JUICY_HEALING_MELON']]]}],
+ mid:[{t:'Riftstalker Bloodfiend, tier 3',a:['ANTI_BITE_SCARF','LEGGINGS_OF_THE_COVEN'],w:['SILVER_LACED_KARAMBIT','STEAK_STAKE'],x:['HOLY_ICE','JUICY_HEALING_MELON'],d:'El Steak Stake remata al jefe cuando le queda poca vida.'}],
+ late:[{t:'Riftstalker Bloodfiend, tiers 4 y 5',a:['ANTI_BITE_SCARF','LEGGINGS_OF_THE_COVEN'],w:['SILVERTWIST_KARAMBIT','SHARP_STEAK_STAKE'],x:['HOLY_ICE','LUSCIOUS_HEALING_MELON'],d:'Las guías no detallan la armadura de estos tiers: se mantiene la del tier 3.'}]}};
+const CL={berserk:'Berserk',archer:'Archer',mage:'Mage',healer:'Healer',tank:'Tank'},PI=[1,2,3,4,5,6,7,8],CA=[0,1,3,5,9,14,19,24],BO=['','Bonzo','Scarf','The Professor','Thorn','Livid','Sadan','Necron'];
+const NE=['POWER_WITHER_CHESTPLATE','POWER_WITHER_LEGGINGS','SPEED_WITHER_BOOTS'];
+function dun(c,f){const o={},SA=A('SHADOW_ASSASSIN'),m=f===8;
+ if(c==='berserk')Object.assign(o,m?{a:['GOLD_NECRON_HEAD',...NE],e:FIN,w:['TERMINATOR'],p:['GOLDEN_DRAGON;4'],r:'Armadura Ancient.',d:'En Master Mode el melee rinde menos, por eso la guía pasa al Terminator. Usa la cabeza dorada o de diamante del jefe del piso.',mej:[['Chestplate que prefiere Skyblockopedia',['SKELETON_MASTER_CHESTPLATE']],['Opción melee tras completar M7',['DARK_CLAYMORE']]],f:['mm','be','se']}:
+  {a:f===1?A('UNSTABLE_DRAGON'):f<6?A('STRONG_DRAGON'):SA,e:f<3?RI:f<6?[...eq(RI,f).slice(0,3),'DRAGONFUSE_GLOVE']:eq(EN,f),w:f<6?['ASPECT_OF_THE_DRAGON']:f===6?['SHADOW_FURY','LIVID_DAGGER']:['GIANTS_SWORD'],p:f<6?['LION;4','DWARF_TURTLE_SHELMET']:['WITHER_SKELETON;4','DWARF_TURTLE_SHELMET'],r:f<6?'Armadura Fierce o Pure. Espada Spicy y después Fabled.':'Armadura Ancient. Espada Fabled y después Withered.',f:['sg','be','se'],
+  d:f===1?'Si aún no tienes Combat 18 para la Aspect of the Dragons, usa la Aspect of the End.':f===6?'Livid Dagger si vas con poco presupuesto, Shadow Fury si te alcanza.':f===3||f===4?'La wiki también acepta la armadura Adaptive en estos pisos. Skyblockopedia prefiere la de dragón dungeonizada.':''});
+ if(c==='archer')Object.assign(o,m?{a:['GOLD_NECRON_HEAD','SKELETON_MASTER_CHESTPLATE',...NE.slice(1)],e:FIN,w:['TERMINATOR'],p:['GOLDEN_DRAGON;4'],r:'Armadura Ancient.',d:'Usa la cabeza dorada o de diamante del jefe del piso. El Juju Shortbow sirve mientras juntas para el Terminator.',mej:[['Alternativas',['POWER_WITHER_CHESTPLATE','JUJU_SHORTBOW','ENDER_DRAGON;4']]],f:['mm','se','ar']}:
+  {a:f<6?A('UNSTABLE_DRAGON'):SA,e:eq(EN,f),w:f<6?['DRAGON_SHORTBOW']:['JUJU_SHORTBOW'],p:['SKELETON;4','CROCHET_TIGER_PLUSHIE'],r:f<6?'Armadura Fierce, arco Rapid, equipamiento Menacing.':'Armadura Ancient, arco Rapid, equipamiento Menacing o Strengthened.',f:['ar','sg','se'],
+  d:f===5?'Las guías no coinciden en el Spirit Shortbow que se desbloquea en F4: Skyblockopedia lo recomienda y la guía de Archer dice que no vale la pena.':f===6?'El Juju Shortbow pide Enderman Slayer 5. Si no lo tienes, sigue con el Dragon Shortbow dungeonizado.':''});
+ if(c==='mage')Object.assign(o,m?{a:A('WISE_WITHER','WITHER_GOGGLES'),e:['BONE_NECKLACE','SHADOW_ASSASSIN_CLOAK','IMPLOSION_BELT','SOULWEAVER_GLOVES'],w:['HYPERION'],p:['GOLDEN_DRAGON;4'],r:'Arma Heroic, armadura Necrotic y chestplate Loving.',d:'Este es el set de clic derecho. Mage en Master Mode es caro y difícil: la guía no lo aconseja para empezar.',mej:[['Para jugar con clic izquierdo',['WISE_WITHER_HELMET','BALLOON_SNAKE','ADAPTIVE_BELT','DARK_CLAYMORE']]],f:['mm','se','sg']}:
+  {a:f<4?A('WISE_DRAGON'):f<7?A('WISE_DRAGON','SHADOW_GOGGLES'):A('NECROMANCER_LORD','WITHER_GOGGLES'),e:eq(RI,f),w:f===1?['FROZEN_SCYTHE']:f<5?['BONZO_STAFF']:['BAT_WAND'],p:['SHEEP;4','DWARF_TURTLE_SHELMET'],r:'Arma Heroic, chestplate Necrotic o Loving.',f:['sg','se','aw'],
+  d:f===1?'El Bonzo\'s Staff que recomiendan las guías exige completar F1. Para tu primera vez, la Frozen Scythe es la opción que aparece en una guía más antigua.':f===5||f===6?'Skyblockopedia aconseja ir con un tank de verdad en el grupo.':''});
+ if(c==='tank')Object.assign(o,m?{a:A('TANK_WITHER','REAPER_MASK'),e:['BONE_NECKLACE','VANQUISHED_GHAST_CLOAK','DOJO_BLACK_BELT','SOULWEAVER_GLOVES'],w:['ASTRAEA','JUJU_SHORTBOW'],p:['BLUE_WHALE;4'],r:'Armadura Giant.',mej:[['Tras completar M4',['SPIRIT_MASK']],['Alternativas',['TERMINATOR','TURTLE;4']]],f:['mm','se','sg']}:
+  {a:f<7?A('OLD_DRAGON'):A('NECROMANCER_LORD','REAPER_MASK'),e:eq(EN,f),w:f<3?['ASPECT_OF_THE_DRAGON','WAND_OF_HEALING']:['STONE_BLADE','WAND_OF_MENDING'],p:['BLUE_WHALE;3'],x:['RADIANT_POWER_ORB'],r:f<7?'Armadura Heavy o Titanic.':'Armadura Giant.',f:['sg','se','aw'],
+  d:f===7?'La Reaper Mask pide Zombie Slayer 7.':f<3?'La guía acepta también armadura Heavy o Holy Dragon. No nombra espada para estos pisos: la Aspect of the Dragons es una sugerencia de esta página.':f===6?'Las guías no detallan una armadura de tank entre F3 y F6: aquí se mantiene la de dragón, dungeonizada.':''});
+ if(c==='healer')Object.assign(o,m?{a:['GOLD_NECRON_HEAD',...NE],e:FIN,w:['TERMINATOR','JUJU_SHORTBOW'],p:['ENDER_DRAGON;4'],r:'Armadura Ancient.',d:'La guía recomienda Healer en M4, M6 y M7. En M4 lleva un Bonemerang o Tribal Spear para aturdir a Thorn.',mej:[['Para M4',['BONE_BOOMERANG','TRIBAL_SPEAR']],['Alternativa de pet',['GOLDEN_DRAGON;4']]],f:['mm','se','he']}:
+  {a:f<4?A('HOLY_DRAGON','MENDER_HELMET'):f<6?A('ZOMBIE_SOLDIER','MENDER_FEDORA'):SA,e:eq(EN,f),w:f<3?['ASPECT_OF_THE_DRAGON','WAND_OF_HEALING']:f<6?['STONE_BLADE','WAND_OF_MENDING']:['JUJU_SHORTBOW','WAND_OF_MENDING'],p:f<6?['BLUE_WHALE;3']:['SKELETON;4'],r:f<6?'Las fuentes no dan un reforge para estos pisos.':'Armadura Ancient, arco Rapid.',f:f<6?['sp','ho','se']:['he','ar','se'],low:f<6,
+  d:f>5?'La recomendación más reciente es jugar Healer con un set de Archer.':''});
+ if(!m){const n=[0,['BONZO_STAFF','BONZO_MASK'],['ADAPTIVE_BELT','STONE_BLADE'],['ADAPTIVE_CHESTPLATE','SHADOW_GOGGLES','MENDER_FEDORA'],['BONE_NECKLACE','ITEM_SPIRIT_BOW','BAT_WAND'],['SHADOW_ASSASSIN_CHESTPLATE','SHADOW_ASSASSIN_CLOAK'],['SOULWEAVER_GLOVES','NECROMANCER_LORD_CHESTPLATE'],0][f];
+  const u={mage:{1:['BONZO_STAFF'],3:['SHADOW_GOGGLES'],4:['BAT_WAND','BONE_NECKLACE'],5:['SHADOW_ASSASSIN_CLOAK'],6:['WITHER_GOGGLES','NECROMANCER_LORD_CHESTPLATE','SOULWEAVER_GLOVES'],7:['HYPERION',...A('WISE_WITHER').slice(1)]},archer:{1:['BONZO_MASK'],4:['BONE_NECKLACE'],5:['SHADOW_ASSASSIN_CHESTPLATE','SHADOW_ASSASSIN_CLOAK'],6:['SOULWEAVER_GLOVES'],7:NE},berserk:{4:['BONE_NECKLACE'],5:['SHADOW_ASSASSIN_CHESTPLATE','SHADOW_ASSASSIN_CLOAK','SHADOW_FURY'],6:['SOULWEAVER_GLOVES','GIANTS_SWORD'],7:[...NE,'VALKYRIE']},tank:{2:['ADAPTIVE_BELT','STONE_BLADE'],4:['BONE_NECKLACE'],5:['SHADOW_ASSASSIN_CLOAK'],6:['NECROMANCER_LORD_CHESTPLATE','SOULWEAVER_GLOVES'],7:[...A('TANK_WITHER').slice(1),'ASTRAEA']},healer:{2:['ADAPTIVE_BELT','STONE_BLADE'],3:['MENDER_FEDORA'],4:['BONE_NECKLACE'],5:['SHADOW_ASSASSIN_CHESTPLATE','SHADOW_ASSASSIN_CLOAK'],6:['SOULWEAVER_GLOVES'],7:NE}}[c][f]||(f===2?['ADAPTIVE_BELT']:0);
+  if(u)o.mej=[[T('Lo que desbloqueas al completar F{0}',f),u]]}
+ o.t=CL[c]+(m?', Master Mode':`, Floor ${f}: ${BO[f]}`);o.d=(m?T('M1 pide Catacombs 24 y cada piso suma 2, hasta 36 en M7. '):T('Pide Catacombs {0}. ',CA[f]))+T(o.d||'');if(m)o.f=[...o.f,'m2'];return o}
+const RO={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7};
+const pide=i=>{const x=by.get(i);if(!x)return'';const l=x.lore.split('\n').map(plain).filter(t=>/Requires/.test(t)).map(t=>t.replace(/^\W*Requires (The )?/,'').replace(/\.$/,'').replace('Heart of the Mountain Tier','HotM').replace(/^Master Mode The Catacombs Floor (\w+).*/,(m,r)=>T('completar M')+RO[r]).replace(/^Catacombs Floor (\w+) Completion/,(m,r)=>T('completar F')+RO[r]).replace(/^Kuudra (\w+) Tier Completion/,T('completar Kuudra $1')).replace('Maxor, Storm, Goldor, and Necron',T('colección de Necron')).replace(' Skill ',' ').replace(' Level ',' '));return l.length?T('Pide ')+l.join(T(' y ')):''};
+const li=i=>`<li><button type="button" class="ln" data-go="${esc(i)}">${ic(i)}<span><em>${esc(nom(i))}</em><small>${esc(/;\d$/.test(i)?T('Rareza ')+(RAR[+i.slice(-1)]||''):pide(i))}</small></span></button></li>`;
+const col=(t,l)=>l?.length?`<div><h3>${T(t)}</h3><ul>${l.map(li).join('')}</ul></div>`:'';
+const ARMA=()=>T({dungeon:'Arma',slayer:'Arma',kuudra:'Arma y herramienta',diana:'Arma y pala'}[el.a]||'Herramienta');
+const barra=(t,l,sel)=>l?.length?`<div class="barra"><h3>${T(t)}</h3><ul>${l.map((i,n)=>li(i).replace('<li>',sel&&!n?'<li class="sel">':'<li>')).join('')}</ul></div>`:'';
+const TD=d=>d.startsWith(SUG)?T(SUG)+T(d.slice(SUG.length)):T(d);
+const carta=o=>`<div class="inv orn"><h2>${esc(T(o.t))}</h2>${o.d?.trim()?`<p>${esc(TD(o.d))}</p>`:''}${o.low?`<p class="nota av">${tecla('oro','aviso')}${o.low===true?T('Menos respaldo: para Healer en estos pisos solo encontré guías antiguas o sin fecha.'):esc(T(o.low))}</p>`:''}<div class="kit${o.a?'':' sin'}">${col('Armadura',o.a)}<div class="ver"><ul>${o.p?.length?o.p.map(li).join(''):`<li><small>${T('Sin pet definido en las guías')}</small></li>`}</ul></div><div class="azul"><h3>${o.e?T('Equipamiento'):ARMA()}</h3><ul>${(o.e||o.w).map(li).join('')}</ul></div></div>${o.e?barra(ARMA(),o.w,1):''}${barra('Apoyo',o.x)}${o.r?`<p class="nota" style="margin:16px 0 0">${T('Reforges: ')}${esc(T(o.r))}</p>`:''}${(o.mej||[]).map(m=>`<div class="mej"><h3>${esc(T(m[0]))}</h3><ul>${m[1].map(li).join('')}</ul></div>`).join('')}</div>`;
+const AC={Recolección:{garden:'Garden',mines:'Dwarven Mines',crystal:'Crystal Hollows',glacite:'Glacite Tunnels',foraging:'Foraging',fishing:'Pesca'},Combate:{dungeon:'Dungeons',slayer:'Slayers',kuudra:'Kuudra',diana:'Diana'}};
+let el={a:'garden',s:'early',c:'berserk',f:1,b:'revenant'};
+const lh=()=>'loadouts-'+(el.a==='dungeon'?`dungeon-${el.c}-${el.f===8?'master':'f'+el.f}`:el.a==='slayer'?`slayer-${el.b}-${el.s}`:el.a+'-'+el.s);
+const IB={garden:'brote',mines:'pico',crystal:'cristal',glacite:'nieve',foraging:'arbol',fishing:'pez',dungeon:'calavera',slayer:'espada',kuudra:'llama',diana:'pala',early:'n1',mid:'n2',late:'n3',berserk:'espada',archer:'flecha',mage:'baston',healer:'corazon',tank:'escudo'};
+const bt=(k,v,t,on)=>`<button type="button" class="b" data-lo="${k}:${v}" aria-pressed="${on}">${IB[v]?tecla(TC[v]||'gris',IB[v]):''}${t}</button>`;
+function pinta(){const d=el.a==='dungeon',sl=el.a==='slayer',L=d?null:sl?SL[el.b]:LO[el.a],S=d?[dun(el.c,el.f)]:L[el.s].map(o=>L.low?{...o,low:L.low}:o),fu=d?S[0].f:L.f;
+ $('lo').innerHTML=`<div class="inv">${Object.entries(AC).map(([g,l])=>`<div class="fil"><div><small class="gru">${T(g)}</small>${Object.entries(l).map(([k,n])=>bt('a',k,T(n),el.a===k)).join('')}</div></div>`).join('')}<div class="fil tabs sub">${d?`<div>${Object.entries(CL).map(([k,n])=>bt('c',k,n,el.c===k)).join('')}</div><div>${[['Early',[1,2,3]],['Mid',[4,5,6]],['Late',[7,8]]].map(([n,l])=>`<div style="display:flex;align-items:center;flex-wrap:wrap;margin-right:12px"><small>${n}</small>${l.map(f=>bt('f',f,f===8?'Master':'F'+f,el.f===f)).join('')}</div>`).join('')}</div>`:`${sl?`<div>${Object.entries(SL).map(([k,o])=>bt('b',k,o.n,el.b===k)).join('')}</div>`:''}<div>${Object.entries(ET).map(([k,n])=>bt('s',k,n,el.s===k)).join('')}</div>`}</div></div>${S.map(carta).join('')}<p class="fue" style="color:inherit">${T('Guías consultadas el 27 de diciembre de 2026: ')}${fu.map(k=>`<a href="${F[k][1]}" target="_blank" rel="noopener">${esc(T(F[k][0]))}</a>`).join(', ')}${T('. Los requisitos salen de la descripción de cada ítem. El meta cambia con cada actualización.')}</p>`}
+let vis=0;
+function vista(n){vis=n;['vis','lo','bv','ca','pf'].forEach((c,i)=>$(c).hidden=i!==n);['vi','vl','vb','vp'].forEach((t,i)=>$(t).setAttribute('aria-pressed',i===(n===3?0:n===4?3:n)));if(n===3)catalogo();if(n===1)pinta();if(n===2)tabla();if(n===4)perfiles()}
+// ---------- Bazaar ----------
+const BC=[['n','Ítem'],['b','Comprar ya'],['s','Vender ya'],['d','Diferencia','x'],['p','%','x'],['cv','Comprados 7 días','x'],['vv','Vendidos 7 días','x']];
+let bo=['cv',-1],bn=60,bf=[];
+const deBz=new Map();for(const x of items)if(!deBz.has(x.bz))deBz.set(x.bz,x);
+$('cat').querySelectorAll('option').forEach((o,i)=>i&&$('bcat').add(new Option(o.value,o.value)));
+function filas(){bf=Object.entries(bz||{}).map(([id,p])=>{const x=deBz.get(id),q=p.quick_status||{},b=p.buy_summary?.[0]?.pricePerUnit||0,s=p.sell_summary?.[0]?.pricePerUnit||0,ok=b&&s;return{id,x,n:x?.p||id.replace(/[_:]/g,' ').toLowerCase().replace(/^\w/,c=>c.toUpperCase()),b,s,d:ok?b-s:null,p:ok?(b-s)/s*100:null,cv:q.buyMovingWeek||0,vv:q.sellMovingWeek||0}});
+ const h=new Set(bf.map(f=>f.x?.cat));$('bcat').querySelectorAll('option').forEach(o=>o.hidden=!!o.value&&!h.has(o.value))}
+function tabla(){
+ if(!bz){$('bt').innerHTML=`<p style="margin:14px 0 0">${T(fallo?'No se pudieron cargar los precios. En la vista previa de Claude las conexiones externas están bloqueadas: abre el archivo HTML en tu navegador para ver el Bazaar.':'Cargando los productos del Bazaar.')}</p>`;return}
+ const w=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),c=$('bcat').value,m=$('bmov').checked,[k,o]=bo;
+ const l=bf.filter(f=>(!c||f.x?.cat===c)&&(!m||Math.min(f.cv,f.vv)>=10000)&&w.every(t=>(f.x?.s||f.n.toLowerCase()+' '+f.id.toLowerCase()).includes(t))).sort((a,b)=>k==='n'?o*a.n.localeCompare(b.n):a[k]===null?1:b[k]===null?-1:o*(a[k]-b[k]));
+ const v=n=>n?fmt(n):T('Sin oferta');
+ $('bt').innerHTML=l.length?`<table><thead><tr>${BC.map(([i,t,h])=>`<th scope="col" class="${h||''}"${i===k?` aria-sort="${o>0?'ascending':'descending'}"`:''}><button type="button" data-or="${i}">${T(t)}${i===k?(o>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead><tbody>${l.slice(0,bn).map(f=>`<tr><td>${f.x?`<button type="button" class="ln" data-go="${esc(f.x.id)}">${ic(f.x.id)}<span style="color:${RC[f.x.r]||'#fff'}">${esc(f.n)}${f.d===null?'':`<small class="mv">${T('Diferencia')} ${fmt(f.d)}</small>`}</span></button>`:`<div class="ln"><span class="ic" aria-hidden="true">?</span><span>${esc(f.n)}</span></div>`}</td><td>${v(f.b)}</td><td>${v(f.s)}</td><td class="x ${f.d>0?'pos':f.d<0?'neg':''}">${f.d===null?'':fmt(f.d)}</td><td class="x">${f.p===null?'':fmt(f.p)+'%'}</td><td class="x">${fmt(f.cv)}</td><td class="x">${fmt(f.vv)}</td></tr>`).join('')}</tbody></table>${l.length>bn?`<button type="button" class="b" id="bmas">${T('Mostrar más ({0} restantes)',fmt(l.length-bn))}</button>`:''}<p class="fue" style="margin:12px 0 0">${T('{0} productos. La diferencia es lo que separa comprar ya de vender ya, antes de impuestos.',fmt(l.length))}${m?T(' Se ocultan los que mueven menos de 10.000 unidades por semana.'):''}</p>`:`<p style="margin:14px 0 0">${T('Ningún producto del Bazaar coincide.')}${m?T(' Prueba mostrando también los de poco movimiento.'):''}</p>`}
+$('bt').addEventListener('click',e=>{const t=e.target.closest('[data-or]');if(t){const k=t.dataset.or;bo=[k,bo[0]===k?-bo[1]:k==='n'?1:-1];bn=60;tabla();$('bt').querySelector(`[data-or="${k}"]`).focus({preventScroll:true})}else if(e.target.id==='bmas'){bn+=60;tabla()}});
+for(const i of['bcat','bmov'])$(i).addEventListener('change',()=>{bn=60;tabla()});
+$('vb').addEventListener('click',()=>{vista(2);pon2('bazaar')});
+// ---------- Selectores propios ----------
+function selector(id){const S=$(id),d=document.createElement('div');d.className='dd';S.before(d);d.append(S);
+ d.insertAdjacentHTML('beforeend',`<button type="button" class="b" id="${id}-b" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-l"></button><ul id="${id}-l" role="listbox" tabindex="-1" aria-label="${S.getAttribute('aria-label')}" hidden></ul>`);
+ const B=$(id+'-b'),U=$(id+'-l');let i=0,V=[];
+ const rot=()=>{const o=S.selectedOptions[0];B.textContent=o.text;B.setAttribute('aria-label',S.getAttribute('aria-label')+': '+o.text);B.style.color=id==='rar'&&S.value!==''?RC[S.value]:''};
+ const mar=n=>{i=(n+V.length)%V.length;[...U.children].forEach((e,k)=>e.classList.toggle('act',k===i));U.children[i].scrollIntoView({block:'nearest'});U.setAttribute('aria-activedescendant',U.children[i].id)};
+ const cerrar=f=>{U.hidden=true;B.setAttribute('aria-expanded',false);if(f)B.focus()};
+ const abrir=()=>{V=[...S.options].filter(o=>!o.hidden);U.innerHTML=V.map((o,k)=>`<li role="option" id="${id}-o${k}" data-k="${k}" aria-selected="${o.selected}"${id==='rar'&&o.value!==''?` style="color:${RC[o.value]}"`:''}>${esc(o.text)}</li>`).join('');U.hidden=false;B.setAttribute('aria-expanded',true);U.focus({preventScroll:true});mar(Math.max(0,V.findIndex(o=>o.selected)))};
+ const elige=k=>{S.value=V[k].value;rot();cerrar(1);S.dispatchEvent(new Event('change'))};
+ B.addEventListener('click',()=>U.hidden?abrir():cerrar());B.addEventListener('keydown',e=>{if(/^Arrow(Down|Up)$/.test(e.key)){e.preventDefault();abrir()}});
+ U.addEventListener('click',e=>{const l=e.target.closest('li');if(l)elige(+l.dataset.k)});U.addEventListener('pointermove',e=>{const l=e.target.closest('li');if(l&&+l.dataset.k!==i){i=+l.dataset.k;[...U.children].forEach((x,k)=>x.classList.toggle('act',k===i))}});
+ U.addEventListener('keydown',e=>{const k=e.key;if(k==='Tab')return cerrar();const f={ArrowDown:()=>mar(i+1),ArrowUp:()=>mar(i-1),Home:()=>mar(0),End:()=>mar(V.length-1),Enter:()=>elige(i),' ':()=>elige(i),Escape:()=>cerrar(1)}[k];if(f){e.preventDefault();e.stopPropagation();f()}else if(/^\p{L}$/u.test(k)){const n=V.findIndex((o,j)=>j>i&&o.text.toLowerCase().startsWith(k.toLowerCase())),m=n<0?V.findIndex(o=>o.text.toLowerCase().startsWith(k.toLowerCase())):n;if(m>=0)mar(m)}});
+ document.addEventListener('pointerdown',e=>{if(!d.contains(e.target))cerrar()});S.addEventListener('sync',()=>{rot();U.setAttribute('aria-label',S.getAttribute('aria-label'))});rot()}
+// Popularidad: en cuántas actividades se recomienda cada ítem. Pesa más el late game, y las armas y pets
+{const v=new Set(),sum=(act,et,os)=>{for(const o of os)for(const [k,l] of Object.entries({a:o.a,e:o.e,w:o.w,p:o.p,x:o.x,m:(o.mej||[]).flatMap(m=>m[1])}))for(const i of l||[]){const x=by.get(i),c=act+et+i;if(!x||v.has(c))continue;v.add(c);x.pop=(x.pop||0)+{early:1,mid:2,late:3}[et]*(k==='w'||k==='p'?2:k==='m'?.7:1)}};
+ for(const [k,L] of [...Object.entries(LO),...Object.entries(SL)])for(const e in ET)sum(k,e,L[e]);for(const c in CL)for(const f of PI)sum(c,f<4?'early':f<7?'mid':'late',[dun(c,f)])}
+// ---------- Perfiles ----------
+// En un sitio web responde perfiles.php, que guarda la key de Hypixel en el servidor. Abierta como archivo, la página usa la key de su dueño
+const NV={"xp":[50,125,200,300,500,750,1000,1500,2000,3500,5000,7500,10000,15000,20000,30000,50000,75000,100000,200000,300000,400000,500000,600000,700000,800000,900000,1000000,1100000,1200000,1300000,1400000,1500000,1600000,1700000,1800000,1900000,2000000,2100000,2200000,2300000,2400000,2500000,2600000,2750000,2900000,3100000,3400000,3700000,4000000,4300000,4600000,4900000,5200000,5500000,5800000,6100000,6400000,6700000,7000000],"runa":[50,100,125,160,200,250,315,400,500,625,785,1000,1250,1600,2000,2465,3125,4000,5000,6200,7800,9800,12200,15300,19050],"social":[50,100,150,250,500,750,1000,1250,1500,2000,2500,3000,3750,4500,6000,8000,10000,12500,15000,20000,25000,30000,35000,40000,50000],"cata":[50,75,110,160,230,330,470,670,950,1340,1890,2665,3760,5260,7380,10300,14400,20000,27600,38000,52500,71500,97000,132000,180000,243000,328000,445000,600000,800000,1065000,1410000,1900000,2500000,3300000,4300000,5600000,7200000,9200000,12000000,15000000,19000000,24000000,30000000,38000000,48000000,60000000,75000000,93000000,116250000],"hotm":[0,3000,9000,25000,60000,100000,150000,210000,290000,400000],"hotf":[0,3000,9000,25000,60000,100000,150000,200000],"slayer":{"zombie":[5,15,200,1000,5000,20000,100000,400000,1000000],"spider":[5,15,200,1000,5000,20000,100000,400000,1000000],"wolf":[10,30,250,1500,5000,20000,100000,400000,1000000],"enderman":[10,30,250,1500,5000,20000,100000,400000,1000000],"blaze":[10,30,250,1500,5000,20000,100000,400000,1000000],"vampire":[20,75,240,840,2400]},"pet":[100,110,120,130,145,160,175,190,210,230,250,275,300,330,360,400,440,490,540,600,660,730,800,880,960,1050,1150,1260,1380,1510,1650,1800,1960,2130,2310,2500,2700,2920,3160,3420,3700,4000,4350,4750,5200,5700,6300,7000,7800,8700,9700,10800,12000,13300,14700,16200,17800,19500,21300,23200,25200,27400,29800,32400,35200,38200,41400,44800,48400,52200,56200,60400,64800,69400,74200,79200,84700,90700,97200,104200,111700,119700,128200,137200,146700,156700,167700,179700,192700,206700,221700,237700,254700,272700,291700,311700,333700,357700,383700,411700,441700,476700,516700,561700,611700,666700,726700,791700,861700,936700,1016700,1101700,1191700,1286700,1386700,1496700,1616700,1746700,1886700],"poff":{"COMMON":0,"UNCOMMON":6,"RARE":11,"EPIC":16,"LEGENDARY":20,"MYTHIC":20,"SPECIAL":20,"VERY_SPECIAL":20},"pcus":{"GOLDEN_DRAGON":{"type":1,"pet_levels":[1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700],"max_level":200},"JADE_DRAGON":{"type":1,"pet_levels":[1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700],"max_level":200},"ROSE_DRAGON":{"type":1,"pet_levels":[1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700],"max_level":200},"BINGO":{"rarity_offset":{"COMMON":0,"UNCOMMON":0,"RARE":0,"EPIC":0,"LEGENDARY":0}},"REINDEER":{"xp_multiplier":2}}};
+const APP='__TAURI__' in window,SUELTA=APP||location.protocol==='file:';
+const LOCAL=SUELTA||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const lee=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},pone=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage[k]=JSON.stringify(v)}catch{}};
+let pf=null,pi=0,pt='hab',pe='',pn='',IT=[],pseq=0;const pcache=new Map();
+const nbt=b=>{const v=new DataView(b.buffer,b.byteOffset,b.byteLength),d=new TextDecoder;let p=0;
+ const s=()=>{const n=v.getUint16(p);p+=2+n;return d.decode(b.subarray(p-n,p))},i4=()=>{p+=4;return v.getInt32(p-4)};
+ const r=t=>{switch(t){case 1:return v.getInt8(p++);case 2:p+=2;return v.getInt16(p-2);case 3:return i4();case 4:p+=8;return Number(v.getBigInt64(p-8));case 5:p+=4;return v.getFloat32(p-4);case 6:p+=8;return v.getFloat64(p-8);
+  case 7:{const n=i4();p+=n;return null}case 8:return s();case 9:{const k=v.getUint8(p++),n=i4(),a=[];for(let i=0;i<n;i++)a.push(r(k));return a}case 10:{const o=Object.create(null);for(;;){const k=v.getUint8(p++);if(!k)return o;const n=s();o[n]=r(k)}}case 11:{const n=i4();p+=4*n;return null}case 12:{const n=i4();p+=8*n;return null}}throw Error('nbt')};
+ p=1;s();return r(10)};
+const inv=async x=>{if(Array.isArray(x))return x;if(!x?.data)return null;
+ try{const b=Uint8Array.from(atob(x.data),c=>c.charCodeAt(0)),g=b[0]===31&&b[1]===139?new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):b;return(nbt(g).i||[]).map(obj)}catch{return null}};
+const RO2=RAR.map((r,i)=>[r.toUpperCase(),i]).sort((a,b)=>b[0].length-a[0].length);
+// Separa la línea final de rareza y tipo del resto de la descripción
+const rareza=l=>{const L=[...l];for(let i=L.length-1;i>=0;i--){const t=plain(L[i]).trim().replace(/^a (.*) a$/,'$1'),m=RO2.find(([R])=>t===R||t.startsWith(R+' '));if(m){L.splice(i,1);while(L.length&&!plain(L[L.length-1]).trim())L.pop();return{r:m[1],E:[m[0],t.slice(m[0].length+1)].filter(Boolean),L}}}return{r:-1,E:[],L}};
+const obj=t=>{const g=t?.tag;if(!g)return null;const e=g.ExtraAttributes||{},D=g.display||{};let id=e.id||'';
+ if(id==='PET')try{const p=JSON.parse(e.petInfo);id=p.type+';'+(RAR.findIndex(r=>r.toUpperCase()===p.tier)+(p.heldItem==='PET_ITEM_TIER_BOOST'))}catch{}
+ else if(id==='ENCHANTED_BOOK'){const k=Object.entries(e.enchantments||{});if(k.length===1)id=k[0][0].toUpperCase()+';'+k[0][1]}
+ else if(/RUNE$/.test(id)&&e.runes){const k=Object.entries(e.runes)[0];if(k)id=k[0]+'_RUNE;'+k[1]}
+ id=String(id).replace(/:/g,'-');let hd='';try{hd=atob(g.SkullOwner.Properties.textures[0].Value).match(/texture\/([0-9a-f]+)/)[1]}catch{}
+ return{id,name:String(D.Name||id),n:t.Count||1,hd:e.skin||!by.has(id)?hd:'',...rareza((D.Lore||[]).map(String))}};
+const mira=x=>IT.push(x)-1;
+const ini=n=>plain(n).split(' ').filter(w=>/^[\p{L}\d]/u.test(w)).map(w=>w[0]).slice(0,2).join('')||'?';
+const cara=x=>`<span style="color:${RC[x.r]||'#fff'}">${esc(ini(x.name))}</span>${x.hd?`<img src="${SC}head/${esc(x.hd)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:by.has(x.id)?`<img data-i="${esc(x.id)}" alt="" decoding="async" referrerpolicy="no-referrer">`:''}${x.n>1?`<em>${x.n}</em>`:''}`;
+const rcs=x=>x.r>=0?` style="--rc:${RC[x.r]}"`:'';
+const casilla=x=>x?`<button type="button" class="ic${x.r>=0?' rz':''}"${rcs(x)} data-pi="${mira(x)}" title="${esc(plain(x.name))}" aria-label="${esc(plain(x.name)+(x.n>1?' x'+x.n:''))}">${cara(x)}</button>`:'<span class="ic"></span>';
+const fila=(x,vac)=>x?`<li><button type="button" class="ln" data-pi="${mira(x)}"><span class="ic${x.r>=0?' rz':''}"${rcs(x)} aria-hidden="true">${cara(x)}</span><span><em style="color:${RC[x.r]||'#fff'}">${esc(plain(x.name))}</em><small>${esc(x.sub||RAR[x.r]||'')}</small></span></button></li>`:`<li><div class="ln"><span class="ic" aria-hidden="true"></span><span><small>${T(vac)}</small></span></div></li>`;
+const niv=(xp,t,cap,inf)=>{let l=0,r=Math.max(0,xp||0);while(l<t.length&&l<cap&&r>=t[l])r-=t[l++];if(inf&&l>=cap){const e=Math.floor(r/inf);return{l:l+e,r:r-e*inf,s:inf}}return{l,r,s:l<cap?t[l]:0}};
+const barraN=(icono,nombre,o,ex)=>`<li>${tecla(...icono)}<b>${nombre}</b><i>${o.l}</i><div class="brr${o.s?'':' ok'}"><span style="width:${o.s?Math.min(100,o.r/o.s*100).toFixed(1):100}%"></span></div><small>${ex||(o.s?T('{0} de {1} XP para el nivel {2}',corto(o.r),corto(o.s),o.l+1):T('Nivel máximo'))}</small></li>`;
+const corto=n=>n>=1e9?fmt(n/1e9)+T(' mil M'):n>=1e6?fmt(n/1e6)+' M':n>=1e4?fmt(n/1e3)+' k':fmt(Math.floor(n));
+const HA=[['farming','Farming','brote','verde'],['mining','Mining','pico'],['combat','Combat','espada','rojo'],['foraging','Foraging','arbol','verde'],['fishing','Fishing','pez','azul'],['enchanting','Enchanting','libro'],['alchemy','Alchemy','pocion','rojo'],['taming','Taming','huella','oro'],['hunting','Hunting','lazo','oro'],['carpentry','Carpentry','mesa'],['runecrafting','Runecrafting','runa','azul'],['social','Social','persona','oro']];
+const habil=(m,p)=>{const x=m.player_data?.experience;if(!x)return null;const C={farming:50+(m.jacobs_contest?.perks?.farming_level_cap||0),taming:50+(m.pets_data?.pet_care?.pet_types_sacrificed?.length||0),mining:60,combat:60,enchanting:60,foraging:57,runecrafting:25,social:25};
+ return HA.map(h=>[h,niv(h[0]==='social'?p.social??x.SKILL_SOCIAL:x['SKILL_'+h[0].toUpperCase()],h[0]==='runecrafting'?NV.runa:h[0]==='social'?NV.social:NV.xp,Math.min(60,C[h[0]]||50))])};
+// NEU no incluye los dos primeros pasos del dragón al salir del huevo: 0 y 5.555 de experiencia
+const nivPet=p=>{const c=NV.pcus[p.type]||{},t=p.tier==='SUPREME'?'LEGENDARY':p.tier,R=['COMMON','UNCOMMON','RARE','EPIC','LEGENDARY','MYTHIC'],k=p.heldItem==='PET_ITEM_TIER_BOOST'?R[R.indexOf(t)+1]||t:t,o=c.rarity_offset?.[k]??NV.poff[k];if(o===undefined)return{l:1,r:-1};const M=c.max_level||100,T0=[...NV.pet.slice(o,o+(c.pet_levels?99:M-1)),...(c.pet_levels?[0,5555,...c.pet_levels.slice(2)]:[])];let l=1,s=0;for(let i=0;i<M-1&&i<T0.length;i++){s+=T0[i];if(s<=(p.exp||0))l++;else break}return{l,r:R.indexOf(k)}};
+const mascota=p=>{const v=nivPet(p),id=p.type+';'+v.r,b=by.get(id),n=b?.p||p.type.toLowerCase().replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());return{id,name:n,n:1,hd:'',r:v.r,l:v.l,exp:p.exp||0,active:p.active,E:[RAR[v.r]?.toUpperCase(),'PET'].filter(Boolean),L:['§7'+T('Nivel')+': §6'+v.l,...(p.heldItem?['§7'+T('Ítem de la mascota')+': §6'+(by.get(p.heldItem)?.p||p.heldItem.replace(/^PET_ITEM_/,'').replace(/_/g,' ').toLowerCase())]:[]),...(p.candyUsed?['§7Pet Candy: §6'+p.candyUsed+' / 10']:[]),'§7XP: §6'+fmt(Math.floor(p.exp||0))],sub:T('Nivel')+' '+v.l+(p.active?', '+T('activa'):'')}};
+// Prepara una vez cada perfil: descomprime los inventarios y ordena las casillas
+const lleno=l=>(l||[]).filter(Boolean);
+async function prepara(p){if(p.L)return p.L;const m=p.member,I=m.inventory||{},B=I.bag_contents||{},o={};
+ const [a,e,v,ec,bo,ta,pe,po,qu]=await Promise.all([I.inv_armor,I.equipment_contents,I.inv_contents,I.ender_chest_contents,I.personal_vault_contents,B.talisman_bag,B.fishing_bag,B.potion_bag,B.quiver].map(inv));
+ o.armor=a&&[...a].reverse();o.equip=e;o.inv=v&&[...v.slice(9,36),...v.slice(0,9)];o.acc=ta&&lleno(ta).sort((x,y)=>y.r-x.r||plain(x.name).localeCompare(plain(y.name)));o.cajas=[];
+ if(ec)for(let i=0;i<ec.length;i+=45)if(lleno(ec.slice(i,i+45)).length)o.cajas.push([T('Ender Chest, página {0}',i/45+1),ec.slice(i,i+45)]);
+ for(const [k,x] of Object.entries(I.backpack_contents||{}).sort((x,y)=>x[0]-y[0])){const l=await inv(x);if(l&&lleno(l).length)o.cajas.push([T('Mochila {0}',+k+1),l])}
+ for(const [t,l] of [['Personal Vault',bo],['Fishing Bag',pe],['Potion Bag',po],['Quiver',qu]])if(lleno(l).length)o.cajas.push([t,l]);
+ o.sets=[];const A=m.loadout?.armor||{},Q=m.loadout?.equipment||{};
+ for(const [S,K,t] of [[A,['HELMET','CHESTPLATE','LEGGINGS','BOOTS'],'Armadura {0}'],[Q,[1,2,3,4].map(n=>'EQUIPMENT_SLOT_'+n),'Equipamiento {0}']])for(const k of Object.keys(S).filter(k=>/^\d+$/.test(k)).sort((x,y)=>x-y)){const l=await Promise.all(K.map(async c=>(await inv(S[k]?.[c]))?.[0]||null));if(lleno(l).length)o.sets.push([t,k,l])}
+ o.pets=(m.pets_data?.pets||[]).map(mascota).sort((x,y)=>!!y.active-!!x.active||y.r-x.r||y.exp-x.exp);p.lg=lang;return p.L=o}
+const ERR={no_existe:'No existe una cuenta de Minecraft con ese nickname. Revisa cómo se escribe.',sin_perfiles:'Esta cuenta existe, pero no tiene perfiles de SkyBlock.',limite:'Se alcanzó el límite de consultas de Hypixel. Espera un minuto y vuelve a buscar.',key:'Hypixel rechazó la API key. Puede haber vencido: genera una nueva en el panel de Hypixel.',config:'Falta la API key en el servidor. Ponla en perfiles-config.php.',red:'No se pudo conectar. Revisa tu internet y vuelve a intentar.',sinphp:'Este sitio no encontró perfiles.php. Súbelo a la misma carpeta que esta página.',vista:'En la vista previa de Claude las conexiones externas están bloqueadas, así que aquí solo funciona el perfil de ejemplo.',usakey:'Para buscar jugadores reales falta tu API key de Hypixel. Pégala arriba.',nick:'Un nickname tiene entre 1 y 16 letras, números o guiones bajos.'};
+const falla=c=>{throw{c}};
+const CAMPOS=['player_data','pets_data','leveling','currencies','fairy_soul','inventory','accessory_bag_storage','dungeons','slayer','skill_tree','loadout','jacobs_contest'];
+async function trae(nick){
+ const k=nick.toLowerCase(),c=pcache.get(k);if(c&&Date.now()-c.t<3e5)return c.d;let d;const op={signal:AbortSignal.timeout(20000)},key=lee('sbkey','');
+ if(LOCAL&&key){const r=await fetch('https://playerdb.co/api/player/minecraft/'+encodeURIComponent(nick),op).catch(()=>falla('red')),j=await r.json().catch(()=>({})),pl=j.data?.player;if(!pl)falla(r.status===429?'limite':r.status>=500&&!/invalid|not.?found/i.test(j.code||'')?'red':'no_existe');
+  const h=await fetch('https://api.hypixel.net/v2/skyblock/profiles?uuid='+pl.raw_id,{...op,headers:{'API-Key':key}}).catch(()=>falla('red'));if(h.status===403)falla('key');if(h.status===429)falla('limite');if(!h.ok)falla('red');
+  const q=await h.json();d={nombre:pl.username,uuid:pl.raw_id,perfiles:(q.profiles||[]).filter(p=>p.members?.[pl.raw_id]).map(p=>{const m=p.members[pl.raw_id];return{id:p.profile_id,nombre:p.cute_name,elegido:!!p.selected,modo:p.game_mode||'',banco:p.banking?.balance??null,social:Object.values(p.members).reduce((t,x)=>t+(x.player_data?.experience?.SKILL_SOCIAL||0),0),miembros:Object.keys(p.members).length,member:Object.fromEntries(CAMPOS.filter(c=>m[c]).map(c=>[c,m[c]]))}})}}
+ else if(SUELTA)falla('usakey');
+ else{const r=await fetch('perfiles.php?nick='+encodeURIComponent(nick),op).catch(()=>falla(/claude/.test(location.hostname)?'vista':'red'));let j;try{j=await r.json()}catch{falla(/claude/.test(location.hostname)?'vista':LOCAL?'usakey':'sinphp')}if(j.error)falla(ERR[j.error]?j.error:'red');d=j}
+ if(!d.perfiles?.length)falla('sin_perfiles');pcache.set(k,{t:Date.now(),d});return d}
+async function perfil(nick,cute,push){
+ nick=nick.trim();if(!nick)return;$('pq').value=nick;const s=++pseq;pe='';pn=nick;if(!/^\w{1,16}$/.test(nick)&&!/^[0-9a-f-]{32,36}$/i.test(nick)){pf=null;pe='nick';return perfiles()}
+ pf=null;pe='…';perfiles();
+ try{const d=await trae(nick);if(s!==pseq)return;elige(d,cute);const r=[d.nombre,...lee('sbrec',[]).filter(n=>n.toLowerCase()!==d.nombre.toLowerCase())].slice(0,6);pone('sbrec',r);if(push)pon2('perfil-'+d.nombre)}
+ catch(e){if(s!==pseq)return;pf=null;pe=ERR[e?.c]?e.c:'red'}
+ perfiles()}
+const elige=(d,cute)=>{pf=d;pe='';const n=d.perfiles.findIndex(p=>p.nombre===cute);pi=n>=0?n:Math.max(0,d.perfiles.findIndex(p=>p.elegido))};
+const MODO={ironman:'Ironman',island:'Stranded',bingo:'Bingo'};
+const vacio=t=>`<p class="nota av">${tecla('oro','aviso')}${T(t)}</p>`;
+const OFF='El jugador tiene oculto este apartado. Se activa en el juego, en SkyBlock Menu, Settings, API Settings.';
+const PT=[['hab','Habilidades','libro'],['com','Slayers y dungeons','calavera'],['acc','Accesorios','cristal'],['inv','Inventario','cofre'],['set','Sets guardados','pechera'],['pet','Mascotas','huella']];
+function perfiles(){
+ const mio=lee('sbmio',''),R=lee('sbrec',[]),key=lee('sbkey','');
+ $('pch').innerHTML=[...(mio?[`<button type="button" class="b" data-nk="${esc(mio)}">${tecla('oro','persona')}${esc(mio)}</button>`]:[]),...R.filter(n=>n!==mio).slice(0,5).map(n=>`<button type="button" class="b" data-nk="${esc(n)}">${esc(n)}</button>`),`<button type="button" class="b" id="pej">${T('Ver un ejemplo')}</button>`].join('');
+ $('pcl').innerHTML=!LOCAL?'':key?`<div class="chs"><small>${T('Tu API key está guardada en este equipo')}</small><button type="button" class="b" id="kdel">${T('Borrar key')}</button></div>`:`<details${LOCAL&&!pf&&SUELTA?' open':''} style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">${T('Conecta tu API key de Hypixel')}</summary><p>${T('Hypixel la pide para entregar perfiles. Se crea gratis en {0}. Se guarda solo en este equipo y viaja solo a api.hypixel.net.','<a style="color:inherit" href="https://developer.hypixel.net/dashboard" target="_blank" rel="noopener">developer.hypixel.net</a>')}</p><form class="cla" id="kfo"><input id="kin" type="password" autocomplete="off" aria-label="API key" placeholder="API key"><button type="submit" class="b">${T('Guardar key')}</button></form></details>`;
+ IT=[];const P=$('pr');
+ if(!pf){P.innerHTML=pe==='…'?`<div class="inv"><p style="margin:0">${T('Buscando a {0}',esc(pn))}</p></div>`:pe?`<div class="inv"><p class="av" style="margin:0">${tecla('oro','aviso')}<span>${T(ERR[pe])}</span></p></div>`:`<div class="inv"><p style="margin:0">${T('Escribe un nickname para ver su equipo, habilidades, accesorios, inventario y mascotas. No hace falta iniciar sesión.')}</p></div>`;return}
+ const p=pf.perfiles[pi];if(p.L&&p.lg!==lang)p.L=null;
+ if(!p.L){prepara(p).then(()=>{if(pf?.perfiles[pi]===p)perfiles()},()=>{pf=null;pe='red';perfiles()});return}
+ const m=p.member,L=p.L,H=habil(m,p),A=m.accessory_bag_storage||{},pet=L.pets.find(x=>x.active),prom=H&&H.filter(([h])=>!/runec|social/.test(h[0])).reduce((t,[,o])=>t+o.l,0)/10;
+ const C=[['Nivel de SkyBlock',m.leveling?.experience===undefined?null:fmt(Math.floor(m.leveling.experience/100))],['Promedio de habilidades',H&&fmt(prom)],['Purse',m.currencies?.coin_purse===undefined?null:corto(m.currencies.coin_purse)],['Banco',p.banco===null||p.banco===undefined?null:corto(p.banco)],['Magical Power máximo',A.highest_magical_power?fmt(A.highest_magical_power):null],['Fairy Souls',m.fairy_soul?.total_collected?fmt(m.fairy_soul.total_collected):null]];
+ const EQ=['Sin casco','Sin chestplate','Sin leggings','Sin botas'],E4=['Sin necklace','Sin cloak','Sin belt','Sin gloves'];
+ P.innerHTML=`${pf.ej?`<p class="inv nota esp" style="color:var(--pink)">${T('Perfil inventado para mostrar cómo se ve la página. No es de un jugador real.')}</p>`:''}
+ <div class="inv"><div class="pft"><span class="ic" aria-hidden="true"><span>${esc(pf.nombre.slice(0,2))}</span>${pf.uuid?`<img src="https://crafthead.net/helm/${esc(pf.uuid)}/76" alt="" referrerpolicy="no-referrer">`:''}</span><div><h2>${esc(pf.nombre)}</h2><p>${esc(T('Perfil {0}',p.nombre))}${MODO[p.modo]?', '+MODO[p.modo]:''}${p.miembros>1?', '+T('co-op de {0}',p.miembros):''}</p></div>${pf.ej?'':`<button type="button" class="b mio" id="pmi" aria-pressed="${mio===pf.nombre}">${tecla(mio===pf.nombre?'verde':'gris',mio===pf.nombre?'ok':'persona')}${T('Mi perfil')}</button>`}</div>
+ ${pf.perfiles.length>1?`<div class="chs">${pf.perfiles.map((x,i)=>`<button type="button" class="b" data-pp="${i}" aria-pressed="${i===pi}">${esc(x.nombre)}${MODO[x.modo]?' ('+MODO[x.modo]+')':''}</button>`).join('')}</div>`:''}
+ <dl class="cif">${C.map(([t,v])=>`<div><dt>${T(t)}</dt><dd>${v??T('Oculto')}</dd></div>`).join('')}</dl></div>
+ <div class="inv">${L.armor||L.equip?`<div class="kit"><div><h3>${T('Armadura')}</h3><ul>${EQ.map((t,i)=>fila(L.armor?.[i],t)).join('')}</ul></div><div class="ver">${pet?`<ul><li><button type="button" class="ln" data-pi="${mira(pet)}"><span class="ic" aria-hidden="true">${cara(pet)}</span><span><em style="color:${RC[pet.r]||'#fff'}">${esc(pet.name)}</em><small>${esc(pet.sub)}</small></span></button></li></ul>`:`<small>${T('Sin mascota activa')}</small>`}</div><div class="azul"><h3>${T('Equipamiento')}</h3><ul>${E4.map((t,i)=>fila(L.equip?.[i],t)).join('')}</ul></div></div>`:vacio(OFF)}</div>
+ <div class="inv pfc"><div class="tabs">${PT.map(([k,t,g])=>`<button type="button" class="b" data-pt="${k}" aria-pressed="${k===pt}" style="display:inline-flex;align-items:center;gap:8px">${tecla('gris',g)}${T(t)}</button>`).join('')}</div>${PV[pt](p,m,L,H)}</div>`}
+const SLA=[['zombie','Revenant'],['spider','Tarantula'],['wolf','Sven'],['enderman','Voidgloom'],['blaze','Demonlord'],['vampire','Bloodfiend']];
+const cofre=(l,hot)=>`<div class="cof">${l.map((x,i)=>(hot&&i===27?'<hr>':'')+casilla(x)).join('')}</div>`;
+const PV={
+hab:(p,m,L,H)=>{const s=m.skill_tree?.experience||{};return(H?`<ul class="niv">${H.map(([h,o])=>barraN([h[3]||'gris',h[2]],h[1],o)).join('')}${s.mining!==undefined?barraN(['azul','cristal'],'Heart of the Mountain',niv(s.mining,NV.hotm,10)):''}${s.foraging!==undefined?barraN(['verde','brote'],'Heart of the Forest',niv(s.foraging,NV.hotf,8)):''}</ul>`:vacio(OFF))},
+com:(p,m)=>{const S=m.slayer?.slayer_bosses||{},D=m.dungeons||{},c=D.dungeon_types?.catacombs||{},M=D.dungeon_types?.master_catacombs||{},n=(o,f)=>fmt(o?.[f]||0),seg=v=>v?Math.floor(v/6e4)+':'+String(Math.floor(v/1e3)%60).padStart(2,'0'):'';
+ const h=SLA.filter(([k])=>S[k]?.xp).map(([k,t])=>{const x=S[k].xp,q=NV.slayer[k];let l=0;while(l<q.length&&x>=q[l])l++;const b=q[l-1]||0,tot=[0,1,2,3,4].reduce((a,i)=>a+(S[k]['boss_kills_tier_'+i]||0),0);return barraN(['rojo','espada'],t,{l,r:x,s:q[l]||0},(l<q.length?T('{0} de {1} XP',corto(x),corto(q[l])):corto(x)+' XP')+', '+T('{0} jefes',fmt(tot)))}).join('');
+ const F=[1,2,3,4,5,6,7].filter(f=>c.tier_completions?.[f]||M.tier_completions?.[f]);
+ return`<h3>Slayers</h3>${h?`<ul class="niv">${h}</ul>`:`<p>${T('Sin jefes de Slayer derrotados.')}</p>`}<h3 style="margin-top:24px">Dungeons</h3>${c.experience?`<ul class="niv">${barraN(['rojo','calavera'],'Catacombs',niv(c.experience,NV.cata,50,2e8))}${Object.entries(CL).map(([k,t])=>barraN([TC[k]||'gris',IB[k]],t+(D.selected_dungeon_class===k?' ('+T('elegida')+')':''),niv(D.player_classes?.[k]?.experience,NV.cata,50,2e8))).join('')}</ul><p style="margin:18px 0 10px">${T('Secrets encontrados: {0}',fmt(D.secrets||0))}</p>${F.length?`<table class="pis"><thead><tr><th scope="col">${T('Piso')}</th><th scope="col">${T('Completados')}</th><th scope="col">${T('Mejor S+')}</th><th scope="col">Master</th></tr></thead><tbody>${F.map(f=>`<tr><th scope="row">F${f}</th><td>${n(c.tier_completions,f)}</td><td>${seg(c.fastest_time_s_plus?.[f])}</td><td>${n(M.tier_completions,f)}</td></tr>`).join('')}</tbody></table>`:''}`:`<p>${T('Sin progreso en Dungeons.')}</p>`}`},
+acc:(p,m,L)=>L.acc?`<p>${T('{0} accesorios',L.acc.length)}${m.accessory_bag_storage?.selected_power?', '+T('poder {0}',esc(m.accessory_bag_storage.selected_power.replace(/_/g,' '))):''}</p><div class="cof lib">${L.acc.map(casilla).join('')}</div>`:vacio(OFF),
+inv:(p,m,L)=>L.inv||L.cajas.length?`<div class="caj">${L.inv?`<div><h3>${T('Inventario')}</h3>${cofre(L.inv,1)}</div>`:''}${L.cajas.map(([t,l])=>`<div><h3>${t}</h3>${cofre(l)}</div>`).join('')}</div>`:vacio(OFF),
+set:(p,m,L)=>L.sets.length?`<div class="sts">${L.sets.map(([t,k,l])=>`<div><small>${T(t,k)}</small><div class="cof">${l.map(casilla).join('')}</div></div>`).join('')}</div>`:`<p>${T('Este perfil no muestra sets guardados.')}</p>`,
+pet:(p,m,L)=>L.pets.length?`<ul class="pe">${L.pets.map(x=>fila(x)).join('')}</ul>`:`<p>${T('Sin mascotas.')}</p>`};
+function detalle(x){const g=$('dg');g.innerHTML=`${ESQ.repeat(4)}<div class="dgs"><div class="cab" style="--rc:${RC[x.r]||'#b9b9c4'}"><span class="ic" aria-hidden="true">${cara({...x,n:1})}</span><div><h2>${/§/.test(x.name)?mc(x.name):`<span style="color:${RC[x.r]||'#fff'}">${esc(x.name)}</span>`}</h2>${x.E.length?`<div class="et">${x.E.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div></div>${x.L.map(linea).join('')}<div class="acc"><button type="button" class="b" id="dgx">${tecla('rojo','no')}${T('Cerrar')}</button>${by.has(x.id)?`<button type="button" class="b" data-go="${esc(x.id)}">${tecla('gris','libro')}${T('Ver ficha del ítem')}</button>`:''}</div></div>`;g.showModal()}
+// Perfil de ejemplo, armado con los ítems de la base
+const ejemplo=()=>{const it=(i,n=1)=>{const x=by.get(i);return x?{id:i,name:x.name.replace('[Lvl {LVL}] ',''),n,hd:'',...rareza(x.lore.split('\n'))}:null},r=(l,n)=>[...l.map(a=>Array.isArray(a)?it(...a):a?it(a):null),...Array(n).fill(null)].slice(0,n);
+ const m={player_data:{experience:{SKILL_FARMING:61e6,SKILL_MINING:74e6,SKILL_COMBAT:98e6,SKILL_FORAGING:9e6,SKILL_FISHING:14e6,SKILL_ENCHANTING:112e6,SKILL_ALCHEMY:57e6,SKILL_TAMING:49e6,SKILL_HUNTING:2.1e6,SKILL_CARPENTRY:6e6,SKILL_RUNECRAFTING:3e4,SKILL_SOCIAL:21e3}},leveling:{experience:24735},currencies:{coin_purse:18450230},fairy_soul:{total_collected:228},accessory_bag_storage:{selected_power:'silky',highest_magical_power:1042},skill_tree:{experience:{mining:71e4,foraging:52e3}},
+  slayer:{slayer_bosses:{zombie:{xp:412e3,boss_kills_tier_3:205,boss_kills_tier_4:88},spider:{xp:131e3,boss_kills_tier_3:140},wolf:{xp:246e3,boss_kills_tier_3:390},enderman:{xp:108e3,boss_kills_tier_2:160,boss_kills_tier_3:32},blaze:{xp:23e3,boss_kills_tier_1:90}}},
+  dungeons:{selected_dungeon_class:'mage',secrets:11840,player_classes:{mage:{experience:31e6},archer:{experience:12e6},berserk:{experience:9e6},healer:{experience:3e6},tank:{experience:21e5}},dungeon_types:{catacombs:{experience:58e6,tier_completions:{1:42,2:25,3:31,4:28,5:117,6:94,7:263},fastest_time_s_plus:{1:98e3,2:131e3,3:176e3,4:188e3,5:203e3,6:241e3,7:322e3}},master_catacombs:{tier_completions:{1:21,2:14,3:48,4:3,5:9}}}},
+  pets_data:{pets:[{type:'SHEEP',tier:'LEGENDARY',exp:27e6,active:true,heldItem:'DWARF_TURTLE_SHELMET'},{type:'GOLDEN_DRAGON',tier:'LEGENDARY',exp:96e6},{type:'ENDER_DRAGON',tier:'LEGENDARY',exp:14e6},{type:'BLACK_CAT',tier:'LEGENDARY',exp:26e6},{type:'SCATHA',tier:'LEGENDARY',exp:8e6},{type:'MOOSHROOM_COW',tier:'LEGENDARY',exp:19e6},{type:'BLUE_WHALE',tier:'EPIC',exp:3e6}]},
+  inventory:{inv_armor:r([...A('WISE_WITHER','WITHER_GOGGLES')].reverse(),4),equipment_contents:r(['BONE_NECKLACE','SHADOW_ASSASSIN_CLOAK','IMPLOSION_BELT','SOULWEAVER_GLOVES'],4),inv_contents:r(['HYPERION','ASPECT_OF_THE_VOID','TERMINATOR','STONK_PICKAXE','ENDER_PEARL','WAND_OF_ATONEMENT','PLASMAFLUX_POWER_ORB','GEMSTONE_GAUNTLET','SKYBLOCK_MENU',['ENCHANTED_DIAMOND',37],['ENCHANTED_COAL_BLOCK',12],null,'SOS_FLARE',['BOOSTER_COOKIE',2],null,null,['SUPERBOOM_TNT',64]],36),ender_chest_contents:r(['DIVAN_DRILL','ROD_OF_THE_SEA','INFINI_VACUUM','THEORETICAL_HOE_WHEAT_3','GIANTS_SWORD','LAST_BREATH','JUJU_SHORTBOW','WARDEN_HELMET','REAPER_MASK','BONZO_MASK','SPIRIT_MASK',['RECOMBOBULATOR_3000',3],['HOT_POTATO_BOOK',24]],45),backpack_contents:{0:r([['ENCHANTED_GOLD_BLOCK',21],['ENCHANTED_LAPIS_LAZULI_BLOCK',44],['SUMMONING_EYE',5],['FUMING_POTATO_BOOK',9]],27)},bag_contents:{talisman_bag:r(items.filter(x=>x.cat==='Accesorios'&&x.r>=3&&/_(ARTIFACT|RELIC)$/.test(x.id)).slice(0,46).map(x=>x.id),46)}},
+  loadout:{armor:Object.fromEntries([A('WISE_WITHER','WITHER_GOGGLES'),A('DIVAN'),A('HELIANTHUS'),['REAPER_MASK',...NC]].map((s,i)=>[i+1,Object.fromEntries(['HELMET','CHESTPLATE','LEGGINGS','BOOTS'].map((k,j)=>[k,r([s[j]],1)]))])),equipment:{1:{EQUIPMENT_SLOT_1:r(['DIVAN_PENDANT'],1),EQUIPMENT_SLOT_2:r(['TITANIUM_CLOAK'],1),EQUIPMENT_SLOT_3:r(['TITANIUM_BELT'],1),EQUIPMENT_SLOT_4:r(['DWARVEN_HANDWARMERS'],1)}}}};
+ return{ej:1,nombre:T('Jugador_Ejemplo'),uuid:'',perfiles:[{nombre:'Mango',elegido:true,modo:'',banco:142e6,social:21e3,miembros:1,member:m}]}};
+const verP=()=>{vista(4);const h=decodeURIComponent(location.hash.slice(1)).split('-');if(h[1]==='ejemplo'){elige(ejemplo());return perfiles()}const n=h[1]||(pf||pe?'':lee('sbmio',''));if(n&&!(pf&&!pf.ej&&pf.nombre.toLowerCase()===n.toLowerCase()&&(!h[2]||pf.perfiles[pi].nombre===h[2])))perfil(n,h[2])};
+$('pir').innerHTML=tecla('azul','lupa');
+$('vp').addEventListener('click',()=>{pon2(pf?'perfil-'+(pf.ej?'ejemplo':pf.nombre):'perfil');verP()});
+$('pfb').addEventListener('submit',e=>{e.preventDefault();perfil($('pq').value,'',1)});
+$('pf').addEventListener('submit',e=>{if(e.target.id!=='kfo')return;e.preventDefault();const v=$('kin').value.trim();if(!v)return;pone('sbkey',v);if(pe==='usakey'&&pn)perfil(pn);else perfiles()});
+$('pf').addEventListener('click',e=>{const q=s=>e.target.closest(s),a=q('[data-nk]'),b=q('[data-pp]'),c=q('[data-pt]'),d=q('[data-pi]');
+ if(a)perfil(a.dataset.nk,'',1);else if(q('#pej')){++pseq;elige(ejemplo());pon2('perfil-ejemplo');perfiles()}else if(q('#kdel')){pone('sbkey',null);pcache.clear();perfiles()}
+ else if(q('#pmi')){pone('sbmio',lee('sbmio','')===pf.nombre?null:pf.nombre);perfiles();$('pmi').focus({preventScroll:true})}
+ else if(b){pi=+b.dataset.pp;pon2('perfil-'+pf.nombre+'-'+pf.perfiles[pi].nombre);perfiles()}
+ else if(c){pt=c.dataset.pt;perfiles();$('pr').querySelector(`[data-pt=${pt}]`).focus({preventScroll:true})}
+ else if(d)detalle(IT[+d.dataset.pi]);else if(q('#dgx')||e.target===$('dg'))$('dg').close()});
+// ---------- Movimiento ----------
+const calma=matchMedia('(prefers-reduced-motion:reduce)'),mueve=()=>$('ani').checked&&!calma.matches;
+const pausa=()=>document.documentElement.classList.toggle('quieto',!$('ani').checked);
+if(lee('sbani',1)===0)$('ani').checked=false;pausa();
+$('ani').addEventListener('change',()=>{pone('sbani',$('ani').checked?1:0);pausa()});
+// ---------- App de escritorio: versión y actualizaciones ----------
+const ACT={sin_config:'Esta copia no tiene configurado de dónde actualizarse.',sin_version:'Todavía no hay versiones publicadas.',red:'No se pudo consultar. Revisa tu internet y vuelve a intentar.',instalar:'No se pudo instalar la actualización. Tu versión actual sigue funcionando.'};
+let apV='',apE=null,nv=null,nvE=null,bajando=false;
+// Repinta los textos: también se usa al cambiar de idioma
+function app(){if(!APP)return;$('apv').hidden=false;$('apn').textContent=T('Versión {0}',apV);$('ape').textContent=apE?T(...apE):'';if(nv)$('nvh').textContent=T('Versión {0} disponible',nv.version),$('nvt').textContent=nv.notas||T('Incluye mejoras y correcciones.');$('nve').hidden=!nvE;$('nve').textContent=nvE?T(...nvE):''}
+if(APP){const{invoke,Channel}=window.__TAURI__.core;
+ const busca=async manual=>{if(bajando)return;$('apb').disabled=true;if(manual)apE=['Buscando actualizaciones'],app();
+  try{const n=await invoke('buscar_actualizacion');if(n&&(manual||lee('sbsalta','')!==n.version)){nv=n;nvE=null;$('nva').hidden=false}if(manual||n)apE=n?['Versión {0} disponible',n.version]:['Ya tienes la última versión.']}catch(e){if(manual)apE=[ACT[e]||ACT.red]}
+  $('apb').disabled=false;app()};
+ $('nva').insertAdjacentHTML('afterbegin',ESQ.repeat(4));
+ $('apb').addEventListener('click',()=>busca(true));
+ // "Ahora no" calla el aviso de esa versión; el botón de ajustes la sigue ofreciendo
+ $('nvn').addEventListener('click',()=>{pone('sbsalta',nv.version);$('nva').hidden=true});
+ $('nvi').addEventListener('click',async()=>{if(bajando)return;bajando=true;$('nvi').disabled=$('nvn').disabled=true;const b=$('nvb'),s=b.firstElementChild;b.hidden=false;s.style.width='0';let r=0;nvE=['Descargando'];app();
+  const c=new Channel();c.onmessage=m=>{if(m.fin){s.style.width='100%';nvE=['Instalando. La aplicación se va a reiniciar.'];app();return}r+=m.bytes;if(m.total){const p=Math.min(100,Math.floor(r/m.total*100));s.style.width=p+'%';b.setAttribute('aria-valuenow',p);nvE=['Descargando, {0}%',p];app()}};
+  try{await invoke('instalar_actualizacion',{avance:c})}catch(e){nvE=[ACT[e]||ACT.instalar];b.hidden=true;bajando=false;$('nvi').disabled=$('nvn').disabled=false;app()}});
+ invoke('version').then(v=>{apV=v;app()});setTimeout(busca,3000);setInterval(busca,216e5)}
+// ---------- Ajustes: pack de iconos ----------
+$('aj').innerHTML=tecla('gris','ajustes');$('vp').insertAdjacentHTML('afterbegin',tecla('gris','persona'));$('vi').insertAdjacentHTML('afterbegin',tecla('gris','cofre'));$('vl').insertAdjacentHTML('afterbegin',tecla('gris','pechera'));$('vb').insertAdjacentHTML('afterbegin',tecla('gris','moneda'));$('ref').insertAdjacentHTML('afterbegin',tecla('verde','recargar'));$('lim').insertAdjacentHTML('afterbegin',tecla('rojo','no'));$('ir').innerHTML=tecla('azul','lupa');
+const menu=o=>{$('menu').hidden=!o;$('aj').setAttribute('aria-expanded',o)};
+const pks=()=>{$('packs').innerHTML=[...$('pack').options].map(o=>`<button type="button" class="b" data-pk="${o.value}" aria-pressed="${o.selected}">${T(o.text)}</button>`).join('')};
+$('aj').addEventListener('click',()=>{pks();menu($('menu').hidden)});
+$('packs').addEventListener('click',e=>{const k=e.target.dataset.pk;if(!k)return;$('pack').value=k;$('pack').dispatchEvent(new Event('change'));pks();$('packs').querySelector(`[data-pk="${k}"]`).focus()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.der'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){menu(false);$('aj').focus()}});
+function verLo(h){const[,a,b,c]=h.split('-');if(a==='slayer'){el.a=a;if(SL[b])el.b=b;if(ET[c])el.s=c}else if(LO[a]){el.a=a;if(ET[b])el.s=b}else if(a==='dungeon'){el.a=a;if(CL[b])el.c=b;const f=c==='master'?8:+(c||'').slice(1);if(PI.includes(f))el.f=f}vista(1)}
+const pon2=h=>{try{history.pushState(null,'','#'+h)}catch{}};
+$('vi').addEventListener('click',()=>{$('cols').classList.remove('open');vista(0);pon2(slug(cur.id))});$('vl').addEventListener('click',()=>{vista(1);pon2(lh())});
+$('lo').addEventListener('click',e=>{const b=e.target.closest('[data-lo]');if(!b)return;const[k,v]=b.dataset.lo.split(':');el[k]=k==='f'?+v:v;pinta();pon2(lh());$('lo').querySelector(`[data-lo="${b.dataset.lo}"]`)?.focus({preventScroll:true})});
+addEventListener('hashchange',route);addEventListener('popstate',route);
+const filtra=()=>{if(vis===1||vis===4){vista(0);pon2(slug(cur.id))}$('cols').classList.remove('open');find();if(vis===2){bn=60;tabla()}if(vis===3){pg=1;catalogo()}};
+let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(filtra,120)});
+for(const i of['rar','cat','lore','rec'])$(i).addEventListener('change',()=>{pg=1;catalogo();find()});
+$('lim').addEventListener('click',()=>{for(const i of['rar','cat']){$(i).value='';$(i).dispatchEvent(new Event('sync'))}$('lore').checked=$('rec').checked=false;pg=1;catalogo();find()});
+$('todos').addEventListener('click',()=>{pg=1;vista(3);pon2('catalogo');scrollTo({top:0})});
+$('cp').addEventListener('click',e=>{const n=+e.target.closest('[data-pg]')?.dataset.pg;if(!n)return;pg=n;catalogo();pon2('catalogo-'+pg);scrollTo({top:0});$('cp').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})});
+try{if(PK[localStorage.sbpack])$('pack').value=localStorage.sbpack}catch{}
+$('pack').addEventListener('change',()=>{try{localStorage.sbpack=$('pack').value}catch{}cola.splice(0).forEach(c=>{pend.delete(c[0]);c[3]('')});document.querySelectorAll('img[data-i]').forEach(m=>{m.removeAttribute('src');m.style.visibility='';ojo.unobserve(m);ojo.observe(m)})});
+const buscar=()=>{clearTimeout(tm);filtra();(vis===2?$('bt').querySelector('[data-go]'):vis===3?$('cg').querySelector('[data-go]'):vis?null:document.querySelector('.it'))?.click()};
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});
+$('ir').addEventListener('click',()=>{if($('q').value.trim())buscar();else $('q').focus()});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
+let es0=['Cargando precios del Bazaar'];const estado=(s,t)=>{es0=[s,t];$('est').textContent=T(s,t?new Date(t).toLocaleTimeString(lang==='en'?'en-US':'es-CL',{hour:'2-digit',minute:'2-digit'}):'')};
+async function precios(){
+ $('ref').disabled=true;estado('Cargando precios del Bazaar');
+ try{const r=await fetch('https://api.hypixel.net/v2/skyblock/bazaar',{signal:AbortSignal.timeout(20000)});if(!r.ok)throw 0;const j=await r.json();if(!j.success)throw 0;bz=j.products;fallo=false;filas();if(vis===2)tabla();estado('Precios del Bazaar de las {0}',j.lastUpdated);if(cur)show(cur)}
+ catch{estado(bz?'No se pudo actualizar. Se muestran los precios anteriores.':'Sin precios');if(!bz){fallo=true;if(vis===2)tabla()}}
+ $('ref').disabled=false}
+$('ref').addEventListener('click',precios);
+// Precio de venta a NPC: viene del listado oficial de ítems y se recuerda un día
+async function precioNpc(){try{const m=JSON.parse(localStorage.sbnpc);if(Date.now()-m.t<864e5){npc=m.d;return}}catch{}
+ try{const j=await(await fetch('https://api.hypixel.net/v2/resources/skyblock/items')).json();npc=Object.fromEntries(j.items.filter(i=>i.npc_sell_price>0).map(i=>[i.id,i.npc_sell_price]));if(cur)show(cur);try{localStorage.sbnpc=JSON.stringify({t:Date.now(),d:npc})}catch{}}catch{}}
+try{const s=JSON.parse(sessionStorage.sbq);$('q').value=s[0];$('rar').value=s[1];$('cat').value=s[2];$('lore').checked=s[3];$('rec').checked=s[4]}catch{}
+['rar','cat','bcat'].forEach(selector);
+// Cambia el idioma sin recargar: textos fijos, selectores y la vista abierta
+function idioma(l,ini){lang=l;document.documentElement.lang=l;document.title=T("Zen's Guía HSkyblock");if(APP)window.__TAURI__.window.getCurrentWindow().setTitle(document.title).catch(()=>{});
+ for(const[n,k,o]of EST){const t=o.trim(),v=o.replace(t,()=>T(t));if(k)n.setAttribute(k,v);else n.data=v}
+ for(const i of['cat','bcat'])for(const o of $(i).options)if(o.value)o.text=T(o.value);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ for(const i of['rar','cat','bcat'])$(i).dispatchEvent(new Event('sync'));
+ if(ini)return;try{localStorage.sblang=l}catch{}find();if(cur)show(cur);estado(...es0);pks();app();vista(vis)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==lang)idioma(b.dataset.lang)});
+{let l='es';try{if(localStorage.sblang==='en')l='en'}catch{}idioma(l,1)}
+$('lista').insertAdjacentHTML('afterbegin',ESQ.repeat(4));
+find();const esp=/^#(loadouts|bazaar|catalogo|perfil)/.test(location.hash);if(!esp)route();if(!cur)show(by.get('HYPERION'));if(esp)route();precios();precioNpc();
+}</script></body></html>

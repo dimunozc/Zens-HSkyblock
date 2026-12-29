@@ -1,0 +1,84 @@
+# Compila y publica los instaladores cuando llega una etiqueta de versión (npm run publicar).
+# El release queda como borrador hasta que todos los sistemas terminan: así nadie recibe una versión a medias.
+name: Publicar versión
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+concurrency: publicar
+
+jobs:
+  crear:
+    runs-on: ubuntu-latest
+    outputs:
+      id: ${{ steps.release.outputs.id }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Crear el borrador
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          test "v$VERSION" = "$TAG" || { echo "::error::La etiqueta $TAG no coincide con package.json ($VERSION)"; exit 1; }
+          node scripts/notas.mjs "$VERSION" > notas.md
+          ID="$(gh api "repos/$GITHUB_REPOSITORY/releases" -f tag_name="$TAG" -f name="Zen's HSkyblock Guide $VERSION" -F body=@notas.md -F draft=true --jq .id)"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+
+  compilar:
+    needs: crear
+    strategy:
+      fail-fast: true
+      # De a uno: ambos escriben en el mismo latest.json
+      max-parallel: 1
+      matrix:
+        sistema: [windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dependencias de Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: ./src-tauri -> target
+      - run: npm ci
+      - name: Notas de la versión
+        id: notas
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          { echo 'texto<<FIN_DE_NOTAS'; node scripts/notas.mjs "${TAG#v}"; echo 'FIN_DE_NOTAS'; } >> "$GITHUB_OUTPUT"
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        with:
+          releaseId: ${{ needs.crear.outputs.id }}
+          tagName: ${{ github.ref_name }}
+          releaseBody: ${{ steps.notas.outputs.texto }}
+          releaseDraft: true
+
+  publicar:
+    needs: [crear, compilar]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publicar el release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ needs.crear.outputs.id }}
+        run: gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$ID" -F draft=false -f make_latest=true

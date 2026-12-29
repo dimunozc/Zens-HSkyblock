@@ -1,0 +1,17 @@
+{
+  "name": "buscador-skyblock",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pagina": "node scripts/construir.mjs",
+    "dev": "tauri dev",
+    "instalador": "tauri build",
+    "preparar": "node scripts/preparar.mjs",
+    "publicar": "node scripts/publicar.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}
