@@ -413,3 +413,124 @@ Precios del Bazaar del {0}|Bazaar prices from {0}
 Cargando|Loading
 Buscando datos nuevos. Se muestran los guardados: {0}|Checking for newer data. Showing saved data: {0}
 No se pudo actualizar. Se muestran los datos guardados: {0}|Could not refresh. Showing saved data: {0}
+Guías|Guides
+Guías consultadas el 29 de diciembre de 2026: |Guides checked on December 29, 2026: 
+SkyKings: árbol de HotM|SkyKings: HotM tree
+Wiki: mejoras de minions|Wiki: minion upgrades
+Wiki: combustibles|Wiki: minion fuel
+Coflnet: setups de minions|Coflnet: minion setups
+Foro: minions para ganar monedas|Forum: money-making minions
+GameSteed: mejores minions|GameSteed: best minions
+No ocupa token y no se devuelve al reiniciar. Se abre en el nivel 5.|Takes no token and is not refunded on reset. Unlocks at tier 5.
+ por {0} {1}| for {0} {1}
+Aquí: nivel {0} de {1}|Here: level {0} of {1}
+Se activa con el token|Unlocked with the token
+Fuera de esta ruta. Máximo: nivel {0}|Not on this path. Max: level {0}
+Fuera de esta ruta|Not on this path
+nivel |level 
+fuera de la ruta|not on the path
+Tokens|Tokens
+de|of
+Nivel {0}|Level {0}
+Asignar en este orden|Unlock in this order
+activar|unlock
+Evita o deja para el final: |Skip or leave for last: 
+Sube todo lo útil hasta la mitad antes de completar un perk: los últimos niveles son los más caros.|Level everything useful to about half before maxing a perk: the last levels cost the most.
+Las prioridades salen de esas guías. El nivel de cada perk y el recorrido exacto son una propuesta de esta página, revisada contra los tokens de cada nivel.|Priorities come from those guides. Each perk's level and the exact path are this page's suggestion, checked against the tokens you have at each tier.
+Tu nivel de {0}|Your {0} tier
++1 token (gratis)|+1 token (free)
++1 nivel de habilidad de pico (50.000 Mithril Powder)|+1 pickaxe ability level (50,000 Mithril Powder)
++1 espacio de comisión (100.000 Mithril Powder)|+1 commission slot (100,000 Mithril Powder)
++1 Mithril Powder base (200.000 Gemstone Powder)|+1 base Mithril Powder (200,000 Gemstone Powder)
++1 token (300.000 Gemstone Powder)|+1 token (300,000 Gemstone Powder)
++2 Gemstone Powder base (400.000 Gemstone Powder)|+2 base Gemstone Powder (400,000 Gemstone Powder)
++1 token (500.000 Gemstone Powder)|+1 token (500,000 Gemstone Powder)
++3 Glacite Powder base (750.000 Glacite Powder)|+3 base Glacite Powder (750,000 Glacite Powder)
++10% de probabilidad de Glacite Mineshaft (1.000.000 Glacite Powder)|+10% Glacite Mineshaft chance (1,000,000 Glacite Powder)
++2 tokens (1.250.000 Glacite Powder)|+2 tokens (1,250,000 Glacite Powder)
+Es la base del árbol. Haz comisiones en las Dwarven Mines para subir rápido.|The base of the tree. Do commissions in the Dwarven Mines to tier up fast.
+Velocidad y fortuna primero: son baratas y todo lo demás se apoya en ellas. Precision Mining es el puente a Mining Speed Boost.|Speed and fortune first: they are cheap and everything else builds on them. Precision Mining is the bridge to Mining Speed Boost.
+Ya tienes tu habilidad principal. Efficient Miner acelera las comisiones y abre el camino a los perks de gemas.|You now have your main ability. Efficient Miner speeds up commissions and opens the way to the gemstone perks.
+Se abren las Crystal Hollows. Haz ahí las comisiones para empezar a juntar Gemstone Powder.|The Crystal Hollows open. Do commissions there to start collecting Gemstone Powder.
+Front Loaded y Daily Powder no cuestan powder y rinden desde el primer día.|Front Loaded and Daily Powder cost no powder and pay off from day one.
+Great Explorer al máximo para abrir cofres, y Professional hasta la mitad para minar gemas.|Max Great Explorer for chests, and take Professional halfway for gemstone mining.
+Powder Buff es la prioridad: abarata todo lo que sigue. Speedy Mineman no cabe con esta ruta hasta HotM 8. Si solo haces comisiones, reemplaza Front Loaded, Professional y Fortunate Mineman por Subterranean Fisher, Blockhead y Speedy Mineman.|Powder Buff is the priority: it makes everything after it easier to afford. Speedy Mineman does not fit on this path until HotM 8. If you only do commissions, swap Front Loaded, Professional and Fortunate Mineman for Subterranean Fisher, Blockhead and Speedy Mineman.
+Reinicia el árbol, que es gratis: salen Front Loaded y Professional, y entran Speedy Mineman y los perks para encontrar Mineshafts. Si no entras a Mineshafts, conserva esos dos y no gastes Glacite Powder aquí.|Reset the tree, it is free: Front Loaded and Professional go out, and Speedy Mineman and the perks that find Mineshafts come in. If you don't run Mineshafts, keep those two and don't spend Glacite Powder here.
+Eager Adventurer da velocidad dentro de los Mineshafts. Steady Hand es el puente a Rags to Riches, que llega en HotM 10.|Eager Adventurer gives speed inside Mineshafts. Steady Hand is the bridge to Rags to Riches, which comes at HotM 10.
+Sheer Force es la mejor habilidad final y Dead Man's Chest sirve si abres cadáveres. Core of the Mountain en 10 da los 25 tokens; si aún no llegas, deja para el final los últimos perks de la lista. Mining Master va al último por su precio.|Sheer Force is the best late ability, and Dead Man's Chest helps if you loot corpses. Core of the Mountain 10 gives you all 25 tokens; until then, leave the last perks on the list for later. Mining Master goes last because of its price.
+Lo primero: velocidad barata|First pick: cheap speed
+Más drops por bloque|More drops per block
+30% más de velocidad al apuntar a la partícula|30% more speed when you aim at the particle
+Tu habilidad para casi todo|Your ability for almost everything
+Rompe varios bloques a la vez. La mitad de los niveles cuesta un décimo del total|Breaks several blocks at once. Half the levels cost a tenth of the total
+Rompe Hard Stone en cadena, ideal para cofres|Chain-breaks Hard Stone, great for chests
+Fortuna de gemas barata, complétalo|Cheap gemstone fortune, max it
+Más XP de Mining y paso hacia Daily Powder|More Mining XP and the way to Daily Powder
+Triple Gemstone Powder en las primeras 2.500 gemas del día|Triple Gemstone Powder on your first 2,500 gems of the day
+Powder gratis cada día|Free powder every day
+La mejor velocidad para gemas|The best gemstone speed
+Más cofres y con menos candados|More chests with fewer locks
+Hasta +150 de fortuna|Up to +150 fortune
+Hasta 50% más de powder de toda fuente|Up to 50% more powder from every source
+Puente, déjalo en 1|Bridge, leave it at 1
+Fortuna de bloques barata y puente|Cheap block fortune and a bridge
+Hasta +2.000 de velocidad|Up to +2,000 speed
+Más Glacite Mineshafts|More Glacite Mineshafts
+Un buff al azar en cada Mineshaft, sin gastar powder|A random buff in each Mineshaft, no powder needed
+Velocidad dentro de Mineshafts|Speed inside Mineshafts
+Puente a Rags to Riches y Gemstone Spread en Mineshafts|Bridge to Rags to Riches, plus Gemstone Spread in Mineshafts
+Fortuna dentro de Mineshafts|Fortune inside Mineshafts
+Puente a Sheer Force|Bridge to Sheer Force
+La mejor habilidad final|The best late ability
+Opción de tener un cadáver más por Mineshaft|A chance of one more corpse per Mineshaft
++1 nivel de habilidad de hacha (50.000 Forest Whispers)|+1 axe ability level (50,000 Forest Whispers)
++20 Whispers por Tree Gift y +2 por tronco (100.000 Forest Whispers)|+20 Whispers per Tree Gift and +2 per log (100,000 Forest Whispers)
++5 Tracking en Tree Gifts (200.000 Desert Whispers)|+5 Tracking on Tree Gifts (200,000 Desert Whispers)
++1 token (300.000 Desert Whispers)|+1 token (300,000 Desert Whispers)
+Sweep decide cuántos troncos cortas por golpe. Es siempre lo primero.|Sweep decides how many logs you cut per hit. It always comes first.
+Gasta en los niveles baratos de Sweep y Foraging Fortune antes que en cualquier otra cosa.|Buy the cheap levels of Sweep and Foraging Fortune before anything else.
+Hunters Luck es solo un puente al siguiente nivel. El token que sobra queda en Collector.|Hunters Luck is only a bridge to the next tier. The spare token sits in Collector.
+Reinicia el árbol y suelta Collector. Daily Wishes al 100 cuesta 110.682 Desert Whispers y devuelve hasta 80.000 al día: corta primero un tronco de Helix.|Reset the tree and drop Collector. Daily Wishes 100 costs 110,682 Desert Whispers and pays up to 80,000 a day: cut a Helix log first.
+Tree Whisperer da 200 Whispers más por Tree Gift. Iron Lungs es un puente. Sube Center of the Forest a 3 apenas puedas.|Tree Whisperer gives 200 more Whispers per Tree Gift. Iron Lungs is a bridge. Raise Center of the Forest to 3 as soon as you can.
+Con Center of the Forest en 5 tienes un token más: úsalo en Speed Boost.|Center of the Forest 5 gives one more token: spend it on Speed Boost.
+Half Full solo funciona si alguien de tu isla usa Half Empty. Sin Center of the Forest en 5, deja fuera Lottery.|Half Full only works if someone on your island runs Half Empty. Without Center of the Forest 5, leave Lottery out.
+Reinicia, suelta Lottery y toma Forest Strength y Timber. Forest Strength rinde completo con 1.000 de Strength.|Reset, drop Lottery and take Forest Strength and Timber. Forest Strength reaches its cap at 1,000 Strength.
+Más troncos por golpe|More logs per hit
+Más drops por tronco|More drops per log
+Más botín en los Tree Gifts|More loot from Tree Gifts
+Provisorio, se suelta en HotF 4|Temporary, dropped at HotF 4
+Más botín y Whispers en los primeros 250 Tree Gifts del día|More loot and Whispers on your first 250 Tree Gifts of the day
+Se paga solo en un par de días|Pays for itself in a couple of days
++20 Sweep y +100 de fortuna en los primeros 250 árboles del día|+20 Sweep and +100 fortune on your first 250 trees of the day
++10 Sweep y +50 de fortuna permanentes|Permanent +10 Sweep and +50 fortune
++200 Whispers por Tree Gift|+200 Whispers per Tree Gift
+Puente, súbelo si juegas Starlyn Contests|Bridge, level it if you play Starlyn Contests
+Un efecto al azar cada día de SkyBlock|A random effect every SkyBlock day
+Más XP de Foraging|More Foraging XP
+Sweep y fortuna en grupo|Sweep and fortune in a group
+Convierte tu Strength en fortuna y Sweep|Turns your Strength into fortune and Sweep
+Suma Timber|Adds Timber
+Para empezar|Getting started
+Baratos de subir y sin requisitos difíciles. Parte con Enchanted Bread si aún no puedes pagar el Enchanted Lava Bucket. Snow es el mejor para Diamond Spreading por su velocidad.|Cheap to upgrade, with no hard requirements. Start with Enchanted Bread if you can't afford the Enchanted Lava Bucket yet. Snow is the best for Diamond Spreading thanks to its speed.
+Slayer y mobs|Slayer and mobs
+Corrupt Soil agrega Sulphur en cada muerte. Compara con la tabla antes de invertir: su ganancia depende casi por completo del precio del Sulphur.|Corrupt Soil adds Sulphur to every kill. Check the table before you invest: its profit depends almost entirely on the price of Sulphur.
+Endgame: Inferno|Endgame: Inferno
+Pon al menos 10: cada uno acelera 18% a todos, hasta 180%. Con poco presupuesto, usa 9 de tier I o II para potenciar al mejor. El combustible Hypergolic se renueva cada día y permite drops raros. No está en la tabla porque depende de esos drops.|Place at least 10: each one speeds them all up by 18%, up to 180%. On a budget, use 9 at tier I or II to boost your best one. Hypergolic fuel is renewed daily and allows rare drops. It is not in the table because it depends on those drops.
+XP de habilidades|Skill XP
+Dos Lazulian Brain cambian todos los drops por el triple de su XP. Usa minions de la habilidad que quieras subir. Los de aquí son solo ejemplos de Farming y Mining.|Two Lazulian Brains trade every drop for triple its XP. Use minions of the skill you want to level. These are just examples for Farming and Mining.
+Ganancia estimada por minion de tier XI, trabajando todo el día, con los precios del Bazaar que tienes cargados.|Estimated profit per tier XI minion running all day, at the Bazaar prices you have loaded.
+Combustible|Fuel
+Mejoras|Upgrades
+Vende sobre todo|Sells mostly
+Monedas al día|Coins per day
+Costo del setup|Setup cost
+No se pudieron cargar los precios.|Prices could not be loaded.
+Es una estimación: cuenta venta inmediata con 1,25% de impuesto o venta a NPC, lo que pague más. No incluye el costo del minion, que está en su ficha, ni beacons, cristales, Mithril Infusion o Free Will. "Poco movimiento" marca un ítem con menos de 5.000 ventas por semana: su precio puede no sostenerse. Pon además un Minion Storage para que no se llene.|This is an estimate: it assumes instant selling with 1.25% tax or selling to an NPC, whichever pays more. It leaves out the minion's cost, shown on its page, as well as beacons, crystals, Mithril Infusion and Free Will. "Low volume" marks an item with fewer than 5,000 sales a week: its price may not hold. Add a Minion Storage too so it doesn't fill up.
+Hyper Catalyst multiplica por 4 y dura 6 horas: su costo diario ya está descontado.|Hyper Catalyst multiplies output by 4 and lasts 6 hours: its daily cost is already deducted.
+Setups recomendados|Recommended setups
+Combustible y mejoras|Fuel and upgrades
+Los drops y tiempos salen de la wiki. El meta cambia con cada actualización.|Drops and speeds come from the wiki. The meta changes with every update.
+poco movimiento|low volume
+Flycatcher suma 20% de velocidad, pero suele costar mucho más que las otras mejoras: déjalo para el final.|Flycatcher adds 20% speed but usually costs far more than the other upgrades: leave it for last.
+Sus stats empiezan en el nivel {0}.|Its stats start at level {0}.
+Valores sin contar el ítem de la mascota.|Values without the pet item.

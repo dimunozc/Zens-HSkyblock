@@ -1,4 +1,4 @@
-"""Regenera pagina/datos.json desde una copia de NotEnoughUpdates-REPO (licencia MIT).
+"""Regenera pagina/datos.json y pagina/mascotas.json (valores de cada mascota en su nivel mínimo y máximo) desde una copia de NotEnoughUpdates-REPO (licencia MIT).
 
     git clone --depth 1 https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO ../neu
     python pagina/actualizar-datos.py ../neu
@@ -83,3 +83,4 @@ print(collections.Counter(x[4] for x in I),collections.Counter(x[3] for x in I),
 print('ids sin item',collections.Counter(a[0] for x in X for a in x['i']+x['o'] if a[0] not in ids).most_common(12),file=sys.stderr)
 js=json.dumps({'items':I,'recipes':X},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','').replace('\u2029','')
 D=Path(__file__).with_name('datos.json');D.write_text(js+'\n',encoding='utf8',newline='\n');print(D,len(js.encode())/1e6,'MB',file=sys.stderr)
+Path(__file__).with_name('mascotas.json').write_text(json.dumps(load(R+'/constants/petnums.json'),ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8',newline='\n')

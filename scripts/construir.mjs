@@ -16,6 +16,9 @@ let html = lee('plantilla.html')
 for (const [marca, valor] of [
   ['/*DIC*/{}', JSON.stringify(textos).replaceAll('<', '\\u003c')],
   ['/*DATOS*/', datos],
+  ['/*ARBOLES*/{}', JSON.stringify(JSON.parse(lee('arboles.json'))).replaceAll('<', '\\u003c')],
+  ['/*MINIONS*/[]', JSON.stringify(JSON.parse(lee('minions.json'))).replaceAll('<', '\\u003c')],
+  ['/*VALORES*/{}', JSON.stringify(JSON.parse(lee('mascotas.json'))).replaceAll('<', '\\u003c')],
   ['/*TEMA*/', lee('tema.css')],
 ]) {
   if (html.split(marca).length !== 2) throw new Error('La plantilla debe tener una sola vez ' + marca)

@@ -12,6 +12,8 @@
 
 - **Buscar ítems.** Más de 9.000 ítems, por nombre, ID o descripción, con filtros de rareza y categoría. Cada ficha muestra cómo se consigue: crafteo, forja, tiendas, intercambios, mejoras con Kat o botín. También indica en qué se usa y cuánto cuesta fabricarlo.
 - **Elegir equipo.** Loadouts para cultivo, minería, foraging, pesca, Kuudra, eventos mitológicos, Slayers y Catacombs, ordenados según tu avance y con enlaces a las guías consultadas.
+- **Armar tus árboles.** Qué perks asignar en cada nivel de Heart of the Mountain y Heart of the Forest, en qué orden y con qué costo.
+- **Comparar minions.** Ganancia diaria estimada con los precios del Bazaar y setups recomendados.
 - **Revisar el Bazaar.** Precios de compra y venta, la diferencia entre ambos y el movimiento de los últimos 7 días.
 - **Ver perfiles.** Equipo, habilidades, accesorios, inventario y mascotas de un jugador a partir de su nickname, con su personaje en 3D.
 - **Cambiar los iconos.** Entre ellos, los de FurfSky, Hypixel Plus y SkyBlock Legacy.
@@ -31,4 +33,4 @@ La app avisa cuando hay una versión nueva y puede instalarla por ti.
 
 ## Créditos
 
-Datos de ítems de [NotEnoughUpdates-REPO](https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO), licencia MIT (`pagina/LICENCIA-NEU.txt`). Personaje en 3D con [skinview3d](https://github.com/bs-community/skinview3d), licencia MIT, y skins de [Crafthead](https://crafthead.net). Fuentes Monocraft, Jacquard 24 y VT323, licencia OFL. Iconos servidos por [SkyCrypt](https://sky.shiiyu.moe) y SkyCofl. No afiliado a Hypixel, SkyCrypt, Mojang ni Microsoft.
+Datos de ítems de [NotEnoughUpdates-REPO](https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO), licencia MIT (`pagina/LICENCIA-NEU.txt`). Datos de minions de la [wiki de Hypixel SkyBlock](https://hypixelskyblock.minecraft.wiki). Personaje en 3D con [skinview3d](https://github.com/bs-community/skinview3d), licencia MIT, y skins de [Crafthead](https://crafthead.net). Fuentes Monocraft, Jacquard 24 y VT323, licencia OFL. Iconos servidos por [SkyCrypt](https://sky.shiiyu.moe) y SkyCofl. No afiliado a Hypixel, SkyCrypt, Mojang ni Microsoft.

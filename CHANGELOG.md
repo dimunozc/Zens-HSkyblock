@@ -4,6 +4,11 @@ Anota aquí lo que vas cambiando, bajo "Sin publicar". Al publicar, esas líneas
 
 ## Sin publicar
 
+- Nueva sección Guías con los árboles Heart of the Mountain y Heart of the Forest: elige tu nivel y verás qué perks asignar, en qué orden y cuánto cuestan.
+- Ranking de minions calculado con los precios del Bazaar, con setups recomendados para empezar, ganar monedas y subir habilidades.
+- Las fichas de mascotas ahora muestran los valores de sus stats y habilidades. Puedes mover el nivel para ver cómo cambian.
+- En Perfiles, el detalle de cada mascota incluye sus stats y habilidades según su nivel.
+
 ## 1.1.0 (2026-12-29)
 
 - Nuevo estilo pixel art con marcos de cromo iridiscente.
