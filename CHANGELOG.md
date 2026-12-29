@@ -4,6 +4,8 @@ Anota aquí lo que vas cambiando, bajo "Sin publicar". Al publicar, esas líneas
 
 ## Sin publicar
 
+## 1.1.0 (2026-12-29)
+
 - Nuevo estilo pixel art con marcos de cromo iridiscente.
 - En Ajustes puedes elegir el adorno de los paneles: estrella, espada o cristales.
 - La app abre con una animación de carga y muestra al instante los últimos precios, perfiles e iconos. Solo descarga lo que venció.
