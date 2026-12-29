@@ -33,7 +33,7 @@ nav{background:#08080c;border-bottom:0;box-shadow:none}nav::after{content:"";pos
 .b{background:#1b1b27;color:#e4e7f0;border:3px solid;border-color:#5b5f8c #262842 #262842 #5b5f8c;outline:2px solid #050507}
 .b:hover{background:#262638;border-color:#a9e8ff #7a6cd0 #7a6cd0 #a9e8ff}.b:active{background:#101018}
 .b[aria-pressed=true]{color:#0a0a14;outline-color:#050507;border-color:#fff #9a8cf5 #9a8cf5 #fff;background:linear-gradient(180deg,#fff 0 30%,#d3e6ff 0 55%,#c6b8ff 0 78%,#ffc4ea 0)}
-:focus-visible,.b:focus-visible,.tec:focus-visible,#aj:focus-visible{outline:3px solid #a9e8ff}
+:focus-visible,.b:focus-visible,.tec:focus-visible,#aj:focus-visible,#act:focus-visible,#idm:focus-visible{outline:3px solid #a9e8ff}
 #q,#pfb input,.cla input{font-size:15px;background:#08080c;border:3px solid;border-color:#050507 #4b4f7a #4b4f7a #050507}
 .dd>.b[aria-expanded=true]{border-color:#a9e8ff #7a6cd0 #7a6cd0 #a9e8ff}.dd li{border-left:0}.dd li.act{background:#262638}.dd li[aria-selected=true]{background:#c6b8ff;color:#0a0a14}
 /* Casillas */

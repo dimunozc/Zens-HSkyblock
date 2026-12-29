@@ -4,6 +4,10 @@ Anota aquí lo que vas cambiando, bajo "Sin publicar". Al publicar, esas líneas
 
 ## Sin publicar
 
+- Loadouts para farmear en The End y en Crimson Isle, con sets de mago y de cuerpo a cuerpo para cada facción.
+- Un solo botón cambia entre español e inglés, con el mismo estilo que Ajustes.
+- El buscador queda centrado en la barra y el botón de actualizaciones, junto a Ajustes.
+
 ## 1.2.0 (2026-12-29)
 
 - Nueva sección Guías con los árboles Heart of the Mountain y Heart of the Forest: elige tu nivel y verás qué perks asignar, en qué orden y cuánto cuestan.

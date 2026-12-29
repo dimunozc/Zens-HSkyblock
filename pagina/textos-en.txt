@@ -5,7 +5,6 @@ Perfiles|Profiles
 Buscar ítem|Search items
 Buscar ítem en inglés|Search items
 Buscar|Search
-Idioma|Language
 Ajustes|Settings
 Pack de iconos|Icon pack
 Adorno|Ornament
@@ -534,3 +533,39 @@ poco movimiento|low volume
 Flycatcher suma 20% de velocidad, pero suele costar mucho más que las otras mejoras: déjalo para el final.|Flycatcher adds 20% speed but usually costs far more than the other upgrades: leave it for last.
 Sus stats empiezan en el nivel {0}.|Its stats start at level {0}.
 Valores sin contar el ítem de la mascota.|Values without the pet item.
+Endermen, desde Combat 12|Endermen, from Combat 12
+El set Ender sale de los propios Endermen y duplica sus stats en la isla. La Void Sword gana fuerza por cada pieza Ender que lleves. La Wolf es para subir Combat más rápido.|The Ender set drops from the Endermen themselves and doubles its stats on the island. The Void Sword gains strength for each Ender piece you wear. The Wolf is there to level Combat faster.
+Zealots con Frozen Scythe|Zealots with a Frozen Scythe
+Frozen Scythe con Heroic.|Heroic on the Frozen Scythe.
+Método barato: mata Zealots de un golpe a distancia y no necesita Crit Chance. La Enderman mejora la probabilidad de Special Zealot y la Sheep da más daño mágico. Las flechas normales no les hacen daño.|The cheap method: it one-shots Zealots from range and needs no Crit Chance. The Enderman raises your Special Zealot odds and the Sheep adds magic damage. Normal arrows do not hurt them.
+Versión melee, con más de 13.000 de daño crítico|Melee version, with over 13,000 crit damage
+Zealots rápido: Precursor Eye|Fast Zealots: Precursor Eye
+Es el método más rápido de la guía y también el más caro. Sube Zealuck al máximo en la tienda de Dragon Essence. Para los Zealot Bruisers, que tienen 65.000 de vida, la guía no da un set: usar este ahí es una sugerencia de esta página.|The fastest method in the guide, and the most expensive. Max Zealuck in the Dragon Essence shop. The guide gives no set for Zealot Bruisers, which have 65,000 health: using this one there is a suggestion from this page.
+Arcos que sí dañan a los Endermen|Bows that do hurt Endermen
+Menos respaldo: no encontré una guía actual de equipo para farmear mobs en Crimson Isle. Estos sets salen de la wiki y de hilos del foro, algunos de 2023.|Less backing: I found no current gear guide for farming mobs on the Crimson Isle. These sets come from the wiki and forum threads, some from 2023.
+Para el Magma Boss, mejor con arco|For the Magma Boss, a bow is better
+Crimson Isle como mago, desde Combat 22|Crimson Isle as a mage, from Combat 22
+Armadura Necrotic y chestplate Loving.|Necrotic armor and a Loving chestplate.
+La facción no te obliga a usar magia: solo cambia tus tiendas, misiones y reputación. Llega con 400 a 600 de Magical Power. Wise Dragon apenas alcanza aquí, así que súbela a 5 estrellas.|Your faction does not force you to use magic: it only changes your shops, quests and reputation. Arrive with 400 to 600 Magical Power. Wise Dragon is barely enough here, so take it to 5 stars.
+Botas alternativas|Alternative boots
+Mobs y mini-bosses con Midas Staff|Mobs and minibosses with a Midas Staff
+Arma Heroic y armadura Necrotic.|Heroic weapon and Necrotic armor.
+El Mage Outlaw aparece en el Courtyard, cerca de Scarleton, la base de los magos. Con 250.000 de daño ya recibes botín, y cada mini-boss da 20 de reputación al día.|The Mage Outlaw spawns in the Courtyard, near Scarleton, the mage base. Dealing 250,000 damage is enough for loot, and each miniboss gives 20 reputation a day.
+Hyperion y armadura Aurora|Hyperion and Aurora armor
+Aurora es el set de Kuudra para magos. La Hyperion hace 50% más de daño a los mobs Wither, como Bladesoul. Usar este conjunto fuera de Kuudra es una sugerencia de esta página.|Aurora is the Kuudra set for mages. The Hyperion deals 50% more damage to Wither mobs such as Bladesoul. Using this set outside Kuudra is a suggestion from this page.
+Crimson Isle cuerpo a cuerpo, desde Combat 22|Crimson Isle in melee, from Combat 22
+La facción no te obliga a pelear cuerpo a cuerpo: solo cambia tus tiendas, misiones y reputación. Llega con 400 a 600 de Magical Power. Con 9 Furballs activas el poder Itchy para tus accesorios. Con Mastiff, apunta a 300 de defensa.|Your faction does not force you into melee: it only changes your shops, quests and reputation. Arrive with 400 to 600 Magical Power. 9 Furballs unlock the Itchy power for your accessories. With Mastiff, aim for 300 defense.
+Sin Wolf Slayer 5: gana stats en la isla (sugerencia de esta página)|Without Wolf Slayer 5: it gains stats on the island (suggestion from this page)
+Mobs y mini-bosses con equipo de dungeon|Mobs and minibosses with dungeon gear
+El Barbarian Duke X aparece en The Dukedom, cerca de Dragontail, la base de los bárbaros. Con 250.000 de daño ya recibes botín, y cada mini-boss da 20 de reputación al día. La Baby Yeti es para aguantar más.|Barbarian Duke X spawns in The Dukedom, near Dragontail, the barbarian base. Dealing 250,000 damage is enough for loot, and each miniboss gives 20 reputation a day. The Baby Yeti helps you survive.
+Mejor armadura, tras completar F7|Better armor, after completing F7
+Armadura Crimson|Crimson armor
+Crimson con Ancient.|Ancient on Crimson.
+Un jugador del foro aconseja no cambiar a Crimson hasta su tier Burning: antes rinde más Necron. Las fuentes no dan un arma final para esta isla: el conjunto es una sugerencia de esta página.|One forum player advises against switching to Crimson before its Burning tier: Necron does better until then. The sources name no final weapon for this island: the full set is a suggestion from this page.
+SkyKings: XP de Combat|SkyKings: Combat XP
+Wiki: guía general|Wiki: general guide
+Wiki: facciones|Wiki: factions
+SkyKings: facción Mage|SkyKings: Mage faction
+Foro: mago (2023)|Forum: mage (2023)
+Foro: equipo para Crimson Isle (2023)|Forum: Crimson Isle gear (2023)
+Foro: Crimson Isle en early (2026)|Forum: early Crimson Isle (2026)

@@ -8,10 +8,20 @@
 
 **[Descargar la última versión](https://github.com/dimunozc/Zens-HSkyblock/releases/latest)**
 
+## Vista previa
+
+![Ficha de Hyperion con sus stats, junto a la lista de ítems recomendados](docs/items.png)
+
+| Heart of the Mountain | Minions |
+| --- | --- |
+| ![Árbol de Heart of the Mountain en nivel 7 con la ruta de perks marcada](docs/guias.png) | ![Ranking de minions por monedas al día](docs/minions.png) |
+| **Loadouts** | **Bazaar** |
+| ![Equipo recomendado para farmear Zealots en The End](docs/loadouts.png) | ![Tabla de precios del Bazaar](docs/bazaar.png) |
+
 ## Qué puedes hacer
 
 - **Buscar ítems.** Más de 9.000 ítems, por nombre, ID o descripción, con filtros de rareza y categoría. Cada ficha muestra cómo se consigue: crafteo, forja, tiendas, intercambios, mejoras con Kat o botín. También indica en qué se usa y cuánto cuesta fabricarlo.
-- **Elegir equipo.** Loadouts para cultivo, minería, foraging, pesca, Kuudra, eventos mitológicos, Slayers y Catacombs, ordenados según tu avance y con enlaces a las guías consultadas.
+- **Elegir equipo.** Loadouts para cultivo, minería, foraging, pesca, The End, Crimson Isle, Kuudra, eventos mitológicos, Slayers y Catacombs, ordenados según tu avance y con enlaces a las guías consultadas.
 - **Armar tus árboles.** Qué perks asignar en cada nivel de Heart of the Mountain y Heart of the Forest, en qué orden y con qué costo.
 - **Comparar minions.** Ganancia diaria estimada con los precios del Bazaar y setups recomendados.
 - **Revisar el Bazaar.** Precios de compra y venta, la diferencia entre ambos y el movimiento de los últimos 7 días.
