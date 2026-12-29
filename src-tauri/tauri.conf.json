@@ -71,7 +71,7 @@
   "plugins": {
     "updater": {
       "endpoints": [
-        "https://github.com/dimunozc/buscador-skyblock/releases/latest/download/latest.json"
+        "https://github.com/dimunozc/Zens-HSkyblock/releases/latest/download/latest.json"
       ],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDI5Rjk3OUREMEQ0NjYyNTIKUldSU1lrWU4zWG41S1pDWDFKRWtkdlErRHBUSEpXSG9rSFBSWUp0OGNXMWoyNWdpU0NnVTJ1cloK",
       "windows": {

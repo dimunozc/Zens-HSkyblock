@@ -17,7 +17,7 @@ try {
   url = corre('git', ['remote', 'get-url', 'origin']).trim()
 } catch {}
 const repo = url.match(/github\.com[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/)?.[1]
-if (!repo) termina('Primero conecta esta carpeta con tu repositorio de GitHub:\n  git remote add origin https://github.com/TU_USUARIO/buscador-skyblock.git')
+if (!repo) termina('Primero conecta esta carpeta con tu repositorio de GitHub:\n  git remote add origin https://github.com/TU_USUARIO/Zens-HSkyblock.git')
 
 const clave = join(homedir(), '.tauri', 'buscador-skyblock.key')
 const archivo = join(raiz, 'src-tauri', 'tauri.conf.json')

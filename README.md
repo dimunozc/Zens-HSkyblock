@@ -13,14 +13,14 @@ Descarga el instalador desde la sección **Releases**:
 
 Necesitas [Git](https://git-scm.com/) y [Node.js](https://nodejs.org/) 20 o superior. El repositorio de GitHub debe ser **público**: la app descarga las actualizaciones sin iniciar sesión.
 
-1. Crea en GitHub un repositorio vacío llamado `buscador-skyblock`.
+1. Crea en GitHub un repositorio vacío llamado `Zens-HSkyblock`.
 2. En esta carpeta:
 
    ```
    git init -b main
    git add .
    git commit -m "Primera versión"
-   git remote add origin https://github.com/TU_USUARIO/buscador-skyblock.git
+   git remote add origin https://github.com/TU_USUARIO/Zens-HSkyblock.git
    npm install
    npm run preparar
    git commit -am "Configura las actualizaciones"
