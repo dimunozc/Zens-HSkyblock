@@ -1,13 +1,43 @@
 # Zen's HSkyblock Guide
 
-En español, **Zen's Guía HSkyblock**. Aplicación de escritorio para consultar ítems, loadouts, Bazaar y perfiles de Hypixel SkyBlock. Está hecha en Rust con [Tauri 2](https://v2.tauri.app/) y se actualiza sola desde los releases de este repositorio.
+<img src="src-tauri/icons/128x128@2x.png" alt="Icono de la aplicación" width="96">
+
+**Zen's Guía HSkyblock** es una aplicación de escritorio gratuita para jugadores de Hypixel SkyBlock. Reúne en una sola ventana los ítems del juego, equipo recomendado para cada actividad, los precios del Bazaar y los perfiles de jugadores. Está en español y en inglés, para Windows y Linux.
+
+*A free desktop companion for Hypixel SkyBlock: item search, recommended loadouts, Bazaar prices and player profiles. Available in English and Spanish.*
+
+**[Descargar la última versión](https://github.com/dimunozc/Zens-HSkyblock/releases/latest)**
+
+## Qué puedes hacer
+
+- **Buscar ítems.** Más de 9.000 ítems, por nombre, ID o descripción, con filtros de rareza y categoría. Cada ficha muestra cómo se consigue: crafteo, forja, tiendas, intercambios, mejoras con Kat o botín. También indica en qué se usa y cuánto cuesta fabricarlo.
+- **Elegir equipo.** Loadouts para cultivo, minería, foraging, pesca, Kuudra, eventos mitológicos, Slayers y Catacombs, ordenados según tu avance y con enlaces a las guías consultadas.
+- **Revisar el Bazaar.** Precios de compra y venta, la diferencia entre ambos y el movimiento de los últimos 7 días.
+- **Ver perfiles.** Equipo, habilidades, accesorios, inventario y mascotas de un jugador a partir de su nickname.
+- **Cambiar los iconos.** Entre ellos, los de FurfSky, Hypixel Plus y SkyBlock Legacy.
+
+La búsqueda de ítems usa datos incluidos en la app. Los precios, los perfiles y los iconos necesitan conexión a internet.
 
 ## Instalar
 
-Descarga el instalador desde la sección **Releases**:
+Descarga el archivo para tu sistema desde [Releases](https://github.com/dimunozc/Zens-HSkyblock/releases/latest):
 
-- **Windows:** el archivo que termina en `-setup.exe`
+- **Windows:** el que termina en `-setup.exe`
 - **Linux:** `.AppImage` o `.deb`
+
+Windows puede mostrar el aviso "Windows protegió su PC", porque el instalador no tiene un certificado de firma de código. Para continuar, elige **Más información** y luego **Ejecutar de todas formas**.
+
+La app avisa cuando hay una versión nueva y puede instalarla por ti.
+
+### API key para los perfiles
+
+Para buscar perfiles necesitas una API key de Hypixel, que se crea gratis en [developer.hypixel.net](https://developer.hypixel.net). Se guarda solo en tu equipo y se envía únicamente a `api.hypixel.net`. El resto de la app funciona sin ella.
+
+---
+
+# Desarrollo
+
+Hecha en Rust con [Tauri 2](https://v2.tauri.app/). Se actualiza desde los releases de este repositorio.
 
 ## Configurar el proyecto (una sola vez)
 
