@@ -49,7 +49,7 @@ nav .izq{display:flex;align-items:center;gap:6px}nav .izq>.logo{width:48px;heigh
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #q{width:100%;height:46px;padding:0 14px;font-size:16px}#q::placeholder{color:#b5b5b5;opacity:1}
 #q{background:#07070f;color:#fff;color-scheme:dark;border:3px solid;border-color:#06060f #4b3d8c #4b3d8c #06060f;border-radius:0}
-.der{position:relative;display:flex;align-items:center;gap:6px}#act{margin-right:-6px!important}.tec,#aj,#act,#idm{padding:4px;background:none;border:0;outline-offset:0;line-height:0;outline:0;min-height:44px;min-width:44px;margin:0}.tec:hover,#aj:hover,#act:hover,#idm:hover{background:none;filter:brightness(1.18)}.tec:active,#aj:active,#act:active,#idm:active{background:none;transform:translateY(2px)}.tec:focus-visible,#aj:focus-visible,#act:focus-visible,#idm:focus-visible{outline:3px solid #f0c258}.tec:disabled{opacity:.45;filter:none;cursor:default}#aj .kt,#act .kt,#idm .kt{width:45px;height:51px;margin:0}
+.der{position:relative;display:flex;align-items:center;gap:6px}#act{margin-right:-10px!important}/* Misma tecla en relieve que Ajustes, pero ancha y con texto */#idm span{display:grid;place-items:center;box-sizing:border-box;width:82px;height:33px;margin:3px 3px 9px;font-size:12px;line-height:1;color:#eef0f5;background:#1d1d28;border:3px solid;border-color:#fff #a9b4e8 #a9b4e8 #fff;box-shadow:inset 3px 3px #0a0a10,0 3px #50557e,0 6px #2c2f48,0 9px #000,0 -3px #000,-3px 0 #000,3px 0 #000,-3px 6px #000,3px 6px #000}.tec,#aj,#act,#idm{padding:4px;background:none;border:0;outline-offset:0;line-height:0;outline:0;min-height:44px;min-width:44px;margin:0}.tec:hover,#aj:hover,#act:hover,#idm:hover{background:none;filter:brightness(1.18)}.tec:active,#aj:active,#act:active,#idm:active{background:none;transform:translateY(2px)}.tec:focus-visible,#aj:focus-visible,#act:focus-visible,#idm:focus-visible{outline:3px solid #f0c258}.tec:disabled{opacity:.45;filter:none;cursor:default}#aj .kt,#act .kt{width:45px;height:51px;margin:0}
 .kt{width:30px;height:34px;flex:none;margin:-4px 0}.tec .kt{width:45px;height:51px;margin:0}#ref,#lim,#vol,nav .izq .b,#lo .b{display:inline-flex;align-items:center;gap:8px}#ref .kt,#lim .kt,#vol .kt{margin:-4px 0}.bus{display:flex;align-items:center;gap:8px;justify-self:center;width:min(100%,520px)}.bus #q{flex:1}.av{display:flex;gap:12px;align-items:center}.av .kt{margin:0}
 #menu{position:absolute;right:0;top:calc(100% + 14px);width:min(270px,calc(100vw - 28px));margin:0}#menu p{margin:0 0 8px;color:var(--oro);font:400 16px/1.3 Monocraft,sans-serif}#menu .b{display:block;width:calc(100% - 4px);text-align:left;margin-bottom:6px}
 .opt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
@@ -85,7 +85,7 @@ main{padding-top:18px!important}
 @keyframes salta{40%{transform:translateY(-4px)}70%{transform:translateY(1px)}}
 .cab .ic img,.ver .ic img{animation:item 2.4s steps(8) infinite}
 .cab .ic::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.42;background:repeating-linear-gradient(115deg,transparent 0 34px,#6a2bd6 46px,#b56bff 52px,#6a2bd6 58px,transparent 70px 96px) 0 0/192px 100%;animation:brillo 5s linear infinite}
-@media(hover:hover){.it:hover .ic,.car:hover .ic,.ln:hover>.ic,.cof button.ic:hover,.b:hover>.kt,.tec:hover .kt,#aj:hover .kt,#act:hover .kt,#idm:hover .kt{animation:salta .3s steps(5)}}
+@media(hover:hover){.it:hover .ic,.car:hover .ic,.ln:hover>.ic,.cof button.ic:hover,.b:hover>.kt,.tec:hover .kt,#aj:hover .kt,#act:hover .kt,#idm:hover span{animation:salta .3s steps(5)}}
 .brr span{animation:sube .7s steps(14)}#dg[open]{animation:abre .16s steps(4)}
 .quieto *,.quieto *::before,.quieto *::after{animation:none!important}
 </style>
@@ -214,7 +214,7 @@ main{padding:12px 12px 0!important}footer{padding:0 14px 24px}.inv{padding:16px 
 .acc .b,.pr .b{flex:1 1 auto;justify-content:center}.pr{width:100%}.pis{font-size:14px}.pis th,.pis td{padding:7px 6px}.sts{grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr))}
 .car{padding:12px 6px}.car .ic{width:58px;height:58px}.pag .b{min-width:42px;padding:7px 8px}
 }
-@media(max-width:400px){nav .fila{padding:10px 10px}#lo .fil .b{font-size:14px;gap:6px;padding:7px 5px}nav .izq .b{font-size:14px;padding:7px 1px;margin:2px 1px}.pft{gap:8px 12px}.pft h2{font-size:18px!important}.pre strong{font-size:17px}#pfb{gap:4px}}@media(max-width:480px){.der,.bus{gap:0}#act{margin-right:0!important}.bus .tec,#aj,#act,#idm{min-width:40px;padding:2px}.bus .tec .kt,#aj .kt,#act .kt,#idm .kt{width:36px;height:41px}nav #q{padding:0 8px;font-size:14px}}
+@media(max-width:400px){nav .fila{padding:10px 10px}#lo .fil .b{font-size:14px;gap:6px;padding:7px 5px}nav .izq .b{font-size:14px;padding:7px 1px;margin:2px 1px}.pft{gap:8px 12px}.pft h2{font-size:18px!important}.pre strong{font-size:17px}#pfb{gap:4px}}@media(max-width:480px){.der,.bus{gap:0}#act{margin-right:0!important}.bus .tec,#aj,#act,#idm{min-width:40px;padding:2px}.bus .tec .kt,#aj .kt,#act .kt{width:36px;height:41px}#idm span{width:66px;height:26px;margin:3px 3px 7px;font-size:10px;border-width:2px;box-shadow:inset 2px 2px #0a0a10,0 2px #50557e,0 4px #2c2f48,0 6px #000,0 -2px #000,-2px 0 #000,2px 0 #000,-2px 4px #000,2px 4px #000}nav #q{padding:0 8px;font-size:14px}}
 </style>
 <footer class="wrap">Datos de ítems: NotEnoughUpdates-REPO (licencia MIT), copia del 27 de diciembre de 2026. Precios: API pública de Hypixel. Iconos: datos de <a href="https://sky.shiiyu.moe" target="_blank" rel="noopener">SkyCrypt</a>, con respaldo de SkyCofl. Packs: <a href="https://modrinth.com/resourcepack/furfsky-reborn" target="_blank" rel="noopener">FurfSky Reborn</a>, de FurfSky Team; Hypixel Plus, de ic22487; SkyBlock Legacy, de nightlibra. Página no afiliada a Hypixel, SkyCrypt, Mojang ni Microsoft, ni respaldada por ellos.</footer>
 <style>
@@ -279,8 +279,6 @@ RAR.forEach((r,i)=>items.some(x=>x.r===i)&&$('rar').add(new Option(r,i)));
 // Todos los iconos son teclas en relieve de 15x17. H brillo, L borde, D sombra del hueco, R hueco, C canto, B base, G símbolo
 const GL={ojo:'......... ..GGGGG.. .GG...GG. GG..G..GG G..GGG..G GG..G..GG .GG...GG. ..GGGGG.. .........',
 volcan:'...G.G... ....G.... ..G.G.G.. ...GGG... ..GG.GG.. ..GGGGG.. .GGG.GGG. .GGGGGGG. GGGGGGGGG',
-es:'......... GGGG..GGG G....G... G....G... GGG...GG. G.......G G.......G GGGG.GGG. .........',
-en:'......... GGGG.G..G G....GG.G G....GG.G GGG..G.GG G....G.GG G....G..G GGGG.G..G .........',
 ok:'......... .......GG ......GGG GG...GGG. GGG.GGG.. .GGGGG... ..GGG.... ...G..... .........',
 no:'GG.....GG GGG...GGG .GGG.GGG. ..GGGGG.. ...GGG... ..GGGGG.. .GGG.GGG. GGG...GGG GG.....GG',
 ajustes:'...GGG... .G.GGG.G. .GGGGGGG. GGG...GGG GGG...GGG GGG...GGG .GGGGGGG. .G.GGG.G. ...GGG...',
@@ -900,7 +898,7 @@ function idioma(l,ini){lang=l;document.documentElement.lang=l;document.title=T("
  for(const[n,k,o]of EST){const t=o.trim(),v=o.replace(t,()=>T(t));if(k)n.setAttribute(k,v);else n.data=v}
  for(const i of['cat','bcat'])for(const o of $(i).options)if(o.value)o.text=T(o.value);
  // El botón muestra el idioma actual y al pulsarlo pasa al otro
- const ot=l==='es'?'Switch to English':'Cambiar a español';$('idm').innerHTML=tecla('gris',l);$('idm').title=ot;$('idm').setAttribute('aria-label',ot);
+ const ot=l==='es'?'Switch to English':'Cambiar a español';$('idm').innerHTML=`<span>${l==='es'?'Español':'English'}</span>`;$('idm').title=ot;$('idm').setAttribute('aria-label',ot);
  for(const i of['rar','cat','bcat'])$(i).dispatchEvent(new Event('sync'));
  if(ini)return;try{localStorage.sblang=l}catch{}find();if(cur)show(cur);estado(...es0);pks();app();vista(vis)}
 $('idm').addEventListener('click',()=>idioma(lang==='es'?'en':'es'));
