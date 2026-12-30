@@ -3,5 +3,8 @@
   "identifier": "default",
   "description": "Permisos de la ventana principal",
   "windows": ["main"],
-  "permissions": ["core:default", "core:window:allow-set-title", "opener:default"]
+  "permissions": [
+    "core:window:allow-set-title",
+    { "identifier": "opener:allow-open-url", "allow": [{ "url": "https://*" }] }
+  ]
 }

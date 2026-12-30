@@ -1,0 +1,14 @@
+{
+  "name": "zens-hskyblock-servidor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "probar": "node probar.mjs",
+    "entrar": "wrangler login",
+    "key": "wrangler secret put HYPIXEL_KEY",
+    "desplegar": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

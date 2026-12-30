@@ -5,3 +5,5 @@ src-tauri/gen/
 *.key
 *.key.pub
 .env
+.wrangler/
+.dev.vars*

@@ -9,6 +9,7 @@
     "instalador": "tauri build",
     "preparar": "node scripts/preparar.mjs",
     "publicar": "node scripts/publicar.mjs",
+    "proteger-clave": "node scripts/proteger-clave.mjs",
     "tauri": "tauri"
   },
   "devDependencies": {

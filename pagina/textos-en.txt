@@ -322,11 +322,6 @@ Precios del Bazaar de las {0}|Bazaar prices from {0}
 No se pudo actualizar. Se muestran los precios guardados: {0}|Could not refresh. Showing saved prices: {0}
 Monedas|Coins
 Ver un ejemplo|See an example
-Conecta tu API key de Hypixel|Connect your Hypixel API key
-Hypixel la pide para entregar perfiles. Se crea gratis en {0}. Se guarda solo en este equipo y viaja solo a api.hypixel.net.|Hypixel requires it to serve profiles. You can create one for free at {0}. It is stored only on this computer and sent only to api.hypixel.net.
-Guardar key|Save key
-Borrar key|Delete key
-Tu API key está guardada en este equipo|Your API key is saved on this computer
 Buscando a {0}|Looking up {0}
 Escribe un nickname para ver su equipo, habilidades, accesorios, inventario y mascotas. No hace falta iniciar sesión.|Type a nickname to see their gear, skills, accessories, inventory and pets. No sign-in needed.
 Jugador_Ejemplo|Sample_Player
@@ -380,13 +375,7 @@ Ver ficha del ítem|See item details
 El jugador tiene oculto este apartado. Se activa en el juego, en SkyBlock Menu, Settings, API Settings.|The player keeps this section hidden. It can be enabled in game, under SkyBlock Menu, Settings, API Settings.
 No existe una cuenta de Minecraft con ese nickname. Revisa cómo se escribe.|There is no Minecraft account with that nickname. Check the spelling.
 Esta cuenta existe, pero no tiene perfiles de SkyBlock.|This account exists, but it has no SkyBlock profiles.
-Se alcanzó el límite de consultas de Hypixel. Espera un minuto y vuelve a buscar.|The Hypixel request limit was reached. Wait a minute and search again.
-Hypixel rechazó la API key. Puede haber vencido: genera una nueva en el panel de Hypixel.|Hypixel rejected the API key. It may have expired: create a new one in the Hypixel dashboard.
-Falta la API key en el servidor. Ponla en perfiles-config.php.|The API key is missing on the server. Add it to perfiles-config.php.
 No se pudo conectar. Revisa tu internet y vuelve a intentar.|Could not connect. Check your internet and try again.
-Este sitio no encontró perfiles.php. Súbelo a la misma carpeta que esta página.|This site could not find perfiles.php. Upload it to the same folder as this page.
-En la vista previa de Claude las conexiones externas están bloqueadas, así que aquí solo funciona el perfil de ejemplo.|External connections are blocked in Claude's preview, so only the sample profile works here.
-Para buscar jugadores reales falta tu API key de Hypixel. Pégala arriba.|To look up real players, your Hypixel API key is missing. Paste it above.
 Un nickname tiene entre 1 y 16 letras, números o guiones bajos.|A nickname has 1 to 16 letters, numbers or underscores.
 Animaciones|Animations
 Aplicación|App
@@ -569,3 +558,7 @@ SkyKings: facción Mage|SkyKings: Mage faction
 Foro: mago (2023)|Forum: mage (2023)
 Foro: equipo para Crimson Isle (2023)|Forum: Crimson Isle gear (2023)
 Foro: Crimson Isle en early (2026)|Forum: early Crimson Isle (2026)
+Datos de Hypixel obtenidos: {0} (se pueden renovar después de 4 horas)|Hypixel data fetched: {0} (it can be refreshed after 4 hours)
+Hay demasiadas consultas en este momento. Espera un minuto y vuelve a buscar.|There are too many requests right now. Wait a minute and search again.
+El servidor de perfiles tiene un problema con su key de Hypixel. Vuelve a intentar más tarde.|The profile server has a problem with its Hypixel key. Try again later.
+La búsqueda de perfiles todavía no está disponible. Mientras tanto, puedes ver un ejemplo.|Profile lookup is not available yet. In the meantime, you can see an example.

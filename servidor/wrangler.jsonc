@@ -1,0 +1,43 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "zens-hskyblock",
+	"main": "index.js",
+	// Al agregar un dominio propio, esta dirección debe seguir activa: la usan las versiones ya instaladas
+	"workers_dev": true,
+	"compatibility_date": "2026-12-29",
+	// Sin id: Cloudflare crea el espacio en el primer despliegue
+	"kv_namespaces": [
+		{
+			"binding": "PERFILES",
+			"id": "665b8cfdce514adba6615a836491dc88"
+		}
+	],
+	"ratelimits": [
+		{
+			"name": "LIMITE",
+			"namespace_id": "4101",
+			"simple": {
+				"limit": 10,
+				"period": 60
+			}
+		},
+		{
+			"name": "LIMITE_HYPIXEL",
+			"namespace_id": "4102",
+			"simple": {
+				"limit": 60,
+				"period": 60
+			}
+		}
+	],
+	// Solo errores: el registro de cada consulta dejaría un historial de los jugadores buscados
+	"observability": {
+		"enabled": true,
+		"logs": {
+			"invocation_logs": false
+		},
+		"traces": {
+			"enabled": false
+		}
+	}
+}

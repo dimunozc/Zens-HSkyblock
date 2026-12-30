@@ -4,6 +4,12 @@ Anota aquí lo que vas cambiando, bajo "Sin publicar". Al publicar, esas líneas
 
 ## Sin publicar
 
+- Los perfiles se guardan 4 horas antes de volver a consultarlos, como pide Hypixel, y se muestra cuándo se obtuvieron.
+- Ya no hace falta tu propia API key para ver perfiles: la búsqueda pasa por el servidor de la app, y la key que tenías guardada se borra de tu equipo.
+- La app usa menos memoria: libera el personaje 3D al salir de Perfiles y no guarda datos repetidos.
+- Seguridad: la app solo puede abrir enlaces https y cargar imágenes de sus fuentes de iconos.
+- Seguridad: se corrigieron dos fallas en librerías que usa la versión de Linux.
+
 ## 1.3.1 (2026-12-29)
 
 - El botón de idioma ahora dice Español o English, y los de actualizaciones y Ajustes quedan más juntos.

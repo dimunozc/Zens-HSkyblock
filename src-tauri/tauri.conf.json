@@ -27,10 +27,11 @@
         "script-src": "'self'",
         "style-src": "'self' 'unsafe-inline'",
         "font-src": "'self'",
-        "img-src": "'self' data: blob: https:",
-        "connect-src": "ipc: http://ipc.localhost https://api.hypixel.net https://playerdb.co https://sky.shiiyu.moe https://sky.coflnet.com https://crafthead.net",
+        "img-src": "'self' data: blob: https://sky.shiiyu.moe https://*.shiiyu.moe https://sky.coflnet.com https://crafthead.net",
+        "connect-src": "ipc: http://ipc.localhost https://api.hypixel.net https://zens-hskyblock.diegoamc2001.workers.dev https://playerdb.co https://sky.shiiyu.moe https://sky.coflnet.com https://crafthead.net",
         "object-src": "'none'",
-        "base-uri": "'none'"
+        "base-uri": "'none'",
+        "form-action": "'none'"
       },
       "dangerousDisableAssetCspModification": [
         "style-src"

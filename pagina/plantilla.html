@@ -220,7 +220,9 @@ main{padding:12px 12px 0!important}footer{padding:0 14px 24px}.inv{padding:16px 
 <style>
 /*TEMA*/</style><script type="application/json" id="datos">/*DATOS*/</script>
 <script>{
-const $=i=>document.getElementById(i),D=JSON.parse($('datos').textContent);
+const $=i=>document.getElementById(i);
+// El texto de los datos ocupa varios MB y se usa una sola vez: se quita de la página al leerlo
+let D=JSON.parse($('datos').textContent);$('datos').remove();
 const RAR=['Common','Uncommon','Rare','Epic','Legendary','Mythic','Divine','Special','Very Special','Ultimate','Supreme','Admin'];
 const RC=['#fff','#5f5','#7c8cff','#d65cff','#fa0','#f5f','#5ff','#ff6b6b','#ff6b6b','#ff6b6b','#ff6b6b','#ff6b6b'];
 // Los azules y morados oscuros de Minecraft se aclaran para leerse sobre el fondo
@@ -272,8 +274,9 @@ const dur=s=>s<60?s+' s':s<3600?fmt(s/60)+' min':s<86400?fmt(s/3600)+' h':fmt(s/
 const slug=i=>i.replace(/-/g,'--').replace(/[^A-Za-z0-9]/g,'-');
 const items=D.items.map(a=>({id:a[0],name:a[1],lore:a[2],r:a[3],cat:a[4],tex:a[5],url:a[6],bz:a[7]||a[0].replace(/-(\d+)$/,':$1'),pos:a[8],mat:a[9],p:plain(a[1]).replace('[Lvl {LVL}] ',''),out:[],use:[],own:[]}));
 const by=new Map(items.map(x=>[x.id,x])),bs=new Map(items.map(x=>[slug(x.id),x]));
-for(const x of items){x.s=(x.p+' '+x.id.replace(/[_;-]/g,' ')+' '+x.id).toLowerCase();x.l=plain(x.lore).toLowerCase()}
+for(const x of items){x.s=(x.p+' '+x.id.replace(/[_;-]/g,' ')+' '+x.id).toLowerCase()}
 for(const r of D.recipes){new Set(r.o.map(a=>a[0])).forEach(i=>by.get(i)?.out.push(r));new Set(r.i.map(a=>a[0])).forEach(i=>by.get(i)?.use.push(r));if(!r.o.some(a=>a[0]===r.s))by.get(r.s)?.own.push(r)}
+D=null;
 RAR.forEach((r,i)=>items.some(x=>x.r===i)&&$('rar').add(new Option(r,i)));
 [...new Set(items.map(x=>x.cat))].sort((a,b)=>a.localeCompare(b,'es')).forEach(c=>$('cat').add(new Option(c,c)));
 // Todos los iconos son teclas en relieve de 15x17. H brillo, L borde, D sombra del hueco, R hueco, C canto, B base, G símbolo
@@ -356,10 +359,12 @@ const resuelve=(x,p)=>{const k=p+'|'+sid(x);if(k in mem)return Promise.resolve(m
 // Cada icono se guarda con la imagen que funcionó: 30 días si vino de la primera fuente y 1 si fue de una de respaldo.
 // Vencido, se pide de nuevo y el guardado queda como última opción
 const fotos=new Map(),enCurso=new Set();
-const guardado=async k=>{if(!fotos.has(k)){const g=await saca('i|'+k);if(!fotos.has(k)&&g?.b)fotos.set(k,{v:g.v,u:URL.createObjectURL(g.b)})}return fotos.get(k)};
+// En memoria quedan los últimos 300 iconos; el resto sigue en disco
+const olvida=k=>{const f=fotos.get(k);if(f){URL.revokeObjectURL(f.u);fotos.delete(k)}};
+const guardado=async k=>{if(!fotos.has(k)){const g=await saca('i|'+k);if(!fotos.has(k)&&g?.b){fotos.set(k,{v:g.v,u:URL.createObjectURL(g.b)});if(fotos.size>300)olvida(fotos.keys().next().value)}}return fotos.get(k)};
 const ponG=(m,k,U,g)=>{m.dataset.k=k;m.dataset.p=U[0];pon(m,g?[...U,g.u]:U)};
 document.addEventListener('load',e=>{const m=e.target,k=m.dataset?.k,u=m.src;if(!k||!u.startsWith('https:')||enCurso.has(k))return;enCurso.add(k);
- fetch(u,{cache:'force-cache',referrerPolicy:'no-referrer'}).then(async r=>{const b=await r.blob();if(!r.ok||!b.type.startsWith('image/'))return;const v=Date.now()+(u===m.dataset.p?2592e6:864e5);await mete('i|'+k,{v,b});fotos.set(k,{v,u:URL.createObjectURL(b)})}).catch(()=>{}).finally(()=>enCurso.delete(k))},true);
+ fetch(u,{cache:'force-cache',referrerPolicy:'no-referrer'}).then(async r=>{const b=await r.blob();if(!r.ok||!b.type.startsWith('image/'))return;const v=Date.now()+(u===m.dataset.p?2592e6:864e5);await mete('i|'+k,{v,b});olvida(k)}).catch(()=>{}).finally(()=>enCurso.delete(k))},true);
 const pon=(m,U)=>{m.dataset.alt=U.slice(1).join(' ');m.src=U[0]};
 const ojo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ojo.unobserve(e.target);const m=e.target,h=m.dataset.h,x=by.get(m.dataset.i),p=$('pack').value,k=h?'h|'+h:(nores(x)?'':p)+'|'+x.id,sirve=()=>m.isConnected&&(h||$('pack').value===p);
  guardado(k).then(async g=>{if(!sirve())return;if(g?.v>Date.now())return pon(m,[g.u]);if(h)return ponG(m,k,[SC+'head/'+h,cubo(h)],g);if(nores(x))return ponG(m,k,urls(x),g);
@@ -386,7 +391,7 @@ function find(){
 const sub=x=>(RAR[x.r]?RAR[x.r]+', ':'')+T(x.cat).toLowerCase().replace('npc','NPC');
 function catalogo(){
  const w=pal(),r=$('rar').value,c=$('cat').value,L=$('lore').checked,f=$('rec').checked;
- const l=rank(items.filter(x=>(r===''||x.r===+r)&&(!c||x.cat===c)&&(!f||x.out.some(o=>o.t==='crafting'||o.t==='forge'))&&w.every(t=>x.s.includes(t)||L&&x.l.includes(t))),w);
+ const l=rank(items.filter(x=>(r===''||x.r===+r)&&(!c||x.cat===c)&&(!f||x.out.some(o=>o.t==='crafting'||o.t==='forge'))&&w.every(t=>x.s.includes(t)||L&&plain(x.lore).toLowerCase().includes(t))),w);
  const N=Math.max(1,Math.ceil(l.length/POR));pg=Math.min(Math.max(1,pg),N);const i=(pg-1)*POR,v=l.slice(i,i+POR);
  $('cn').textContent=l.length?T('{0} a {1} de {2} ítems',fmt(i+1),fmt(i+v.length),fmt(l.length))+(w.length?T(' para "{0}"',$('q').value.trim()):''):T('Nada coincide. Quita algún filtro o prueba con menos palabras.');
  $('lim').hidden=!(r||c||L||f);
@@ -572,7 +577,7 @@ const bt=(k,v,t,on)=>`<button type="button" class="b" data-lo="${k}:${v}" aria-p
 function pinta(){const d=el.a==='dungeon',sl=el.a==='slayer',cr=el.a==='crimson',L=d?null:sl?SL[el.b]:cr?CI[el.g]:LO[el.a],S=d?[dun(el.c,el.f)]:L[el.s].map(o=>L.low?{...o,low:L.low}:o),fu=d?S[0].f:L.f;
  $('lo').innerHTML=`<div class="inv">${Object.entries(AC).map(([g,l])=>`<div class="fil"><div><small class="gru">${T(g)}</small>${Object.entries(l).map(([k,n])=>bt('a',k,T(n),el.a===k)).join('')}</div></div>`).join('')}<div class="fil tabs sub">${d?`<div>${Object.entries(CL).map(([k,n])=>bt('c',k,n,el.c===k)).join('')}</div><div>${[['Early',[1,2,3]],['Mid',[4,5,6]],['Late',[7,8]]].map(([n,l])=>`<div style="display:flex;align-items:center;flex-wrap:wrap;margin-right:12px"><small>${n}</small>${l.map(f=>bt('f',f,f===8?'Master':'F'+f,el.f===f)).join('')}</div>`).join('')}</div>`:`${sl?`<div>${Object.entries(SL).map(([k,o])=>bt('b',k,o.n,el.b===k)).join('')}</div>`:cr?`<div>${Object.entries(CI).map(([k,o])=>bt('g',k,o.n,el.g===k)).join('')}</div>`:''}<div>${Object.entries(ET).map(([k,n])=>bt('s',k,n,el.s===k)).join('')}</div>`}</div></div>${S.map(carta).join('')}<p class="fue" style="color:inherit">${T(cr||el.a==='end'?'Guías consultadas el 29 de diciembre de 2026: ':'Guías consultadas el 27 de diciembre de 2026: ')}${fu.map(k=>`<a href="${F[k][1]}" target="_blank" rel="noopener">${esc(T(F[k][0]))}</a>`).join(', ')}${T('. Los requisitos salen de la descripción de cada ítem. El meta cambia con cada actualización.')}</p>`}
 let vis=0;
-function vista(n){vis=n;['vis','lo','bv','ca','pf','gu'].forEach((c,i)=>$(c).hidden=i!==n);['vi','vl','vb','vp','vg'].forEach((t,i)=>$(t).setAttribute('aria-pressed',i===(n===3?0:n>3?n-1:n)));if(n===3)catalogo();if(n===1)pinta();if(n===2)tabla();if(n===4)perfiles();if(n===5)guias()}
+function vista(n){vis=n;if(n!==4)suelta();['vis','lo','bv','ca','pf','gu'].forEach((c,i)=>$(c).hidden=i!==n);['vi','vl','vb','vp','vg'].forEach((t,i)=>$(t).setAttribute('aria-pressed',i===(n===3?0:n>3?n-1:n)));if(n===3)catalogo();if(n===1)pinta();if(n===2)tabla();if(n===4)perfiles();if(n===5)guias()}
 // ---------- Bazaar ----------
 const BC=[['n','Ítem'],['b','Comprar ya'],['s','Vender ya'],['d','Diferencia','x'],['p','%','x'],['cv','Comprados 7 días','x'],['vv','Vendidos 7 días','x']];
 let bo=['cv',-1],bn=60,bf=[];
@@ -606,12 +611,14 @@ function selector(id){const S=$(id),d=document.createElement('div');d.className=
 {const v=new Set(),sum=(act,et,os)=>{for(const o of os)for(const [k,l] of Object.entries({a:o.a,e:o.e,w:o.w,p:o.p,x:o.x,m:(o.mej||[]).flatMap(m=>m[1])}))for(const i of l||[]){const x=by.get(i),c=act+et+i;if(!x||v.has(c))continue;v.add(c);x.pop=(x.pop||0)+{early:1,mid:2,late:3}[et]*(k==='w'||k==='p'?2:k==='m'?.7:1)}};
  for(const [k,L] of [...Object.entries(LO),...Object.entries(SL),...Object.entries(CI)])for(const e in ET)sum(k,e,L[e]);for(const c in CL)for(const f of PI)sum(c,f<4?'early':f<7?'mid':'late',[dun(c,f)])}
 // ---------- Perfiles ----------
-// En un sitio web responde perfiles.php, que guarda la key de Hypixel en el servidor. Abierta como archivo, la página usa la key de su dueño
+// Los perfiles pasan por un servidor propio (carpeta servidor), que guarda la key de Hypixel. Aquí va su dirección, sin / al final
+const SERVIDOR='https://zens-hskyblock.diegoamc2001.workers.dev';
 const NV={"xp":[50,125,200,300,500,750,1000,1500,2000,3500,5000,7500,10000,15000,20000,30000,50000,75000,100000,200000,300000,400000,500000,600000,700000,800000,900000,1000000,1100000,1200000,1300000,1400000,1500000,1600000,1700000,1800000,1900000,2000000,2100000,2200000,2300000,2400000,2500000,2600000,2750000,2900000,3100000,3400000,3700000,4000000,4300000,4600000,4900000,5200000,5500000,5800000,6100000,6400000,6700000,7000000],"runa":[50,100,125,160,200,250,315,400,500,625,785,1000,1250,1600,2000,2465,3125,4000,5000,6200,7800,9800,12200,15300,19050],"social":[50,100,150,250,500,750,1000,1250,1500,2000,2500,3000,3750,4500,6000,8000,10000,12500,15000,20000,25000,30000,35000,40000,50000],"cata":[50,75,110,160,230,330,470,670,950,1340,1890,2665,3760,5260,7380,10300,14400,20000,27600,38000,52500,71500,97000,132000,180000,243000,328000,445000,600000,800000,1065000,1410000,1900000,2500000,3300000,4300000,5600000,7200000,9200000,12000000,15000000,19000000,24000000,30000000,38000000,48000000,60000000,75000000,93000000,116250000],"hotm":[0,3000,9000,25000,60000,100000,150000,210000,290000,400000],"hotf":[0,3000,9000,25000,60000,100000,150000,200000],"slayer":{"zombie":[5,15,200,1000,5000,20000,100000,400000,1000000],"spider":[5,15,200,1000,5000,20000,100000,400000,1000000],"wolf":[10,30,250,1500,5000,20000,100000,400000,1000000],"enderman":[10,30,250,1500,5000,20000,100000,400000,1000000],"blaze":[10,30,250,1500,5000,20000,100000,400000,1000000],"vampire":[20,75,240,840,2400]},"pet":[100,110,120,130,145,160,175,190,210,230,250,275,300,330,360,400,440,490,540,600,660,730,800,880,960,1050,1150,1260,1380,1510,1650,1800,1960,2130,2310,2500,2700,2920,3160,3420,3700,4000,4350,4750,5200,5700,6300,7000,7800,8700,9700,10800,12000,13300,14700,16200,17800,19500,21300,23200,25200,27400,29800,32400,35200,38200,41400,44800,48400,52200,56200,60400,64800,69400,74200,79200,84700,90700,97200,104200,111700,119700,128200,137200,146700,156700,167700,179700,192700,206700,221700,237700,254700,272700,291700,311700,333700,357700,383700,411700,441700,476700,516700,561700,611700,666700,726700,791700,861700,936700,1016700,1101700,1191700,1286700,1386700,1496700,1616700,1746700,1886700],"poff":{"COMMON":0,"UNCOMMON":6,"RARE":11,"EPIC":16,"LEGENDARY":20,"MYTHIC":20,"SPECIAL":20,"VERY_SPECIAL":20},"pcus":{"GOLDEN_DRAGON":{"type":1,"pet_levels":[1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700],"max_level":200},"JADE_DRAGON":{"type":1,"pet_levels":[1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700],"max_level":200},"ROSE_DRAGON":{"type":1,"pet_levels":[1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700,1886700],"max_level":200},"BINGO":{"rarity_offset":{"COMMON":0,"UNCOMMON":0,"RARE":0,"EPIC":0,"LEGENDARY":0}},"REINDEER":{"xp_multiplier":2}}};
-const APP='__TAURI__' in window,SUELTA=APP||location.protocol==='file:';
-const LOCAL=SUELTA||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const APP='__TAURI__' in window;
 const lee=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},pone=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage[k]=JSON.stringify(v)}catch{}};
 let pf=null,pfA=null,pi=0,pt='hab',pe='',pn='',IT=[],pseq=0;const pcache=new Map();
+// Un perfil abierto pesa bastante: en memoria quedan los 3 últimos y el resto se lee del disco
+const recuerda=(k,g)=>{pcache.delete(k);pcache.set(k,g);if(pcache.size>3)pcache.delete(pcache.keys().next().value)};
 const nbt=b=>{const v=new DataView(b.buffer,b.byteOffset,b.byteLength),d=new TextDecoder;let p=0;
  const s=()=>{const n=v.getUint16(p);p+=2+n;return d.decode(b.subarray(p-n,p))},i4=()=>{p+=4;return v.getInt32(p-4)};
  const r=t=>{switch(t){case 1:return v.getInt8(p++);case 2:p+=2;return v.getInt16(p-2);case 3:return i4();case 4:p+=8;return Number(v.getBigInt64(p-8));case 5:p+=4;return v.getFloat32(p-4);case 6:p+=8;return v.getFloat64(p-8);
@@ -654,22 +661,23 @@ async function prepara(p){if(p.L)return p.L;const m=p.member,I=m.inventory||{},B
  o.sets=[];const A=m.loadout?.armor||{},Q=m.loadout?.equipment||{};
  for(const [S,K,t] of [[A,['HELMET','CHESTPLATE','LEGGINGS','BOOTS'],'Armadura {0}'],[Q,[1,2,3,4].map(n=>'EQUIPMENT_SLOT_'+n),'Equipamiento {0}']])for(const k of Object.keys(S).filter(k=>/^\d+$/.test(k)).sort((x,y)=>x-y)){const l=await Promise.all(K.map(async c=>(await inv(S[k]?.[c]))?.[0]||null));if(lleno(l).length)o.sets.push([t,k,l])}
  o.pets=(m.pets_data?.pets||[]).map(mascota).sort((x,y)=>!!y.active-!!x.active||y.r-x.r||y.exp-x.exp);p.lg=lang;return p.L=o}
-const ERR={no_existe:'No existe una cuenta de Minecraft con ese nickname. Revisa cómo se escribe.',sin_perfiles:'Esta cuenta existe, pero no tiene perfiles de SkyBlock.',limite:'Se alcanzó el límite de consultas de Hypixel. Espera un minuto y vuelve a buscar.',key:'Hypixel rechazó la API key. Puede haber vencido: genera una nueva en el panel de Hypixel.',config:'Falta la API key en el servidor. Ponla en perfiles-config.php.',red:'No se pudo conectar. Revisa tu internet y vuelve a intentar.',sinphp:'Este sitio no encontró perfiles.php. Súbelo a la misma carpeta que esta página.',vista:'En la vista previa de Claude las conexiones externas están bloqueadas, así que aquí solo funciona el perfil de ejemplo.',usakey:'Para buscar jugadores reales falta tu API key de Hypixel. Pégala arriba.',nick:'Un nickname tiene entre 1 y 16 letras, números o guiones bajos.'};
+const ERR={no_existe:'No existe una cuenta de Minecraft con ese nickname. Revisa cómo se escribe.',sin_perfiles:'Esta cuenta existe, pero no tiene perfiles de SkyBlock.',limite:'Hay demasiadas consultas en este momento. Espera un minuto y vuelve a buscar.',key:'El servidor de perfiles tiene un problema con su key de Hypixel. Vuelve a intentar más tarde.',red:'No se pudo conectar. Revisa tu internet y vuelve a intentar.',servidor:'La búsqueda de perfiles todavía no está disponible. Mientras tanto, puedes ver un ejemplo.',nick:'Un nickname tiene entre 1 y 16 letras, números o guiones bajos.'};
 const falla=c=>{throw{c}};
 const CAMPOS=['player_data','pets_data','leveling','currencies','fairy_soul','inventory','accessory_bag_storage','dungeons','slayer','skill_tree','loadout','jacobs_contest'];
 async function trae(nick){
- const k=nick.toLowerCase();let d;const op={signal:AbortSignal.timeout(20000)},key=lee('sbkey','');
- if(LOCAL&&key){const r=await fetch('https://playerdb.co/api/player/minecraft/'+encodeURIComponent(nick),op).catch(()=>falla('red')),j=await r.json().catch(()=>({})),pl=j.data?.player;if(!pl)falla(r.status===429?'limite':r.status>=500&&!/invalid|not.?found/i.test(j.code||'')?'red':'no_existe');
-  const h=await fetch('https://api.hypixel.net/v2/skyblock/profiles?uuid='+pl.raw_id,{...op,headers:{'API-Key':key}}).catch(()=>falla('red'));if(h.status===403)falla('key');if(h.status===429)falla('limite');if(!h.ok)falla('red');
-  const q=await h.json();d={nombre:pl.username,uuid:pl.raw_id,perfiles:(q.profiles||[]).filter(p=>p.members?.[pl.raw_id]).map(p=>{const m=p.members[pl.raw_id];return{id:p.profile_id,nombre:p.cute_name,elegido:!!p.selected,modo:p.game_mode||'',banco:p.banking?.balance??null,social:Object.values(p.members).reduce((t,x)=>t+(x.player_data?.experience?.SKILL_SOCIAL||0),0),miembros:Object.keys(p.members).length,member:Object.fromEntries(CAMPOS.filter(c=>m[c]).map(c=>[c,m[c]]))}})}}
- else if(SUELTA)falla('usakey');
- else{const r=await fetch('perfiles.php?nick='+encodeURIComponent(nick),op).catch(()=>falla(/claude/.test(location.hostname)?'vista':'red'));let j;try{j=await r.json()}catch{falla(/claude/.test(location.hostname)?'vista':LOCAL?'usakey':'sinphp')}if(j.error)falla(ERR[j.error]?j.error:'red');d=j}
- if(!d.perfiles?.length)falla('sin_perfiles');const g={t:Date.now(),d:JSON.stringify(d)};mete('p|'+d.nombre.toLowerCase(),g);pcache.set(k,{t:g.t,d});return d}
-// El perfil guardado se muestra al tiro. Si tiene más de 5 minutos, se renueva por detrás
+ const k=nick.toLowerCase();const op={signal:AbortSignal.timeout(20000)};if(!SERVIDOR)falla('servidor');
+ const r=await fetch('https://playerdb.co/api/player/minecraft/'+encodeURIComponent(nick),op).catch(()=>falla('red')),j=await r.json().catch(()=>({})),pl=j.data?.player;if(!pl)falla(r.status===429?'limite':r.status>=500&&!/invalid|not.?found/i.test(j.code||'')?'red':'no_existe');
+ const h=await fetch(SERVIDOR+'/perfil?uuid='+pl.raw_id,op).catch(()=>falla('red'));if(!h.ok){const c=(await h.json().catch(()=>({}))).error;falla(ERR[c]?c:'red')}
+ const q=await h.json(),d={nombre:pl.username,uuid:pl.raw_id,perfiles:(q.profiles||[]).filter(p=>p.members?.[pl.raw_id]).map(p=>{const m=p.members[pl.raw_id];return{id:p.profile_id,nombre:p.cute_name,elegido:!!p.selected,modo:p.game_mode||'',banco:p.banking?.balance??null,social:Object.values(p.members).reduce((t,x)=>t+(x.player_data?.experience?.SKILL_SOCIAL||0),0),miembros:Object.keys(p.members).length,member:Object.fromEntries(CAMPOS.filter(c=>m[c]).map(c=>[c,m[c]]))}})};
+ if(!d.perfiles?.length)falla('sin_perfiles');const g={t:+h.headers.get('X-Obtenido')||Date.now(),d:JSON.stringify(d)};mete('p|'+d.nombre.toLowerCase(),g);recuerda(k,{t:g.t,d});return d}
+// La política de la API de Hypixel pide guardar los datos de un jugador al menos unas horas.
+// El perfil guardado se muestra al tiro y solo se renueva si alguien lo abre pasado ese plazo
+const FRESCO=4*36e5;
 async function perfil(nick,cute,push){
  nick=nick.trim();if(!nick)return;$('pq').value=nick;const s=++pseq;pe='';pn=nick;if(!/^\w{1,16}$/.test(nick)&&!/^[0-9a-f-]{32,36}$/i.test(nick)){pf=null;pe='nick';return perfiles()}
- const k=nick.toLowerCase();let g=pcache.get(k);if(!g){pf=null;pe='…';perfiles();g=await saca('p|'+k);if(s!==pseq)return;if(g){g={t:g.t,d:JSON.parse(g.d)};pcache.set(k,g)}}
- if(g){elige(g.d,cute);pfA=Date.now()-g.t<3e5?null:['Buscando datos nuevos. Se muestran los guardados: {0}',g.t]}
+ const k=nick.toLowerCase();let g=pcache.get(k);if(!g){pf=null;pe='…';perfiles();g=await saca('p|'+k);if(s!==pseq)return;if(g){g={t:g.t,d:JSON.parse(g.d)}}}
+ if(g)recuerda(k,g);
+ if(g){elige(g.d,cute);pfA=Date.now()-g.t<FRESCO?null:['Buscando datos nuevos. Se muestran los guardados: {0}',g.t]}
  if(pfA)perfiles();
  try{const d=g&&!pfA?g.d:await trae(nick);if(s!==pseq)return;if(d!==g?.d)elige(d,g?pf.perfiles[pi].nombre:cute);const R=[d.nombre,...lee('sbrec',[]).filter(n=>n.toLowerCase()!==d.nombre.toLowerCase())],r=R.slice(0,6);pone('sbrec',r);for(const n of R.slice(6))if(n!==lee('sbmio',''))borra('p|'+n.toLowerCase());if(push)pon2('perfil-'+d.nombre)}
  catch(e){if(s!==pseq)return;const c=ERR[e?.c]?e.c:'red';if(g&&!/no_existe|sin_perfiles/.test(c))pfA=['No se pudo actualizar. Se muestran los datos guardados: {0}',g.t];else pf=null,pe=c}
@@ -679,10 +687,10 @@ const MODO={ironman:'Ironman',island:'Stranded',bingo:'Bingo'};
 const vacio=t=>`<p class="nota av">${tecla('oro','aviso')}${T(t)}</p>`;
 const OFF='El jugador tiene oculto este apartado. Se activa en el juego, en SkyBlock Menu, Settings, API Settings.';
 const PT=[['hab','Habilidades','libro'],['com','Slayers y dungeons','calavera'],['acc','Accesorios','cristal'],['inv','Inventario','cofre'],['set','Sets guardados','pechera'],['pet','Mascotas','huella']];
+const pfT=()=>pf&&!pf.ej?[...pcache.values()].find(g=>g.d===pf)?.t:0;
 function perfiles(){
- const mio=lee('sbmio',''),R=lee('sbrec',[]),key=lee('sbkey','');
+ const mio=lee('sbmio',''),R=lee('sbrec',[]);
  $('pch').innerHTML=[...(mio?[`<button type="button" class="b" data-nk="${esc(mio)}">${tecla('oro','persona')}${esc(mio)}</button>`]:[]),...R.filter(n=>n!==mio).slice(0,5).map(n=>`<button type="button" class="b" data-nk="${esc(n)}">${esc(n)}</button>`),`<button type="button" class="b" id="pej">${T('Ver un ejemplo')}</button>`].join('');
- $('pcl').innerHTML=!LOCAL?'':key?`<div class="chs"><small>${T('Tu API key está guardada en este equipo')}</small><button type="button" class="b" id="kdel">${T('Borrar key')}</button></div>`:`<details${LOCAL&&!pf&&SUELTA?' open':''} style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">${T('Conecta tu API key de Hypixel')}</summary><p>${T('Hypixel la pide para entregar perfiles. Se crea gratis en {0}. Se guarda solo en este equipo y viaja solo a api.hypixel.net.','<a style="color:inherit" href="https://developer.hypixel.net/dashboard" target="_blank" rel="noopener">developer.hypixel.net</a>')}</p><form class="cla" id="kfo"><input id="kin" type="password" autocomplete="off" aria-label="API key" placeholder="API key"><button type="submit" class="b">${T('Guardar key')}</button></form></details>`;
  IT=[];const P=$('pr');
  if(!pf){P.innerHTML=pe==='…'?`<div class="inv"><p style="margin:0">${T('Buscando a {0}',esc(pn))}</p></div>`:pe?`<div class="inv"><p class="av" style="margin:0">${tecla('oro','aviso')}<span>${T(ERR[pe])}</span></p></div>`:`<div class="inv"><p style="margin:0">${T('Escribe un nickname para ver su equipo, habilidades, accesorios, inventario y mascotas. No hace falta iniciar sesión.')}</p></div>`;return}
  const p=pf.perfiles[pi];if(p.L&&p.lg!==lang)p.L=null;
@@ -691,7 +699,7 @@ function perfiles(){
  const C=[['Nivel de SkyBlock',m.leveling?.experience===undefined?null:fmt(Math.floor(m.leveling.experience/100))],['Promedio de habilidades',H&&fmt(prom)],['Purse',m.currencies?.coin_purse===undefined?null:corto(m.currencies.coin_purse)],['Banco',p.banco===null||p.banco===undefined?null:corto(p.banco)],['Magical Power máximo',A.highest_magical_power?fmt(A.highest_magical_power):null],['Fairy Souls',m.fairy_soul?.total_collected?fmt(m.fairy_soul.total_collected):null]];
  const EQ=['Sin casco','Sin chestplate','Sin leggings','Sin botas'],E4=['Sin necklace','Sin cloak','Sin belt','Sin gloves'];
  const PJ='<div id="skv"></div>';
- P.innerHTML=`${pf.ej?`<p class="inv nota esp" style="color:var(--pink)">${T('Perfil inventado para mostrar cómo se ve la página. No es de un jugador real.')}</p>`:''}${pfA?`<p class="inv nota esp" role="status" style="color:var(--pink)">${T(pfA[0],hora(pfA[1]))}</p>`:''}
+ P.innerHTML=`${pf.ej?`<p class="inv nota esp" style="color:var(--pink)">${T('Perfil inventado para mostrar cómo se ve la página. No es de un jugador real.')}</p>`:''}${pfA?`<p class="inv nota esp" role="status" style="color:var(--pink)">${T(pfA[0],hora(pfA[1]))}</p>`:pfT()?`<p class="inv nota esp">${T('Datos de Hypixel obtenidos: {0} (se pueden renovar después de 4 horas)',hora(pfT()))}</p>`:''}
  <div class="inv"><div class="pft"><span class="ic" aria-hidden="true"><span>${esc(pf.nombre.slice(0,2))}</span>${pf.uuid?`<img src="https://crafthead.net/helm/${esc(pf.uuid)}/76" alt="" referrerpolicy="no-referrer">`:''}</span><div><h2>${esc(pf.nombre)}</h2><p>${esc(T('Perfil {0}',p.nombre))}${MODO[p.modo]?', '+MODO[p.modo]:''}${p.miembros>1?', '+T('co-op de {0}',p.miembros):''}</p></div>${pf.ej?'':`<button type="button" class="b mio" id="pmi" aria-pressed="${mio===pf.nombre}">${tecla(mio===pf.nombre?'verde':'gris',mio===pf.nombre?'ok':'persona')}${T('Mi perfil')}</button>`}</div>
  ${pf.perfiles.length>1?`<div class="chs">${pf.perfiles.map((x,i)=>`<button type="button" class="b" data-pp="${i}" aria-pressed="${i===pi}">${esc(x.nombre)}${MODO[x.modo]?' ('+MODO[x.modo]+')':''}</button>`).join('')}</div>`:''}
  <dl class="cif">${C.map(([t,v])=>`<div><dt>${T(t)}</dt><dd>${v??T('Oculto')}</dd></div>`).join('')}</dl></div>
@@ -711,23 +719,25 @@ inv:(p,m,L)=>L.inv||L.cajas.length?`<div class="caj">${L.inv?`<div><h3>${T('Inve
 set:(p,m,L)=>L.sets.length?`<div class="sts">${L.sets.map(([t,k,l])=>`<div><small>${T(t,k)}</small><div class="cof">${l.map(casilla).join('')}</div></div>`).join('')}</div>`:`<p>${T('Este perfil no muestra sets guardados.')}</p>`,
 pet:(p,m,L)=>L.pets.length?`<ul class="pe">${L.pets.map(x=>fila(x)).join('')}</ul>`:`<p>${T('Sin mascotas.')}</p>`};
 function detalle(x){const g=$('dg');g.innerHTML=`${ESQ.repeat(4)}<div class="dgs"><div class="cab" style="--rc:${RC[x.r]||'#b9b9c4'}"><span class="ic" aria-hidden="true">${cara({...x,n:1})}</span><div><h2>${/§/.test(x.name)?mc(x.name):`<span style="color:${RC[x.r]||'#fff'}">${esc(x.name)}</span>`}</h2>${x.E.length?`<div class="et">${x.E.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div></div>${x.L.map(linea).join('')}<div class="acc"><button type="button" class="b" id="dgx">${tecla('rojo','no')}${T('Cerrar')}</button>${by.has(x.id)?`<button type="button" class="b" data-go="${esc(x.id)}">${tecla('gris','libro')}${T('Ver ficha del ítem')}</button>`:''}</div></div>`;g.showModal()}
-// Personaje en 3D con skinview3d. Un solo visor para toda la sesión: perfiles() rehace el HTML y aquí se vuelve a colgar su canvas
+// Personaje en 3D con skinview3d. Un solo visor mientras se ven perfiles: perfiles() rehace el HTML y aquí se vuelve a colgar su canvas.
+// Al salir de Perfiles se libera, porque su lienzo 3D ocupa bastante memoria gráfica
 const STEVE='c06f89064c8a49119c29ea1dbd1aab82';let visor=null,skU='',skErr='';
-const carga3d=()=>visor??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='skinview3d.js';s.onload=ok;s.onerror=no;document.head.append(s)}).then(()=>{
+const suelta=()=>{if(!visor)return;visor.then(v=>{v.mira.disconnect();v.dispose();v.renderer.forceContextLoss();v.canvas.remove()},()=>{});visor=null;skU=''};
+const carga3d=()=>visor??=new Promise((ok,no)=>{if(window.skinview3d)return ok();const s=document.createElement('script');s.src='skinview3d.js';s.onload=ok;s.onerror=no;document.head.append(s)}).then(()=>{
  const v=new skinview3d.SkinViewer({width:170,height:270,pixelRatio:Math.max(2,devicePixelRatio),zoom:.85,renderPaused:true}),c=v.controls;c.enableZoom=c.enablePan=false;v.canvas.style.touchAction='pan-y';v.canvas.setAttribute('role','img');v.playerWrapper.rotation.y=.45;
  // Sin gastar GPU cuando el personaje no está a la vista
- new IntersectionObserver(e=>{v.renderPaused=!e.at(-1).isIntersecting}).observe(v.canvas);return v});
+ v.mira=new IntersectionObserver(e=>{v.renderPaused=!e.at(-1).isIntersecting});v.mira.observe(v.canvas);return v});
 const imagen=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';i.onload=()=>ok(i);i.onerror=no;i.src=u});
 const anima=v=>{if(!mueve())v.animation=null;else if(!v.animation)v.animation=new skinview3d.IdleAnimation()};
 async function personaje(){
  const u=pf.ej?STEVE:pf.uuid,quita=()=>$('skv')?.classList.add('sin');if(!u||skErr===u)return quita();
- let v;try{v=await carga3d()}catch{return quita()}
+ let v;const q=carga3d(),sigue=()=>visor===q&&skU===u;try{v=await q}catch{if(visor===q)visor=null;return quita()}if(visor!==q)return;
  const h=$('skv');if(!h||(pf?.ej?STEVE:pf?.uuid)!==u)return;
  v.canvas.setAttribute('aria-label',T('Personaje de {0}. Arrastra para girarlo.',pf.nombre));v.canvas.title=T('Arrastra para girarlo');h.replaceChildren(v.canvas);anima(v);
  if(skU===u)return;skU=u;v.loadSkin(null);v.loadCape(null);v.resetCameraPose();
- try{const i=await imagen('https://crafthead.net/skin/'+u);if(skU===u)v.loadSkin(i)}catch{if(skU===u){skU='';skErr=u;quita()}return}
+ try{const i=await imagen('https://crafthead.net/skin/'+u);if(sigue())v.loadSkin(i)}catch{if(sigue()){skU='';skErr=u;quita()}return}
  // La mayoría no tiene capa: en ese caso responde 404
- try{const i=await imagen('https://crafthead.net/cape/'+u);if(skU===u)v.loadCape(i)}catch{}}
+ try{const i=await imagen('https://crafthead.net/cape/'+u);if(sigue())v.loadCape(i)}catch{}}
 // Perfil de ejemplo, armado con los ítems de la base
 const ejemplo=()=>{const it=(i,n=1)=>{const x=by.get(i);return x?{id:i,name:x.name.replace('[Lvl {LVL}] ',''),n,hd:'',...rareza(x.lore.split('\n'))}:null},r=(l,n)=>[...l.map(a=>Array.isArray(a)?it(...a):a?it(a):null),...Array(n).fill(null)].slice(0,n);
  const m={player_data:{experience:{SKILL_FARMING:61e6,SKILL_MINING:74e6,SKILL_COMBAT:98e6,SKILL_FORAGING:9e6,SKILL_FISHING:14e6,SKILL_ENCHANTING:112e6,SKILL_ALCHEMY:57e6,SKILL_TAMING:49e6,SKILL_HUNTING:2.1e6,SKILL_CARPENTRY:6e6,SKILL_RUNECRAFTING:3e4,SKILL_SOCIAL:21e3}},leveling:{experience:24735},currencies:{coin_purse:18450230},fairy_soul:{total_collected:228},accessory_bag_storage:{selected_power:'silky',highest_magical_power:1042},skill_tree:{experience:{mining:71e4,foraging:52e3}},
@@ -741,9 +751,10 @@ const verP=()=>{vista(4);const h=decodeURIComponent(location.hash.slice(1)).spli
 $('pir').innerHTML=tecla('azul','lupa');
 $('vp').addEventListener('click',()=>{pon2(pf?'perfil-'+(pf.ej?'ejemplo':pf.nombre):'perfil');verP()});
 $('pfb').addEventListener('submit',e=>{e.preventDefault();perfil($('pq').value,'',1)});
-$('pf').addEventListener('submit',e=>{if(e.target.id!=='kfo')return;e.preventDefault();const v=$('kin').value.trim();if(!v)return;pone('sbkey',v);if(pe==='usakey'&&pn)perfil(pn);else perfiles()});
+// Las versiones anteriores guardaban aquí la key de cada persona: ya no se usa
+pone('sbkey',null);
 $('pf').addEventListener('click',e=>{const q=s=>e.target.closest(s),a=q('[data-nk]'),b=q('[data-pp]'),c=q('[data-pt]'),d=q('[data-pi]');
- if(a)perfil(a.dataset.nk,'',1);else if(q('#pej')){++pseq;elige(ejemplo());pon2('perfil-ejemplo');perfiles()}else if(q('#kdel')){pone('sbkey',null);pcache.clear();borra(IDBKeyRange.bound('p|','p|\uffff'));perfiles()}
+ if(a)perfil(a.dataset.nk,'',1);else if(q('#pej')){++pseq;elige(ejemplo());pon2('perfil-ejemplo');perfiles()}
  else if(q('#pmi')){pone('sbmio',lee('sbmio','')===pf.nombre?null:pf.nombre);perfiles();$('pmi').focus({preventScroll:true})}
  else if(b){pi=+b.dataset.pp;pon2('perfil-'+pf.nombre+'-'+pf.perfiles[pi].nombre);perfiles()}
  else if(c){pt=c.dataset.pt;perfiles();$('pr').querySelector(`[data-pt=${pt}]`).focus({preventScroll:true})}
