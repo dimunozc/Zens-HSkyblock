@@ -4,6 +4,8 @@ Anota aquí lo que vas cambiando, bajo "Sin publicar". Al publicar, esas líneas
 
 ## Sin publicar
 
+## 1.3.1 (2026-12-29)
+
 - El botón de idioma ahora dice Español o English, y los de actualizaciones y Ajustes quedan más juntos.
 
 ## 1.3.0 (2026-12-29)
